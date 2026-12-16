@@ -11,8 +11,10 @@
  */
 
 import http from 'node:http'
+import https from 'node:https'
 import fs from 'node:fs'
 import path from 'node:path'
+import crypto from 'node:crypto'
 
 const PORT = Number(process.env.PORT || 4010)
 
@@ -26,6 +28,57 @@ try {
 
 const CLIENT_ID = process.env.GITHUB_CLIENT_ID || fileCreds.client_id || ''
 const CLIENT_SECRET = process.env.GITHUB_CLIENT_SECRET || fileCreds.client_secret || ''
+
+// GitHub App 私钥：优先环境变量，其次 Manifest 生成的文件
+let PEM = (process.env.GITHUB_APP_PRIVATE_KEY || '').replace(/\\n/g, '\n')
+if (!PEM) {
+  try {
+    PEM = fs.readFileSync(
+      path.join(process.cwd(), fileCreds.pem_path || 'server/app-private-key.pem'),
+      'utf8'
+    )
+  } catch {
+    PEM = ''
+  }
+}
+
+const b64url = (input) => {
+  const bytes = typeof input === 'string' ? new TextEncoder().encode(input) : new Uint8Array(input)
+  let binary = ''
+  bytes.forEach((byte) => {
+    binary += String.fromCharCode(byte)
+  })
+  return btoa(binary).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '')
+}
+
+const pemToDer = (pem) => {
+  // GitHub App 下发的私钥是 PKCS#1（BEGIN RSA PRIVATE KEY），WebCrypto 只吃 PKCS#8，
+  // 这里用 Node 自带的 crypto 统一转成 PKCS#8
+  const keyObject = crypto.createPrivateKey({ key: pem, format: 'pem' })
+  const der = keyObject.export({ type: 'pkcs8', format: 'der' })
+  return der.buffer.slice(der.byteOffset, der.byteOffset + der.byteLength)
+}
+
+/** 用 App 私钥签发 RS256 JWT（供 api.github.com 的 App 接口使用） */
+const signAppJwt = async (clientId, pem) => {
+  const now = Math.floor(Date.now() / 1000)
+  const header = b64url(JSON.stringify({ alg: 'RS256', typ: 'JWT' }))
+  const payload = b64url(JSON.stringify({ iat: now - 60, exp: now + 540, iss: clientId }))
+  const data = `${header}.${payload}`
+  const key = await crypto.subtle.importKey(
+    'pkcs8',
+    pemToDer(pem),
+    { name: 'RSASSA-PKCS1-v1_5', hash: 'SHA-256' },
+    false,
+    ['sign']
+  )
+  const signature = await crypto.subtle.sign(
+    'RSASSA-PKCS1-v1_5',
+    key,
+    new TextEncoder().encode(data)
+  )
+  return `${data}.${b64url(signature)}`
+}
 const ALLOWED_ORIGINS = (process.env.ALLOWED_ORIGINS || 'http://localhost:4000')
   .split(',')
   .map((s) => s.trim().replace(/\/$/, ''))
@@ -35,7 +88,92 @@ const ALLOWED_REDIRECTS = (process.env.ALLOWED_REDIRECTS || '')
   .map((s) => s.trim().replace(/\/$/, ''))
   .filter(Boolean)
 
+// ---- github.com 直连兜底 ----
+// 部分网络环境下 github.com 的 DNS 解析到了被阻断的地址，而 api.github.com 正常。
+// 这里在直连失败时，改用已验证可连通的 IP 定向连接（TLS SNI 仍是 github.com）。
+const PIN_IPS = (process.env.GITHUB_PIN_IPS || '140.82.112.3,140.82.113.3,140.82.114.3,140.82.116.3,20.27.177.113')
+  .split(',')
+  .map((s) => s.trim())
+  .filter(Boolean)
+let pinnedIp = ''
+
+const postViaIp = (pathname, body, ip, timeout = 12000) =>
+  new Promise((resolve, reject) => {
+    const payload = JSON.stringify(body)
+    const req = https.request(
+      {
+        host: 'github.com',
+        servername: 'github.com',
+        path: pathname,
+        method: 'POST',
+        timeout,
+        headers: {
+          accept: 'application/json',
+          'content-type': 'application/json',
+          'content-length': Buffer.byteLength(payload),
+          'user-agent': 'fulei-image-hosting'
+        },
+        lookup: (_hostname, _options, cb) => cb(null, ip, 4)
+      },
+      (ghRes) => {
+        let raw = ''
+        ghRes.on('data', (chunk) => {
+          raw += chunk
+        })
+        ghRes.on('end', () => {
+          try {
+            resolve({ status: ghRes.statusCode, payload: JSON.parse(raw) })
+          } catch {
+            reject(new Error(`invalid json from github (status ${ghRes.statusCode})`))
+          }
+        })
+      }
+    )
+    req.on('timeout', () => req.destroy(new Error(`timeout via ${ip}`)))
+    req.on('error', reject)
+    req.end(payload)
+  })
+
+/** POST 到 github.com；直连失败时逐个尝试可用 IP */
+const postToGithub = async (pathname, body) => {
+  if (pinnedIp) {
+    try {
+      return await postViaIp(pathname, body, pinnedIp, 8000)
+    } catch {
+      pinnedIp = ''
+    }
+  }
+
+  try {
+    const ghRes = await fetch(`https://github.com${pathname}`, {
+      method: 'POST',
+      headers: { accept: 'application/json', 'content-type': 'application/json' },
+      body: JSON.stringify(body),
+      signal: AbortSignal.timeout(8000)
+    })
+    return { status: ghRes.status, payload: await ghRes.json() }
+  } catch {
+    // 直连不通，走 IP 兜底
+  }
+
+  let lastError = null
+  for (const ip of PIN_IPS) {
+    try {
+      const result = await postViaIp(pathname, body, ip)
+      pinnedIp = ip
+      return result
+    } catch (e) {
+      lastError = e
+    }
+  }
+
+  throw new Error(
+    `无法连接 github.com（直连与备用地址均失败）：${lastError?.message || 'unknown'}`
+  )
+}
+
 const send = (res, status, body, cors) => {
+
   res.writeHead(status, {
     'content-type': 'application/json; charset=utf-8',
     'cache-control': 'no-store',
@@ -116,6 +254,73 @@ const server = http.createServer(async (req, res) => {
     return
   }
 
+  // 不经过 github.com 的登录：用 GitHub App 私钥签发 JWT，直接向 api.github.com 换安装令牌
+  if (url.pathname.endsWith('/api/github-install-token')) {
+    const owner = (url.searchParams.get('owner') || '').trim().toLowerCase()
+
+    if (!CLIENT_ID || !PEM) {
+      send(res, 500, { code: 500, msg: 'server not configured (client id / private key)' }, cors)
+      return
+    }
+
+    try {
+      const jwt = await signAppJwt(CLIENT_ID, PEM)
+      const headers = {
+        authorization: `Bearer ${jwt}`,
+        accept: 'application/vnd.github+json',
+        'user-agent': 'fulei-image-hosting',
+        'x-github-api-version': '2022-11-28'
+      }
+
+      const listRes = await fetch('https://api.github.com/app/installations', { headers })
+      const installations = await listRes.json()
+
+      if (!Array.isArray(installations) || !installations.length) {
+        send(
+          res,
+          400,
+          { code: 400, msg: 'app not installed', detail: JSON.stringify(installations).slice(0, 300) },
+          cors
+        )
+        return
+      }
+
+      const picked =
+        installations.find(
+          (item) => (item.account?.login || '').toLowerCase() === owner
+        ) || installations[0]
+
+      const tokenRes = await fetch(
+        `https://api.github.com/app/installations/${picked.id}/access_tokens`,
+        { method: 'POST', headers }
+      )
+      const tokenPayload = await tokenRes.json()
+
+      if (!tokenPayload.token) {
+        send(res, 502, { code: 502, msg: JSON.stringify(tokenPayload).slice(0, 300) }, cors)
+        return
+      }
+
+      send(
+        res,
+        200,
+        {
+          code: 0,
+          data: {
+            token: tokenPayload.token,
+            expires_at: tokenPayload.expires_at,
+            installation_id: picked.id,
+            account: picked.account?.login || ''
+          }
+        },
+        cors
+      )
+    } catch (e) {
+      send(res, 502, { code: 502, msg: e.message || 'upstream error' }, cors)
+    }
+    return
+  }
+
   if (!url.pathname.endsWith('/api/github-authorize')) {
     send(res, 404, { code: 404, msg: 'Not Found' }, cors)
     return
@@ -140,18 +345,14 @@ const server = http.createServer(async (req, res) => {
   }
 
   try {
-    const ghRes = await fetch('https://github.com/login/oauth/access_token', {
-      method: 'POST',
-      headers: { accept: 'application/json', 'content-type': 'application/json' },
-      body: JSON.stringify({
-        client_id: CLIENT_ID,
-        client_secret: CLIENT_SECRET,
-        code,
-        redirect_uri: redirectUri || undefined
-      })
+    const ghRes = await postToGithub('/login/oauth/access_token', {
+      client_id: CLIENT_ID,
+      client_secret: CLIENT_SECRET,
+      code,
+      redirect_uri: redirectUri || undefined
     })
 
-    const payload = await ghRes.json()
+    const payload = ghRes.payload
 
     if (payload.error || !payload.access_token) {
       send(

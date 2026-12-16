@@ -1,7 +1,8 @@
 import { computed } from 'vue'
 import axios from 'axios'
 import { store } from '@/stores'
-import { GITHUB_AUTHORIZE_EXPIRE } from '@/common/constant'
+import { FULEI_APP_SLUG, GITHUB_AUTHORIZE_EXPIRE } from '@/common/constant'
+import { getUserInstallations } from '@/common/api'
 import router from '@/router'
 import i18n from '@/plugins/vue/i18n'
 
@@ -17,12 +18,109 @@ export const isAuthorizeExpire = () => {
 }
 
 /**
+ * 跳转到 Fulei GitHub APP 安装页
+ * 安装完成后 GitHub 会带 installation_id & setup_action 回到本站
+ */
+export const goInstallApp = async () => {
+  const installUrl = import.meta!.env.VITE_INSTALL_URL as string
+
+  // 记下"正在装 App"，回到本站后可自动继续授权（App 未配置 setup_url 时的兜底）
+  await store.dispatch('SET_GITHUB_AUTHORIZATION_INFO', {
+    pendingInstall: true
+  })
+
+  window.location.href = installUrl
+}
+
+/**
+ * 探测换 Token 服务是否可用（避免跳一圈 GitHub 回来才发现后端没起）
+ * @returns true 可用 / false 不可用 / null 无法判断
+ */
+export const pingAuthorizeServer = async (): Promise<boolean> => {
+  if (!authorize_api) {
+    return false
+  }
+  try {
+    // 不带 code 请求：服务可用时会立刻返回 JSON（missing code），不会真的去换 Token
+    const res = await fetch(
+      `${authorize_api}?redirect_uri=${encodeURIComponent((redirect_uri as string) || '')}`,
+      { method: 'GET' }
+    )
+    const text = await res.text()
+
+    // 静态托管会把 index.html 回给任意路径，JSON 解析失败即视为接口不存在
+    JSON.parse(text)
+    return true
+  } catch (e) {
+    return false
+  }
+}
+
+/**
  * GitHub APP 授权获取 Token
  */
 export const githubAppAuthorize = () => {
   const authorize_uri = import.meta!.env.VITE_AUTHORIZE_URI
   const client_id = import.meta!.env.VITE_CLIENT_ID
   window.location.href = `${authorize_uri}?client_id=${client_id}&redirect_uri=${redirect_uri}`
+}
+
+/**
+ * 检查当前 Token 是否已经安装并授权了 Fulei GitHub APP
+ * @param token
+ */
+export const checkAppInstalled = async (token: string): Promise<boolean | null> => {
+  try {
+    const res = await getUserInstallations(token)
+
+    if (!res || !Array.isArray(res.installations)) {
+      return null
+    }
+
+    const hit = res.installations.find((item: any) => item.app_slug === FULEI_APP_SLUG)
+
+    if (hit) {
+      await store.dispatch('SET_GITHUB_AUTHORIZATION_INFO', {
+        installed: true,
+        installationId: String(hit.id)
+      })
+      return true
+    }
+
+    return false
+  } catch (e) {
+    return null
+  }
+}
+
+/**
+ * 从安装页回到本站后，检测 App 是否已装好，装好就直接继续授权流程
+ */
+export const resumeAfterInstall = async (): Promise<boolean> => {
+  const { pendingInstall, token } = computed(() => store.getters.getGitHubAuthorizationInfo).value
+
+  if (!pendingInstall || !token) {
+    return false
+  }
+
+  const installed = await checkAppInstalled(token)
+
+  if (installed !== true) {
+    return false
+  }
+
+  await store.dispatch('SET_GITHUB_AUTHORIZATION_INFO', {
+    pendingInstall: false,
+    authorizing: false
+  })
+
+  ElMessage.success({
+    message: i18n.global.t('authorization.msg_5'),
+    duration: 1600
+  })
+
+  router.push({ path: '/config', query: { auto: '1' } })
+  return true
 }
 
 /**
@@ -41,18 +139,15 @@ export const githubAppAuthorizeCallback = async () => {
       installationId: installation_id
     })
 
-    ElMessageBox.confirm(i18n.global.t('authorization.msg_3'), i18n.global.t('tip'), {
-      confirmButtonText: i18n.global.t('confirm'),
-      cancelButtonText: i18n.global.t('cancel'),
-      type: 'success',
-      draggable: true
+    ElMessage.success({
+      message: i18n.global.t('authorization.msg_5'),
+      duration: 1800
     })
-      .then(() => {
-        githubAppAuthorize()
-      })
-      .catch(() => {
-        window.location.href = '/'
-      })
+
+    window.setTimeout(() => {
+      githubAppAuthorize()
+    }, 900)
+    return
   }
 
   // GitHub APP 授权之后的回调处理
@@ -77,7 +172,11 @@ export const githubAppAuthorizeCallback = async () => {
 
       if (!token || (token && isAuthorizeExpire())) {
         // 在服务端获取 Token
-        const res = await axios.get(`${authorize_api}?code=${code}&redirect_uri=${redirect_uri}`)
+        const res = await axios.get(
+          `${authorize_api}?code=${encodeURIComponent(code)}&redirect_uri=${encodeURIComponent(
+            redirect_uri as string
+          )}`
+        )
 
         if (res.data?.data) {
           newToken = res.data.data
@@ -87,7 +186,10 @@ export const githubAppAuthorizeCallback = async () => {
             tokenCreateTime: Date.now()
           })
         } else {
-          ElMessage.error({ message: res.data.msg, duration: 6000 })
+          const msg =
+            typeof res.data?.msg === 'string' ? res.data.msg : i18n.global.t('authorization.msg_8')
+
+          ElMessage.error({ message: msg, duration: 8000 })
         }
       } else {
         newToken = token
@@ -101,15 +203,40 @@ export const githubAppAuthorizeCallback = async () => {
 
         loading.close()
 
-        // 跳转到图床配置页面，进行一键自动配置
-        const oriUrl = window.location.href.replace(window.location.search, '')
-        window.location.href = `${oriUrl}config?auto=1`
+        // 还没安装 Fulei GitHub APP 时，自动跳到安装页，装好后会回到本站继续授权
+        const installed = await checkAppInstalled(newToken)
+
+        if (installed === false) {
+          ElMessage.warning({
+            message: i18n.global.t('authorization.msg_6'),
+            duration: 2200
+          })
+          window.setTimeout(() => {
+            goInstallApp()
+          }, 900)
+          return
+        }
+
+        // 跳转到图床配置页面，进行一键自动配置（hash 路由必须走 router）
+        router.push({ path: '/config', query: { auto: '1' } })
+        return
       }
 
       loading.close()
     } catch (e: any) {
       loading.close()
-      ElMessage.error({ message: i18n.global.t('authorization.msg_4'), duration: 6000 })
+      const detail = e?.response?.data?.msg || e?.response?.data?.error || e?.message || ''
+      const offline = !e?.response
+
+      let msg = i18n.global.t('authorization.msg_4')
+
+      if (offline) {
+        msg = i18n.global.t('authorization.msg_7')
+      } else if (detail) {
+        msg = `${i18n.global.t('authorization.msg_4')}（${detail}）`
+      }
+
+      ElMessage.error({ message: msg, duration: 8000 })
     }
   }
 }

@@ -15,7 +15,8 @@ const initAuthorizationInfo = (): GitHubAuthorizationInfo => {
     installationId: '',
     manualToken: '',
     isAutoAuthorize: false,
-    authorizing: false
+    authorizing: false,
+    pendingInstall: false
   }
 
   const LSInfo = getLocal(LS_AUTHORIZATION)

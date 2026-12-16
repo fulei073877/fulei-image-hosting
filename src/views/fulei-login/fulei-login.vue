@@ -106,7 +106,9 @@ import { onMounted, computed, ref, watch } from 'vue'
 import {
   githubAppAuthorize,
   githubAppAuthorizeCallback,
-  isAuthorizeExpire
+  isAuthorizeExpire,
+  pingAuthorizeServer,
+  resumeAfterInstall
 } from '@/views/fulei-login/fulei-login.util'
 import router from '@/router'
 import { store } from '@/stores'
@@ -125,7 +127,7 @@ const tokenInput = ref(authorizationInfo.manualToken || userConfigInfo.token || 
 /**
  * GitHub 授权登录
  */
-const onGitHubAuthorizeLogin = () => {
+const onGitHubAuthorizeLogin = async () => {
   authorizeLoading.value = true
 
   store.dispatch('SET_GITHUB_AUTHORIZATION_INFO', {
@@ -140,9 +142,19 @@ const onGitHubAuthorizeLogin = () => {
     })
 
     router.push('/config')
-  } else {
-    githubAppAuthorize()
+    return
   }
+
+  // 跳转 GitHub 之前先确认换 Token 服务在线，避免授权回来才报错
+  const online = await pingAuthorizeServer()
+
+  if (!online) {
+    authorizeLoading.value = false
+    ElMessage.error({ message: i18n.global.t('authorization.msg_7'), duration: 8000 })
+    return
+  }
+
+  githubAppAuthorize()
 }
 
 /**
@@ -188,6 +200,10 @@ const goTargetUrl = (type: UrlTypeEnum) => {
       if (userConfigInfo.id) {
         url = import.meta.env.VITE_INSTALL_URL_USER + userConfigInfo.id
       }
+      // 记下待安装状态，回到本站自动继续
+      store.dispatch('SET_GITHUB_AUTHORIZATION_INFO', {
+        pendingInstall: true
+      })
       window.location.href = url
       break
     }
@@ -223,7 +239,14 @@ const init = () => {
   }
 }
 
-onMounted(() => {
+onMounted(async () => {
+  // 从 App 安装页回到本站：已装好就直接继续，不再让用户点第二次
+  const resumed = await resumeAfterInstall()
+
+  if (resumed) {
+    return
+  }
+
   githubAppAuthorizeCallback()
   init()
 })

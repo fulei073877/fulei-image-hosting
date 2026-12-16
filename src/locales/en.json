@@ -285,7 +285,11 @@
     "text_19": "Usage guide",
     "text_20": "Recommended",
     "text_21": "Please enter your GitHub Token",
-    "text_22": "Token verification failed. Check that this token has repo scope."
+    "text_22": "Token verification failed. Check that this token has repo scope.",
+    "msg_5": "Fulei GitHub App installed, continuing authorization…",
+    "msg_6": "Fulei GitHub App is required, redirecting to the install page…",
+    "msg_7": "Token exchange service unreachable: pnpm dev starts it automatically (port 4010); if it still fails, check whether the port is occupied",
+    "msg_8": "The token exchange endpoint returned no token: production needs a working /api/github-authorize backend, pure static hosting cannot exchange tokens"
   },
   "tool": {
     "pick": "Choose image",

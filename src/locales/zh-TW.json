@@ -285,7 +285,11 @@
     "text_19": "使用教學",
     "text_20": "推薦",
     "text_21": "請填寫 GitHub Token",
-    "text_22": "Token 驗證失敗，請檢查該 Token 是否具備 repo 權限"
+    "text_22": "Token 驗證失敗，請檢查該 Token 是否具備 repo 權限",
+    "msg_5": "Fulei GitHub APP 已安裝，正在繼續授權…",
+    "msg_6": "還需要安裝 Fulei GitHub APP，正在跳轉安裝頁…",
+    "msg_7": "換 Token 服務沒有連上：pnpm dev 會自動啟動它（連接埠 4010），若仍失敗請檢查連接埠是否被占用",
+    "msg_8": "換 Token 接口沒有回傳結果：線上部署必須同時提供 /api/github-authorize 後端接口，純靜態託管無法換取 Token"
   },
   "tool": {
     "pick": "選擇圖片",

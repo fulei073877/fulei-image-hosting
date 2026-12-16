@@ -9,6 +9,7 @@ export interface GitHubAuthorizationInfo {
   manualToken: string
   isAutoAuthorize: boolean
   authorizing: boolean
+  pendingInstall: boolean
 }
 
 export default interface GitHubAuthorizeStateTypes {

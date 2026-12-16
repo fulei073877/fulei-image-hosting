@@ -1,4 +1,5 @@
 export const FULEI_REPO_NAME = 'fulei073877/fulei-image-hosting'
+export const FULEI_APP_SLUG = 'fulei-image-hosting'
 export const INIT_REPO_NAME = 'fulei-images-hosting'
 export const INIT_REPO_DESC = 'Fulei images hosting repository'
 export const INIT_REPO_BARNCH = 'master'
