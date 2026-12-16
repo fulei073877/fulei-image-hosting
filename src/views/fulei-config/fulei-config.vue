@@ -135,9 +135,9 @@ import {
   goUploadPage,
   oneClickAutoConfig,
   persistUserConfigInfo
-} from '@/views/picx-config/picx-config.util'
+} from '@/views/fulei-config/fulei-config.util'
 import router from '@/router'
-import { isAuthorizeExpire } from '@/views/picx-login/picx-login.util'
+import { isAuthorizeExpire } from '@/views/fulei-login/fulei-login.util'
 import { getDirInfoList } from '@/common/api'
 import i18n from '@/plugins/vue/i18n'
 
@@ -218,5 +218,5 @@ onMounted(() => {
 </script>
 
 <style scoped lang="stylus">
-@import "picx-config.styl"
+@import "fulei-config.styl"
 </style>

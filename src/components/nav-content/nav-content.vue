@@ -44,7 +44,6 @@
     </div>
 
     <div class="bottom-box border-box">
-      <site-count class="site-count" :showPV="true" :showUV="true" />
       <div class="user-box border-box">
         <user-avatar-v2 />
         <side-settings />

@@ -16,7 +16,7 @@ import { getLanguageByRegion, getRegionByIP, setWindowTitle, throttle } from '@/
 import { ElementPlusSizeEnum, LanguageEnum } from '@/common/model'
 import MainContainer from '@/views/main-container/main-container.vue'
 import router from '@/router'
-import { initGithubAuthorize } from '@/views/picx-login/picx-login.util'
+import { initGithubAuthorize } from '@/views/fulei-login/fulei-login.util'
 
 const instance = getCurrentInstance()
 const store = useStore()

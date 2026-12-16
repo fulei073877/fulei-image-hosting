@@ -10,6 +10,10 @@
           <h1 class="head-title">{{ $t(currentTitle) }}</h1>
           <p class="head-desc" v-if="currentDesc">{{ $t(currentDesc) }}</p>
         </div>
+
+        <div class="head-side">
+          <site-count class="head-count" :showPV="true" :showUV="true" />
+        </div>
       </div>
 
       <div class="content-body border-box">

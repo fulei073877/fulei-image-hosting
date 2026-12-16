@@ -210,5 +210,5 @@ const isGitHubPagesDeployed = (name: string) => {
 </script>
 
 <style scoped lang="stylus">
-@import "picx-settings.styl"
+@import "fulei-settings.styl"
 </style>

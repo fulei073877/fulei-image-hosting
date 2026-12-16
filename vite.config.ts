@@ -34,7 +34,7 @@ export default ({ command, mode }: ConfigEnv): UserConfig => {
           imports: [path.resolve(__dirname, 'src/styles/variables.styl')],
           // 定义全局变量
           additionalData: `
-            $picx-primary-color = #4975c6
+            $fulei-primary-color = #4975c6
           `
         }
       }

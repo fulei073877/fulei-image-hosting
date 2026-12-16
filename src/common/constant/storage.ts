@@ -1,4 +1,4 @@
-const PREFIX = 'PICX_'
+const PREFIX = 'FULEI_'
 
 /**
  * LocalStorage Key

@@ -1,5 +1,5 @@
 import request from '@/utils/request'
-import { PICX_INIT_SETTINGS_MSG, PICX_UPDATE_SETTINGS_MSG } from '@/common/constant'
+import { FULEI_INIT_SETTINGS_MSG, FULEI_UPDATE_SETTINGS_MSG } from '@/common/constant'
 import { UserConfigInfoModel, UserSettingsModel } from '@/common/model'
 
 const filename = '.settings'
@@ -25,7 +25,7 @@ export const saveCloudSettings = async (
   const res = await getCloudSettings(userConfigInfo)
 
   const data: any = {
-    message: res ? PICX_UPDATE_SETTINGS_MSG : PICX_INIT_SETTINGS_MSG,
+    message: res ? FULEI_UPDATE_SETTINGS_MSG : FULEI_INIT_SETTINGS_MSG,
     content: window.btoa(JSON.stringify(userSettings))
   }
 

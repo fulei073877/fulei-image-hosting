@@ -1,9 +1,9 @@
 import { createRouter, createWebHashHistory, RouteRecordRaw } from 'vue-router'
-import login from '@/views/picx-login/picx-login.vue'
+import login from '@/views/fulei-login/fulei-login.vue'
 import upload from '@/views/upload-image/upload-image.vue'
 import management from '@/views/imgs-management/imgs-management.vue'
-import settings from '@/views/picx-settings/picx-settings.vue'
-import toolbox from '@/views/picx-toolbox/picx-toolbox.vue'
+import settings from '@/views/fulei-settings/fulei-settings.vue'
+import toolbox from '@/views/fulei-toolbox/fulei-toolbox.vue'
 import feedback from '@/views/feedback-info/feedback-info.vue'
 import compressTool from '@/components/tools/compress-tool/compress-tool.vue'
 import base64Tool from '@/components/tools/base64-tool/base64-tool.vue'
@@ -23,7 +23,7 @@ const routes: Array<RouteRecordRaw> = [
   {
     path: '/config',
     name: 'config',
-    component: () => import('@/views/picx-config/picx-config.vue'),
+    component: () => import('@/views/fulei-config/fulei-config.vue'),
     meta: {
       title: 'nav.config',
       desc: 'page_desc.config'

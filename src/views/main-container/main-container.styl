@@ -32,6 +32,7 @@ $layout-gap = $left-side-padding * 0.7
   .content-head {
     display flex
     flex-shrink 0
+    gap 12rem
     align-items center
     justify-content space-between
     padding 18rem $layout-gap 10rem
@@ -54,6 +55,37 @@ $layout-gap = $left-side-padding * 0.7
         line-height 20rem
       }
     }
+
+    .head-side {
+      display flex
+      flex-shrink 0
+      align-items center
+
+      .head-count {
+        display flex
+        flex-direction row
+        gap 4rem
+        align-items center
+        padding 4rem 10rem
+        color var(--text-color-4)
+        font-size 12rem
+        line-height 16rem
+        white-space nowrap
+        background var(--background-color)
+        border 1px solid var(--border-color)
+        border-radius 20rem
+
+        :deep(.count-item) {
+          padding 0 6rem
+          line-height 18rem
+        }
+
+        :deep(.count-item + .count-item) {
+          padding-left 10rem
+          border-left 1px solid var(--border-color)
+        }
+      }
+    }
   }
 
   .content-body {
@@ -61,5 +93,15 @@ $layout-gap = $left-side-padding * 0.7
     min-height 0
     padding 0 $layout-gap $layout-gap
     overflow hidden
+  }
+
+  +fulei-mobile() {
+    .content-head {
+      padding 14rem $layout-gap 8rem
+
+      .head-side {
+        display none
+      }
+    }
   }
 }

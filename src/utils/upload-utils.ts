@@ -8,7 +8,7 @@ import {
   getFileBlob,
   getBranchInfo
 } from '@/common/api'
-import { PICX_UPLOAD_IMG_DESC } from '@/common/constant'
+import { FULEI_UPLOAD_IMG_DESC } from '@/common/constant'
 import i18n from '@/plugins/vue/i18n'
 
 /**
@@ -163,7 +163,7 @@ export function uploadImageToGitHub(
   const { branch, email, owner } = userConfigInfo
 
   const data: any = {
-    message: PICX_UPLOAD_IMG_DESC,
+    message: FULEI_UPLOAD_IMG_DESC,
     branch,
     content: (
       img.base64.compressBase64 ||

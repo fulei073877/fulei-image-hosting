@@ -27,7 +27,7 @@
 import { shallowRef, computed } from 'vue'
 import router from '@/router'
 import { store } from '@/stores'
-import { isAuthorizeExpire } from '@/views/picx-login/picx-login.util'
+import { isAuthorizeExpire } from '@/views/fulei-login/fulei-login.util'
 
 const icon = shallowRef({ IEpCheck, IEpClose, IEpSwitch })
 

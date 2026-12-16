@@ -1,5 +1,5 @@
 import { UserConfigInfoModel } from '@/common/model'
-import { INIT_REPO_DESC, INIT_REPO_NAME, PICX_INIT_REPO_MSG } from '@/common/constant'
+import { INIT_REPO_DESC, INIT_REPO_NAME, FULEI_INIT_REPO_MSG } from '@/common/constant'
 import request from '@/utils/request'
 
 /**
@@ -75,7 +75,7 @@ Fulei 图床是一个基于 GitHub API 的图片托管工具，本仓库用于�
     url: `/repos/${owner}/${repo}/contents/README.md`,
     method: 'PUT',
     data: {
-      message: PICX_INIT_REPO_MSG,
+      message: FULEI_INIT_REPO_MSG,
       branch,
       content: window.btoa(README)
     },

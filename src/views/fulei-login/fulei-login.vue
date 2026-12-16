@@ -50,10 +50,10 @@ import {
   githubAppAuthorize,
   githubAppAuthorizeCallback,
   isAuthorizeExpire
-} from '@/views/picx-login/picx-login.util'
+} from '@/views/fulei-login/fulei-login.util'
 import router from '@/router'
 import { store } from '@/stores'
-import { UrlTypeEnum } from '@/views/picx-login/picx-login.model'
+import { UrlTypeEnum } from '@/views/fulei-login/fulei-login.model'
 
 const authorizationInfo = computed(() => store.getters.getGitHubAuthorizationInfo).value
 const userConfigInfo = computed(() => store.getters.getUserConfigInfo).value
@@ -161,5 +161,5 @@ watch(
 </script>
 
 <style scoped lang="stylus">
-@import "./picx-login.styl"
+@import "./fulei-login.styl"
 </style>
