@@ -51,7 +51,7 @@
         <section class="guide-card disclaimer-card">
           <h3 class="card-title">
             <span class="title-bar"></span>
-            <span class="title-text">免责声明</span>
+            <span class="title-text">{{ $t('feedback.disclaimer') }}</span>
           </h3>
           <p class="disclaimer-text">⚠️ {{ $t('feedback.text_4') }}</p>
         </section>
@@ -61,7 +61,7 @@
         <div class="guide-card toc-card">
           <h3 class="card-title">
             <span class="title-bar"></span>
-            <span class="title-text">目录</span>
+            <span class="title-text">{{ $t('feedback.toc') }}</span>
           </h3>
           <div class="toc-list">
             <div
@@ -80,7 +80,7 @@
         <div class="guide-card tip-card">
           <h3 class="card-title">
             <span class="title-bar"></span>
-            <span class="title-text">温馨提示</span>
+            <span class="title-text">{{ $t('feedback.tip_title') }}</span>
           </h3>
           <p class="tip-text">{{ guideIntro.tip }}</p>
           <p class="tip-text">
@@ -95,13 +95,20 @@
 <script setup lang="ts">
 import { computed, nextTick, onBeforeUnmount, onMounted, ref } from 'vue'
 import { useRoute } from 'vue-router'
+import { store } from '@/stores'
 import { getOSName } from '@/utils'
-import { guideIntro, guideSections } from './guide-content'
+import { getGuideContent } from './guide-content'
 
 const route = useRoute()
 const shortcutKey = computed(() => (getOSName() === 'win' ? 'Ctrl + D' : 'Command + D'))
 const pageDom = ref<HTMLElement | null>(null)
-const activeKey = ref(guideSections[0].key)
+
+// 使用指南内容跟随界面语言切换
+const guideContent = computed(() => getGuideContent(store.getters.getGlobalSettings.language))
+const guideIntro = computed(() => guideContent.value.intro)
+const guideSections = computed(() => guideContent.value.sections)
+
+const activeKey = ref(guideSections.value[0].key)
 
 const scrollToSection = (key: string) => {
   const target = document.getElementById(`guide-${key}`)
@@ -116,8 +123,8 @@ const onScroll = () => {
     return
   }
   const baseTop = pageDom.value.getBoundingClientRect().top
-  let current = guideSections[0].key
-  guideSections.forEach((section) => {
+  let current = guideSections.value[0].key
+  guideSections.value.forEach((section) => {
     const el = document.getElementById(`guide-${section.key}`)
     if (el && el.getBoundingClientRect().top - baseTop <= 120) {
       current = section.key

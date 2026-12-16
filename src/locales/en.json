@@ -240,7 +240,10 @@
     "text_1": "Shiguang Image Hosting (Fulei) is an image hosting tool built on the GitHub API, providing image upload and hosting, image link generation and a built-in image toolbox.",
     "text_2": "It is recommended to add this site to your browser bookmarks for convenient use in the future.",
     "text_3": "Shiguang Notes Blog",
-    "text_4": "Users who use Shiguang Image Hosting to upload, store and publish images must strictly abide by relevant national laws, regulations and platform specifications, and are strictly prohibited from uploading any illegal and illegal content such as political, *graphic, violent, infringing, and prohibited content. All legal responsibilities and economic consequences such as administrative penalties, civil compensation, and legal accountability caused by users uploading illegal pictures by themselves shall be borne independently by the uploading user himself. The deployer of this image hosting service assumes no joint liability."
+    "text_4": "Users who use Shiguang Image Hosting to upload, store and publish images must strictly abide by relevant national laws, regulations and platform specifications, and are strictly prohibited from uploading any illegal and illegal content such as political, *graphic, violent, infringing, and prohibited content. All legal responsibilities and economic consequences such as administrative penalties, civil compensation, and legal accountability caused by users uploading illegal pictures by themselves shall be borne independently by the uploading user himself. The deployer of this image hosting service assumes no joint liability.",
+    "toc": "Contents",
+    "disclaimer": "Disclaimer",
+    "tip_title": "Tips"
   },
   "region": {
     "CN": "Mainland China",

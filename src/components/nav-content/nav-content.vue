@@ -15,7 +15,6 @@
       <div class="nav-group" v-for="group in navGroups" :key="group.key">
         <div class="group-head">
           <span class="group-name">{{ $t(group.name) }}</span>
-          <span class="group-line"></span>
         </div>
 
         <ul class="nav-menu-list border-box">
