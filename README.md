@@ -116,6 +116,7 @@ GITHUB_CLIENT_ID=xxx GITHUB_CLIENT_SECRET=xxx node server/node.mjs
 | `VITE_INSTALL_URL_USER` | `https://github.com/apps/shiguang-image-hosting/installations/new/permissions?target_id=` | 同上，尾部保留 `target_id=` | 个人账号维度的安装入口 |
 | `VITE_APP_SLUG` | `shiguang-image-hosting` | `<你的slug>` | App slug，用于在页面里拼安装链接 |
 | `VITE_PROJECT_REPO` | `fulei073877/fulei-image-hosting` | `<你的账号>/<你的仓库>` | 本项目源码仓库，用于「给项目点 Star」 |
+| `VITE_PAGES_DOMAIN` | `blog.073877.xyz` | 留空用 `{{owner}}.github.io` | 图床仓库 Pages 的域名。给 Pages 绑了自定义域名就填这里，国内直连 `github.io` 常被污染，走自有域名更稳 |
 | `VITE_USE_PWA` | 生产 `true`、开发 `false` | 按需 | 是否生成并注册 Service Worker |
 
 ### 后端换 Token 变量（EdgeOne / Cloudflare Functions、Worker、Docker 通用）

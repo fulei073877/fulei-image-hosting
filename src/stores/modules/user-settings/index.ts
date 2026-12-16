@@ -19,6 +19,14 @@ import { LS_SETTINGS, SS_GLOBAL_SETTINGS } from '@/common/constant'
 import { imgLinkRuleVerification } from '@/stores/modules/user-settings/utils'
 import i18n from '@/plugins/vue/i18n'
 
+// GitHub Pages 域名：给 Pages 绑了自定义域名时用 VITE_PAGES_DOMAIN 指定，
+// 留空则回退到 {{owner}}.github.io。国内直连 github.io 常被污染，绑定自有域名更稳。
+const PAGES_DOMAIN = (import.meta.env.VITE_PAGES_DOMAIN || '').trim()
+
+const PAGES_LINK_RULE = PAGES_DOMAIN
+  ? `https://${PAGES_DOMAIN}/{{repo}}/{{path}}`
+  : 'https://{{owner}}.github.io/{{repo}}/{{path}}'
+
 const initSettings: UserSettingsModel = {
   imageName: {
     enableHash: true,
@@ -35,7 +43,7 @@ const initSettings: UserSettingsModel = {
       [`${ImageLinkTypeEnum.GitHubPages}`]: {
         id: getUuid(),
         name: ImageLinkTypeEnum.GitHubPages,
-        rule: 'https://{{owner}}.github.io/{{repo}}/{{path}}'
+        rule: PAGES_LINK_RULE
       },
       // GitHub
       [`${ImageLinkTypeEnum.GitHub}`]: {
