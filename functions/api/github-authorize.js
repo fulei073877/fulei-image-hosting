@@ -32,6 +32,19 @@ export async function onRequestGet({ request, env }) {
   const code = url.searchParams.get('code')
   const redirectUri = (url.searchParams.get('redirect_uri') || '').replace(/\/$/, '')
 
+  // 临时诊断：只返回长度，不返回凭据内容
+  if (url.searchParams.get('diag') === '1') {
+    const id = env.GITHUB_CLIENT_ID || ''
+    const secret = env.GITHUB_CLIENT_SECRET || ''
+    return json({
+      idLen: id.length,
+      secretLen: secret.length,
+      idTrimmedLen: id.trim().length,
+      secretTrimmedLen: secret.trim().length,
+      keys: Object.keys(env).filter((k) => /GITHUB|REDIRECT/i.test(k))
+    })
+  }
+
   if (!code) return json({ code: 400, msg: 'missing code' }, 400)
   if (!env.GITHUB_CLIENT_ID || !env.GITHUB_CLIENT_SECRET) {
     return json({ code: 500, msg: 'server not configured' }, 500)
