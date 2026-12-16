@@ -91,7 +91,7 @@ const zhCN: GuideContent = {
         '把仓库、分支、目录写进图床配置，配置完成后直接进上传页。'
       ],
       tips: [
-        'v3.0 起不再支持自由选择仓库和分支，统一使用内置的这套；想换仓库名要用图片迁移功能搬过去。',
+        '不支持自由选择仓库和分支，统一使用内置的这套。',
         '仓库必须是 public。设成 private 之后 CDN 是匿名抓取的，所有图片链接都会 404。'
       ]
     },
@@ -357,7 +357,7 @@ const zhTW: GuideContent = {
         '把倉庫、分支、目錄寫進圖床設定，設定完成後直接進上傳頁。'
       ],
       tips: [
-        'v3.0 起不再支援自由選擇倉庫和分支，統一使用內建的這套；想換倉庫名要用圖片遷移功能搬過去。',
+        '不支援自由選擇倉庫和分支，統一使用內建的這套。',
         '倉庫必須是 public。設成 private 之後 CDN 是匿名抓取的，所有圖片連結都會 404。'
       ]
     },
@@ -623,7 +623,7 @@ const en: GuideContent = {
         'Write repository, branch and directory into the settings and continue to upload.'
       ],
       tips: [
-        'Since v3.0 the repository and branch are fixed. To use another repository name, migrate the images with the migration tool.',
+        'The repository and branch cannot be chosen freely; the built-in set is always used.',
         'The repository must be public. A private repository breaks every image link because the CDN fetches anonymously.'
       ]
     },
