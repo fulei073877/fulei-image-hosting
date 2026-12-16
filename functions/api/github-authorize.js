@@ -1,10 +1,11 @@
 /**
- * Fulei 图床 OAuth 换 Token 接口（Cloudflare Pages Functions 版本）
+ * Fulei 图床 OAuth 换 Token 接口（Pages Functions 版本）
  *
- * 部署：把仓库接到 Cloudflare Pages 后，本文件自动成为 /api/github-authorize 接口，
+ * 同一份文件同时适用于 EdgeOne Pages 与 Cloudflare Pages：
+ * 仓库根目录的 functions/api/*.js 会按目录结构自动变成 /api/* 接口，
  * 与前端同源，不需要额外域名、不需要处理跨域。
  *
- * 需要在 Cloudflare Pages 项目里配置的环境变量：
+ * 需要在 Pages 项目的环境变量里配置：
  *   GITHUB_CLIENT_ID       GitHub App 的 Client ID
  *   GITHUB_CLIENT_SECRET   GitHub App 的 Client Secret
  *   ALLOWED_REDIRECTS      允许的回调地址，逗号分隔（可选）

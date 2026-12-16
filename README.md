@@ -81,10 +81,11 @@ OAuth 授权登录依赖一个 GitHub App 和一个换 Token 的小后端：`cli
 
 最省事的是 `docker compose`（见上文「用 Docker 部署」），一条命令同时起前端和这个后端；下面分别说单独部署时怎么配。
 
-Cloudflare Pages 的配置步骤：
+EdgeOne Pages / Cloudflare Pages 都是同源方案（推荐，`functions/api/github-authorize.js` 一份代码两边通用）：
 
-1. Pages 项目 → Settings → Environment variables，添加 `GITHUB_CLIENT_ID`、`GITHUB_CLIENT_SECRET`（Secret），可选 `ALLOWED_REDIRECTS=https://img.073877.xyz,http://localhost:4000`。
-2. 重新部署，`/api/github-authorize?code=...` 会自动由 `functions/` 接管。
+1. 项目 → 设置 → 环境变量，添加 `GITHUB_CLIENT_ID`、`GITHUB_CLIENT_SECRET`（Secret 类型），可选 `ALLOWED_REDIRECTS=https://img.073877.xyz,http://localhost:4000`。
+2. 生产分支设为 `master` 并触发一次构建，`/api/github-authorize?code=...` 就会由 `functions/` 接管。
+3. `.env.production` 里 `VITE_AUTHORIZE_API` 保持相对路径 `/api/github-authorize`，前端与接口同源，不用处理跨域。
 
 本机调试：
 
@@ -108,7 +109,8 @@ GITHUB_CLIENT_ID=xxx GITHUB_CLIENT_SECRET=xxx node server/node.mjs
 1. EdgeOne 控制台 → Makers → 创建项目 → 导入 Git 仓库，选 `fulei073877/fulei-image-hosting`（或你的 fork）。
 2. 框架选 Vite，构建配置会被 `edgeone.json` 覆盖：安装 `HUSKY=0 pnpm install --frozen-lockfile`、构建 `pnpm build`、输出 `dist`、Node `22.11.0`。
 3. 生产分支选 `master`，点部署；之后每次 push 自动重新部署。
-4. 不想接 Git 也可以用「直接上传」，把本地 `dist/` 拖进去。
+4. 项目设置里加环境变量 `GITHUB_CLIENT_ID`、`GITHUB_CLIENT_SECRET`，把 OAuth 换 Token 接口一并跑起来（`functions/api/github-authorize.js` 会自动映射成 `/api/github-authorize`）。
+5. 不想接 Git 也可以用「直接上传」，把本地 `dist/` 拖进去——但这种方式只有静态文件，没有 Functions，OAuth 登录会不可用，只能走手动填 Token。想用 OAuth 就必须接 Git 仓库。
 
 注意：Makers 原生支持 `pnpm-lock.yaml`（pnpm 6–11），本项目锁的是 7.33.7，能直接识别；`.env.production` 里的 `VITE_REDIRECT_URI` 要改成 Makers 给的域名，OAuth 回跳才对。
 
