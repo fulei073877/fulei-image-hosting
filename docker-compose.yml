@@ -1,0 +1,10 @@
+services:
+  fulei-web:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: fulei-image-hosting:latest
+    container_name: fulei-web
+    ports:
+      - "8080:80"
+    restart: unless-stopped

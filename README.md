@@ -30,6 +30,33 @@ corepack pnpm build    # 产物输出到 dist/
 
 环境变量写在 `.env.development` / `.env.production`，涉及 OAuth 的 `VITE_CLIENT_ID`、`VITE_INSTALL_URL`、`VITE_REDIRECT_URI`。
 
+## 用 Docker 部署
+
+仓库自带 `Dockerfile`（Node 构建 → Nginx 托管）和 `docker-compose.yml`：
+
+```bash
+docker compose up -d --build     # 访问 http://服务器IP:8080
+```
+
+或者不用 compose：
+
+```bash
+docker build -t fulei-image-hosting .
+docker run -d --name fulei-web -p 8080:80 fulei-image-hosting
+```
+
+说明：
+
+- 打包产物是纯静态文件，镜像里只有 Nginx，没有后端；图片走 GitHub API，不经过这台服务器。
+- 路由是 hash 模式（`/#/upload`），所以 Nginx 不需要配置 history 回退，`nginx.conf` 里的 `try_files` 只是兜底。
+- 想换端口改 `docker-compose.yml` 的 `8080:80`；想绑域名就在前面再加一层 Nginx / Caddy 反代。
+- `public/CNAME` 是给 GitHub Pages 用的自定义域名文件，用 Docker 部署时它是多余的静态文件，不影响访问。
+- 若反向代理后要用 OAuth 登录，记得把 `.env.production` 的 `VITE_REDIRECT_URI` 改成对外域名并重新构建。
+
+## 部署到静态托管平台
+
+`corepack pnpm build` 之后把 `dist/` 整个目录上传即可，适合 GitHub Pages、Cloudflare Pages、Vercel、Netlify、宝塔、对象存储静态网站这类平台。构建命令 `pnpm build`，输出目录 `dist`，无需 Node 运行时。
+
 ## 目录结构
 
 ```
