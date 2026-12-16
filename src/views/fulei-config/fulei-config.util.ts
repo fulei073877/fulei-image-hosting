@@ -166,16 +166,21 @@ export const oneClickAutoConfig = async (tokenInput: any) => {
     }
     // --------------------------------
 
-    userConfigInfo.repo = INIT_REPO_NAME
-    userConfigInfo.branch = INIT_REPO_BARNCH
-
-    // 获取目录列表
-    if (isExistInitRepo) {
-      userConfigInfo.dirList = await getDirInfoList(userConfigInfo)
+    // 仓库名、分支固定使用内置配置；目录默认回到根目录
+    const dirModePatch: any = {
+      repo: INIT_REPO_NAME,
+      branch: INIT_REPO_BARNCH,
+      dirMode: DirModeEnum.rootDir,
+      selectedDir: '/'
     }
-
-    userConfigInfo.dirMode = DirModeEnum.rootDir
-    userConfigInfo.selectedDir = '/'
+    if (isExistInitRepo) {
+      dirModePatch.dirList = await getDirInfoList({
+        ...userConfigInfo,
+        repo: INIT_REPO_NAME,
+        branch: INIT_REPO_BARNCH
+      })
+    }
+    await store.dispatch('SET_USER_CONFIG_INFO', dirModePatch)
 
     if (!isExistInitRepo) {
       await initRepoREADME(userConfigInfo)
