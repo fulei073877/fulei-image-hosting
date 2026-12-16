@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <title>一键创建 Fulei GitHub App</title>
+    <style>
+      body {
+        max-width: 760px;
+        margin: 60px auto;
+        padding: 0 24px 60px;
+        color: #22303f;
+        font: 15px/1.75 -apple-system, 'Segoe UI', 'Microsoft YaHei', system-ui, sans-serif;
+      }
+      h1 { font-size: 24px; margin-bottom: 6px; }
+      p.lead { color: #6b7b8c; margin-top: 0; }
+      button {
+        margin: 22px 0;
+        padding: 13px 26px;
+        color: #fff;
+        font-size: 15px;
+        background: #4975c6;
+        border: 0;
+        border-radius: 9px;
+        cursor: pointer;
+      }
+      button:hover { background: #3d67b4; }
+      details { margin-top: 28px; }
+      summary { color: #4975c6; cursor: pointer; }
+      pre {
+        padding: 16px;
+        overflow: auto;
+        font-size: 12.5px;
+        background: #f6f8fb;
+        border: 1px solid #e3e8f0;
+        border-radius: 10px;
+      }
+      ol { padding-left: 22px; }
+      li { margin: 6px 0; }
+    </style>
+  </head>
+  <body>
+    <h1>一键创建 Fulei GitHub App</h1>
+    <p class="lead">
+      这一步只有登录着 GitHub 的浏览器能做，所以由你点一下。点下去之后 GitHub 会自动按下面的配置建好 App，
+      然后把凭据回调到本机的 4010 端口，我这边就能直接接管。
+    </p>
+
+    <ol>
+      <li>确认当前浏览器已登录 <b>fulei073877</b> 账号（没登录会先跳到登录页）。</li>
+      <li>点击下面的蓝色按钮。</li>
+      <li>GitHub 建好后会自动跳到 <code>http://localhost:4010/app-created</code>，页面显示“创建成功”就完成了。</li>
+    </ol>
+
+    <form id="manifest-form" method="post" action="https://github.com/settings/apps/new">
+      <input type="hidden" name="manifest" id="manifest" />
+      <button type="submit">创建 GitHub App</button>
+    </form>
+
+    <p style="color: #b0433b">
+      如果点按钮后等了很久报“无法访问此网站”，是这台机器到 github.com 的线路在丢包，刷新重试几次即可。
+    </p>
+
+    <details>
+      <summary>手动创建时要填的参数（点开看）</summary>
+      <pre id="manifest-pretty"></pre>
+    </details>
+
+    <script>
+      const manifest = {
+        name: 'Fulei Image Hosting',
+        url: 'https://img.073877.xyz',
+        redirect_url: 'http://localhost:4010/app-created',
+        callback_urls: ['http://localhost:4000', 'https://img.073877.xyz'],
+        public: true,
+        request_oauth_on_install: true,
+        default_permissions: {
+          contents: 'write',
+          administration: 'write',
+          metadata: 'read'
+        },
+        default_events: []
+      }
+
+      document.getElementById('manifest').value = JSON.stringify(manifest)
+      document.getElementById('manifest-pretty').textContent = JSON.stringify(manifest, null, 2)
+    </script>
+  </body>
+</html>

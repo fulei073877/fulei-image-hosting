@@ -53,6 +53,50 @@ docker run -d --name fulei-web -p 8080:80 fulei-image-hosting
 - `public/CNAME` 是给 GitHub Pages 用的自定义域名文件，用 Docker 部署时它是多余的静态文件，不影响访问。
 - 若反向代理后要用 OAuth 登录，记得把 `.env.production` 的 `VITE_REDIRECT_URI` 改成对外域名并重新构建。
 
+## GitHub App 与换 Token 后端
+
+OAuth 授权登录依赖一个 GitHub App 和一个换 Token 的小后端：`client_secret` 不能出现在前端，必须在服务端把回调的 `code` 换成 `access_token`。
+
+### 1. 注册 GitHub App
+
+浏览器打开 `server/github-app-setup.html`（本机双击即可，需已登录 GitHub），点「创建 GitHub App」。这个页面会把下面的配置一次性提交给 GitHub：
+
+| 配置项 | 值 |
+| --- | --- |
+| App name | `Fulei Image Hosting` |
+| Homepage URL | `https://img.073877.xyz` |
+| Callback URL | `http://localhost:4000`、`https://img.073877.xyz`（两个都填） |
+| 仓库权限 | Contents `Read and write`、Administration `Read and write`、Metadata `Read-only` |
+| Webhook | 不勾 Active |
+| Request user authorization (OAuth) during installation | 勾上 |
+| Where can this App be installed | Any account |
+
+建好后记下 **Client ID**，并在 App 设置页点「Generate a new client secret」拿到 **Client Secret**（只显示一次）。手动建也行，参数与上表一致。
+
+### 2. 换 Token 后端（三种放法，选一种）
+
+| 方式 | 文件 | 适用 |
+| --- | --- | --- |
+| Cloudflare Pages Functions | `functions/api/github-authorize.js` | 站点部署在 Cloudflare Pages，与前端同源，`VITE_AUTHORIZE_API = /api/github-authorize`，不用处理跨域 |
+| Cloudflare Worker | `server/worker.js` | 想独立一个域名/接口时用，需配 `ALLOWED_ORIGINS`、`ALLOWED_REDIRECTS` |
+| Node 服务 | `server/node.mjs` | 本机调试、NAS、Docker，零依赖，Node 18+ |
+
+Cloudflare Pages 的配置步骤：
+
+1. Pages 项目 → Settings → Environment variables，添加 `GITHUB_CLIENT_ID`、`GITHUB_CLIENT_SECRET`（Secret），可选 `ALLOWED_REDIRECTS=https://img.073877.xyz,http://localhost:4000`。
+2. 重新部署，`/api/github-authorize?code=...` 会自动由 `functions/` 接管。
+
+本机调试：
+
+```bash
+GITHUB_CLIENT_ID=xxx GITHUB_CLIENT_SECRET=xxx node server/node.mjs
+# 默认监听 http://localhost:4010/api/github-authorize，对应 .env.development
+```
+
+### 3. 前端环境变量
+
+`VITE_CLIENT_ID` 填上一步的 Client ID；`VITE_AUTHORIZE_API` 指向换 Token 接口；`VITE_INSTALL_URL`、`VITE_INSTALL_URL_USER` 里的 App slug 换成自己 App 的（`https://github.com/apps/<slug>/...`）。
+
 ## 部署到静态托管平台
 
 `corepack pnpm build` 之后把 `dist/` 整个目录上传即可，适合 GitHub Pages、Cloudflare Pages、Vercel、Netlify、宝塔、对象存储静态网站这类平台。构建命令 `pnpm build`，输出目录 `dist`，无需 Node 运行时。
@@ -61,7 +105,7 @@ docker run -d --name fulei-web -p 8080:80 fulei-image-hosting
 
 仓库自带 `edgeone.json`，导入后不用手填构建参数：
 
-1. EdgeOne 控制台 → Makers → 创建项目 → 导入 Git 仓库，选 `fulei073877/picx`（或你的 fork）。
+1. EdgeOne 控制台 → Makers → 创建项目 → 导入 Git 仓库，选 `fulei073877/fulei-image-hosting`（或你的 fork）。
 2. 框架选 Vite，构建配置会被 `edgeone.json` 覆盖：安装 `HUSKY=0 pnpm install --frozen-lockfile`、构建 `pnpm build`、输出 `dist`、Node `22.11.0`。
 3. 生产分支选 `master`，点部署；之后每次 push 自动重新部署。
 4. 不想接 Git 也可以用「直接上传」，把本地 `dist/` 拖进去。
@@ -99,6 +143,10 @@ src/
 ├── locales/         简体、繁体、英文文案
 ├── router/          路由与页面标题
 └── styles/          全局样式与组件观感覆盖
+
+functions/api/       Cloudflare Pages Function：OAuth 换 Token 接口
+server/              GitHub App 注册页、Worker / Node 两种换 Token 后端
+scripts/             阿里云 OSS 等部署脚本
 ```
 
 ## 许可

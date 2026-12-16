@@ -6,9 +6,9 @@
   "author": "fulei",
   "license": "AGPL-3.0",
   "bugs": {
-    "url": "https://github.com/fulei073877/picx/issues"
+    "url": "https://github.com/fulei073877/fulei-image-hosting/issues"
   },
-  "homepage": "https://github.com/fulei073877/picx#readme",
+  "homepage": "https://github.com/fulei073877/fulei-image-hosting#readme",
   "scripts": {
     "dev": "vite",
     "build": "vite build",

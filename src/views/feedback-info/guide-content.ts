@@ -28,10 +28,10 @@ export interface GuideContent {
   sections: GuideSection[]
 }
 
-const APP_INSTALL_URL = 'https://github.com/apps/picx-app/installations/select_target'
+const APP_INSTALL_URL = 'https://github.com/apps/fulei-image-hosting/installations/select_target'
 const TOKEN_CREATE_URL =
   'https://github.com/settings/tokens/new?scopes=repo&description=shiguang-fulei'
-const REPO_URL = 'https://github.com/fulei073877/picx'
+const REPO_URL = 'https://github.com/fulei073877/fulei-image-hosting'
 const POST_URL =
   'https://blog.073877.xyz/2026/12/10/Docker-%E6%90%AD%E5%BB%BA-picx-%E5%9B%BE%E5%BA%8A/'
 
