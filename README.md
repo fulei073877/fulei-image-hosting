@@ -57,6 +57,17 @@ docker run -d --name fulei-web -p 8080:80 fulei-image-hosting
 
 `corepack pnpm build` 之后把 `dist/` 整个目录上传即可，适合 GitHub Pages、Cloudflare Pages、Vercel、Netlify、宝塔、对象存储静态网站这类平台。构建命令 `pnpm build`，输出目录 `dist`，无需 Node 运行时。
 
+### 腾讯云 EdgeOne Makers
+
+仓库自带 `edgeone.json`，导入后不用手填构建参数：
+
+1. EdgeOne 控制台 → Makers → 创建项目 → 导入 Git 仓库，选 `fulei073877/picx`（或你的 fork）。
+2. 框架选 Vite，构建配置会被 `edgeone.json` 覆盖：安装 `HUSKY=0 pnpm install --frozen-lockfile`、构建 `pnpm build`、输出 `dist`、Node `22.11.0`。
+3. 生产分支选 `master`，点部署；之后每次 push 自动重新部署。
+4. 不想接 Git 也可以用「直接上传」，把本地 `dist/` 拖进去。
+
+注意：Makers 原生支持 `pnpm-lock.yaml`（pnpm 6–11），本项目锁的是 7.33.7，能直接识别；`.env.production` 里的 `VITE_REDIRECT_URI` 要改成 Makers 给的域名，OAuth 回跳才对。
+
 ## 目录结构
 
 ```

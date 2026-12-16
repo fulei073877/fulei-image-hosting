@@ -1,0 +1,6 @@
+{
+  "installCommand": "HUSKY=0 pnpm install --frozen-lockfile",
+  "buildCommand": "pnpm build",
+  "outputDirectory": "dist",
+  "nodeVersion": "22.11.0"
+}
