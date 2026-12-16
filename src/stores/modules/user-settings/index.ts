@@ -29,7 +29,7 @@ const initSettings: UserSettingsModel = {
     encoder: CompressEncoderEnum.webP
   },
   imageLinkType: {
-    selected: ImageLinkTypeEnum.GitHub,
+    selected: ImageLinkTypeEnum.GitHubPages,
     presetList: {
       // GitHubPages
       [`${ImageLinkTypeEnum.GitHubPages}`]: {

@@ -2,7 +2,7 @@
 title: 在 EdgeOne Makers 上把拾光图床跑起来：只在控制台点，也能上线
 date: 2026-12-16 16:05:00
 updated: 2026-12-16 16:40:00
-description: 拾光图床部署到腾讯云 EdgeOne Makers 的完整控制台流程：导入仓库、构建参数、环境变量、验证 OAuth 接口、绑域名，全程不碰本地环境和代码。
+description: 拾光图床部署到腾讯云 EdgeOne Makers 的完整控制台流程：导入仓库、构建参数、GitHub App 一键创建、环境变量、验证 OAuth 接口、绑域名，全程不碰本地环境和代码。
 keywords:
   - EdgeOne Makers
   - 图床部署
@@ -33,16 +33,30 @@ tags:
 
 ![页面可以摊开，密钥必须上锁](assets/edgeone-makers-deploy-illustrations/01-two-modes.png)
 
-## 二、动手前的三样东西
+## 二、动手前的准备
 
 | 准备项 | 说明 |
 | --- | --- |
 | 一个 fork | 把 [fulei073877/fulei-image-hosting](https://github.com/fulei073877/fulei-image-hosting) fork 到自己账号下，后面都导入你的 fork |
 | 一个 EdgeOne 账号 | 腾讯云账号即可，进控制台切到 Makers；免费版对个人非商用够用 |
-| 一个 GitHub App | OAuth 登录用，注册过程也在浏览器里完成，见下文 |
+| 一个 GitHub App | 不用手填，一键创建，登录后程序还会自动装好，见下文 |
 | 一个域名（可选） | 先用 Makers 给的默认域名把 OAuth 跑通，再换自己的域名最省事 |
 
-GitHub App 的注册页在仓库里（`server/github-app-setup.html`），本地双击打开、点「创建 GitHub App」就会把配置一次性提交给 GitHub。也可以手动建，关键参数：
+GitHub App 这一步是整套流程里唯一像「填表」的环节，但也能一键过。仓库里带了一个 manifest 页面 `server/github-app-setup.html`：App 名称、主页、回调地址、仓库权限、安装时请求 OAuth，全都写在这个页面自带的 manifest 里，GitHub 会照着它一次性把 App 建好，不用你逐项勾。
+
+打开页面之前只改三处域名：
+
+| manifest 字段 | 改成 |
+| --- | --- |
+| `url` | `https://<你的域名>` |
+| `callback_urls` | `["https://<你的域名>"]` |
+| `redirect_url` | `https://<你的域名>/app-created` |
+
+然后用浏览器打开这个页面，点「创建 GitHub App」。GitHub 建好 App 后会把一次性凭据回调到 `redirect_url`。
+
+这里有个现实情况要提前说：`/app-created` 是 Node 版后端（`server/node.mjs`）才有的接收端，EdgeOne 上没有这段，所以跳回来那一下会显示打不开——**不影响，App 已经建好了**。回 GitHub 的 App 设置页复制 Client ID，点「Generate a new client secret」生成 Client Secret（只显示一次），这两个值就是要填进 Makers 环境变量的东西。
+
+不想用这个页面、想手动建也行，参数和 manifest 里的一致：
 
 | 配置项 | 值 |
 | --- | --- |
@@ -50,8 +64,6 @@ GitHub App 的注册页在仓库里（`server/github-app-setup.html`），本地
 | Callback URL | 你的 Makers 域名，例如 `https://xxx.edgeone.app` |
 | 仓库权限 | Contents `Read and write`、Administration `Read and write`、Metadata `Read-only` |
 | Request user authorization (OAuth) during installation | 勾上 |
-
-建好记下 **Client ID**，再点「Generate a new client secret」拿 **Client Secret**（只显示一次，等下填进环境变量）。
 
 ## 三、创建项目：导入仓库，构建参数不用填
 
@@ -106,13 +118,18 @@ https://<你的域名>/api/github-authorize?code=fake&redirect_uri=https://<你�
 
 ![登录弹窗：GitHub 授权与 Token 两种入口](assets/edgeone-makers-deploy-illustrations/shot-01-login.png)
 
+点「通过 GitHub 授权登录」之后，有两步是程序自己接管的，不用你手动做：
+
+- **装 App**：授权回来发现你还没安装，会自动跳到安装页，装完自动回站点继续授权，不丢流程。
+- **建仓库**：落到「图床配置」时会带 `?auto=1`，按默认仓库名和分支把库建好，你不用先去 GitHub 手动 new repo。
+
 授权回来后进「上传图片」，拖拽、粘贴、点选都行，上传成功链接会自动进剪贴板：
 
 ![上传页：拖拽或点击选择图片](assets/edgeone-makers-deploy-illustrations/shot-02-upload.png)
 
-第一次用还要在「图床配置」里确认仓库和分支。填 Token 后点「一键配置」，它会自动建库、建分支：
+如果自动配置没跑起来（比如网络抖一下），回「图床配置」确认仓库和分支，点「一键配置」重来一次即可：
 
-![图床配置：填 Token 后一键配置仓库与分支](assets/edgeone-makers-deploy-illustrations/shot-03-config.png)
+![图床配置：确认仓库与分支](assets/edgeone-makers-deploy-illustrations/shot-03-config.png)
 
 除了图床本体，侧栏还有一组纯前端的图片工具——压缩、裁剪、格式转换、九宫格切图、打码、水印、Base64 互转、Markdown 转图片，全部在浏览器本地处理，不消耗服务器资源：
 
