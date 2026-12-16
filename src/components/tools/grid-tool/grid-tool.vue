@@ -1,5 +1,5 @@
 <template>
-  <div class="grid-tool-container">
+  <div class="grid-tool-container" :class="{ 'no-img': !imgSource }">
     <div class="grid-tool-left" :class="{ 'no-img': !imgSource }">
       <template v-if="imgSource">
         <div class="preview-box border-box">

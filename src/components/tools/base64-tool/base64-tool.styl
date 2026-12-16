@@ -39,10 +39,16 @@ $left-width = 260rem
       display flex
       flex-direction column
       align-self center
-      width 100%
-      max-width 620rem
+      box-sizing border-box
+      // 与上传页一致：选图区 / Base64 输入框都贴到版面左右边缘
+      width 'calc(100% + %s)' % (2 * 20rem)
       height 100%
-      margin 0 auto
+      margin 0 -20rem
+    }
+
+    // 选图区与上传页对齐：贴到版面左右边缘
+    &.no-img .getting-images-container {
+      width 100%
     }
 
     .tab-group {

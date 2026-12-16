@@ -1,5 +1,5 @@
 <template>
-  <div class="mosaic-tool-container">
+  <div class="mosaic-tool-container" :class="{ 'no-img': !imgSource }">
     <div class="mosaic-tool-left">
       <template v-if="imgSource">
         <div class="stage border-box">

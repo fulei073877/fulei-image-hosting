@@ -1,5 +1,5 @@
 <template>
-  <div class="watermark-tool-container">
+  <div class="watermark-tool-container" :class="{ 'no-img': !imgSource }">
     <div class="watermark-tool-left">
       <template v-if="imgSource">
         <div class="stage border-box">

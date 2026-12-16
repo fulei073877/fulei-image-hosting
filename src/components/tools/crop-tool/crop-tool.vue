@@ -1,5 +1,5 @@
 <template>
-  <div class="crop-tool-container">
+  <div class="crop-tool-container" :class="{ 'no-img': !imgSource }">
     <div class="crop-tool-left">
       <template v-if="imgSource">
         <div class="crop-stage border-box">

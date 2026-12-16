@@ -109,7 +109,7 @@
 </template>
 
 <script setup lang="ts">
-import { onMounted, computed, ref, watch } from 'vue'
+import { onMounted, onUnmounted, computed, ref, watch } from 'vue'
 import { useRouter } from 'vue-router'
 import {
   githubAppAuthorize,
@@ -216,7 +216,21 @@ const closeLogin = () => {
     return
   }
 
-  router.push('/')
+  // 未登录时关闭登录框：回到最近访问过的页面，没有就落到工具箱（工具页不需要登录）
+  const lastRoute = sessionStorage.getItem('FULEI_LAST_ROUTE') || ''
+  const target =
+    lastRoute.startsWith('/') && !lastRoute.startsWith('/?') ? lastRoute : '/toolbox/compress'
+
+  router.push(target)
+}
+
+/**
+ * ESC 关闭登录框
+ */
+const onKeydown = (e: KeyboardEvent) => {
+  if (e.key === 'Escape') {
+    closeLogin()
+  }
 }
 
 const goTargetUrl = (type: UrlTypeEnum) => {
@@ -266,6 +280,8 @@ const init = () => {
 }
 
 onMounted(async () => {
+  window.addEventListener('keydown', onKeydown)
+
   // 从 App 安装页回到本站：已装好就直接继续，不再让用户点第二次
   const resumed = await resumeAfterInstall()
 
@@ -275,6 +291,10 @@ onMounted(async () => {
 
   githubAppAuthorizeCallback()
   init()
+})
+
+onUnmounted(() => {
+  window.removeEventListener('keydown', onKeydown)
 })
 
 watch(

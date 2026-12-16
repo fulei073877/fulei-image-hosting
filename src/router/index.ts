@@ -141,6 +141,12 @@ router.beforeEach((to, from, next) => {
   if (to.meta.title) {
     setWindowTitle(to.meta.title as string)
   }
+
+  // 记下最近访问的非登录页，登录框关闭后可回到这里
+  if (from.name && from.name !== 'login' && from.fullPath) {
+    sessionStorage.setItem('FULEI_LAST_ROUTE', from.fullPath)
+  }
+
   next()
 })
 

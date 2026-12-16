@@ -32,6 +32,13 @@ $left-width = 260rem
 
     &.no-img {
       width 100%
+      padding-top 0
+
+      // 选图区与上传页对齐：贴到版面左右边缘
+      .getting-images-container {
+        width 'calc(100% + %s)' % (2 * 20rem)
+        margin 0 -20rem
+      }
     }
 
     .option-box {
