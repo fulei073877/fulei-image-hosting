@@ -7,11 +7,8 @@
   "reset": "Reset",
   "confirm": "Confirm",
   "cancel": "Cancel",
-  "author": "Author",
-  "document": "Document",
   "shortcut_key": "Shortcut Key",
   "username": "Username",
-  "email": "Email",
   "login": "Log In",
   "logout": "Log Out",
   "language": "Language",
@@ -24,14 +21,7 @@
   "copy_success_2": "Image link copied successfully",
   "copy_fail_1": "Copy failed",
   "header": {
-    "not_login": "Not log in",
-    "theme": "Theme",
-    "announcement": {
-      "text_1": "Website Announcement",
-      "text_2": "1. Shiguang Image Hosting is built and deployed on top of Fulei, using built-in repositories and branches to simplify usage.",
-      "text_3": "2. If you need custom repositories and branches, deploy your own modified build.",
-      "text_4": "Don't remind again"
-    }
+    "theme": "Theme"
   },
   "nav": {
     "config": "Image Hosting Configuration",
@@ -39,8 +29,7 @@
     "management": "Image Hosting Management",
     "settings": "Image Hosting Settings",
     "toolbox": "Toolbox",
-    "feedback": "Usage Guide",
-    "actions": "Quick Actions"
+    "feedback": "Usage Guide"
   },
   "nav_group": {
     "image_host": "Image Host",
@@ -63,9 +52,7 @@
   "config_page": {
     "input_token": "Please enter GitHub Token...",
     "one_click_config": "One-Click Configuration",
-    "loading_1": "Loading user information...",
     "loading_4": "Loading repository directory data...",
-    "loading_5": "Loading directory information...",
     "loading_6": "Auto-configuring...",
     "placeholder_4": "Please enter the name of the new directory...",
     "placeholder_5": "Please select a directory...",
@@ -77,16 +64,12 @@
     "message_6": "Directory cannot be empty",
     "message_7": "Please enter a new directory",
     "message_8": "Please select a directory in the repository",
-    "message_9": "Failed to retrieve repository information. Please try again later",
-    "dir_mode": "Directory Mode",
     "create_new_dir": "Create New Directory",
     "input_new_dir": "Manually input a new directory",
     "root_dir": "Root Directory",
     "date_dir": "Date Directory",
     "date_dir_tip": "Automatically create directories in the format yyyyMMdd",
-    "repo_dir": "Repository Directory",
-    "select_dir": "Select Directory",
-    "reload": "Reload"
+    "repo_dir": "Repository Directory"
   },
   "settings_page": {
     "img_name": {
@@ -117,11 +100,8 @@
       "switch_name": "Compress Images",
       "switch_desc": "Automatically compress images before upload, reducing upload and loading times. Highly recommended to enable.",
       "radio_group_title": "Choose Image Compression Algorithm",
-      "radio_1": "WebP",
       "radio_1_desc": "Resulting format is webp, offering high compression rates, supported by most browsers",
-      "radio_2": "MozJPEG",
       "radio_2_desc": "Resulting format is jpg, highest compatibility with all browsers",
-      "radio_3": "AVIF",
       "radio_3_desc": "Resulting format is avif, extremely high compression rates, supported by some modern browsers"
     },
     "link_rule": {
@@ -152,7 +132,6 @@
     "image_hosting_deploy": {
       "title": "Image Hosting Deployment",
       "one_click_deploy": "One-Click Deploy",
-      "deploy_to": "Deploy to {server}",
       "success": "Deployment successful",
       "fail": "Deployment failed",
       "fail2": "Deployment failed, please try again later",
@@ -183,7 +162,6 @@
     "message5": "Image uploaded successfully",
     "message6": "Bulk image upload successful",
     "message7": "Upload failed, please try again later",
-    "message8": "Image uploaded successfully",
     "fold": "Fold",
     "expand": "Expand",
     "add_hash": "Add Hash",
@@ -218,7 +196,6 @@
     "selectTotal": "Selected {total} images",
     "contextmenu_1": "Upload new images from the current location",
     "contextmenu_2": "Upload images to {dir}",
-    "contextmenu_3": "Root Directory",
     "text_1": "Please enter a new image name",
     "text_2": "Upload now"
   },
@@ -237,9 +214,6 @@
     "add_watermark": "Add Watermark"
   },
   "feedback": {
-    "text_1": "Shiguang Image Hosting (Fulei) is an image hosting tool built on the GitHub API, providing image upload and hosting, image link generation and a built-in image toolbox.",
-    "text_2": "It is recommended to add this site to your browser bookmarks for convenient use in the future.",
-    "text_3": "Shiguang Notes Blog",
     "text_4": "Users who use Shiguang Image Hosting to upload, store and publish images must strictly abide by relevant national laws, regulations and platform specifications, and are strictly prohibited from uploading any illegal and illegal content such as political, *graphic, violent, infringing, and prohibited content. All legal responsibilities and economic consequences such as administrative penalties, civil compensation, and legal accountability caused by users uploading illegal pictures by themselves shall be borne independently by the uploading user himself. The deployer of this image hosting service assumes no joint liability.",
     "toc": "Contents",
     "disclaimer": "Disclaimer",
@@ -273,7 +247,6 @@
     "text_3": "Logging in using GitHub OAuth Authorization",
     "text_4": "GitHub Token has expired. Please reauthorize login.",
     "text_5": "Logging in using GitHub Token",
-    "text_6": "Return to Login Page",
     "text_7": "Switch",
     "text_8": "GitHub OAuth Authorization Login requires Fulei GitHub APP installation.",
     "text_9": "Login with GitHub Token requires generating a Token with operational permissions.",

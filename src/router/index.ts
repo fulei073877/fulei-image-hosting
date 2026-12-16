@@ -40,7 +40,7 @@ const routes: Array<RouteRecordRaw> = [
   },
   {
     path: '/management',
-    name: 'Management',
+    name: 'management',
     component: management,
     meta: {
       title: 'nav.management',
@@ -58,7 +58,7 @@ const routes: Array<RouteRecordRaw> = [
   },
   {
     path: '/toolbox',
-    name: 'Toolbox',
+    name: 'toolbox',
     component: toolbox,
     meta: {
       title: 'nav.toolbox',
@@ -67,17 +67,17 @@ const routes: Array<RouteRecordRaw> = [
     children: [
       {
         path: '/toolbox/compress',
-        name: 'Compress',
+        name: 'compress',
         component: compressTool
       },
       {
         path: '/toolbox/base64',
-        name: 'Base64',
+        name: 'base64',
         component: base64Tool
       },
       {
         path: '/toolbox/watermark',
-        name: 'Watermark',
+        name: 'watermark',
         component: watermarkTool
       }
     ]

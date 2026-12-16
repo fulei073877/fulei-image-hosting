@@ -7,11 +7,8 @@
   "reset": "重置",
   "confirm": "确定",
   "cancel": "取消",
-  "author": "作者",
-  "document": "文档",
   "shortcut_key": "快捷键",
   "username": "用户名",
-  "email": "邮箱",
   "login": "登录",
   "logout": "退出登录",
   "language": "语言",
@@ -24,14 +21,7 @@
   "copy_success_2": "图片链接复制成功",
   "copy_fail_1": "复制失败",
   "header": {
-    "not_login": "未登录",
-    "theme": "主题",
-    "announcement": {
-      "text_1": "网站公告",
-      "text_2": "1、拾光图床基于 Fulei 搭建部署，统一使用内置的仓库和分支，进一步简化操作",
-      "text_3": "2、如需使用自定义的仓库和分支，请自行修改源码后部署",
-      "text_4": "不再提示"
-    }
+    "theme": "主题"
   },
   "nav": {
     "config": "图床配置",
@@ -39,8 +29,7 @@
     "management": "图床管理",
     "settings": "图床设置",
     "toolbox": "工具箱",
-    "feedback": "使用指南",
-    "actions": "快捷操作"
+    "feedback": "使用指南"
   },
   "nav_group": {
     "image_host": "图床",
@@ -63,9 +52,7 @@
   "config_page": {
     "input_token": "请输入 GitHub Token ...",
     "one_click_config": "一键配置",
-    "loading_1": "正在加载用户信息 ...",
     "loading_4": "正在加载仓库目录数据 ...",
-    "loading_5": "正在加载目录信息 ...",
     "loading_6": "正在自动配置 ...",
     "placeholder_4": "请输入新建的目录 ...",
     "placeholder_5": "请选择一个目录 ...",
@@ -77,16 +64,12 @@
     "message_6": "目录不能为空",
     "message_7": "请输入一个新目录",
     "message_8": "请选择仓库里的一个目录",
-    "message_9": "仓库信息获取失败，请稍后重试",
-    "dir_mode": "目录模式",
     "create_new_dir": "新建目录",
     "input_new_dir": "手动输入一个新目录",
     "root_dir": "根目录",
     "date_dir": "日期目录",
     "date_dir_tip": "自动创建 yyyyMMdd 格式的日期目录",
-    "repo_dir": "仓库目录",
-    "select_dir": "选择目录",
-    "reload": "重新加载"
+    "repo_dir": "仓库目录"
   },
   "settings_page": {
     "img_name": {
@@ -117,11 +100,8 @@
       "switch_name": "是否压缩图片",
       "switch_desc": "开启后上传前会自动压缩图片，有效缩短图片上传和加载时间，强烈建议开启",
       "radio_group_title": "选择图片压缩算法",
-      "radio_1": "webP",
       "radio_1_desc": "压缩后图片格式为 webp，压缩率较高，大多数浏览器支持",
-      "radio_2": "mozJPEG",
       "radio_2_desc": "压缩后图片格式为 jpg，兼容性最好，所有浏览器支持",
-      "radio_3": "avif",
       "radio_3_desc": "压缩后图片格式为 avif，压缩率极高，部分现代浏览器支持"
     },
     "link_rule": {
@@ -152,7 +132,6 @@
     "image_hosting_deploy": {
       "title": "图床部署",
       "one_click_deploy": "一键部署",
-      "deploy_to": "部署到 {server}",
       "success": "部署成功",
       "fail": "部署失败",
       "fail2": "部署失败，请稍后再试",
@@ -183,7 +162,6 @@
     "message5": "图片上传成功",
     "message6": "图片批量上传成功",
     "message7": "上传失败，请稍后重试",
-    "message8": "图片上传成功",
     "fold": "折叠",
     "expand": "展开",
     "add_hash": "哈希化",
@@ -218,7 +196,6 @@
     "selectTotal": "已选择 {total} 张图片",
     "contextmenu_1": "从当前位置上传新图片",
     "contextmenu_2": "上传图片到 {dir}",
-    "contextmenu_3": "根目录",
     "text_1": "请输入新的图片名称",
     "text_2": "立即上传"
   },
@@ -237,9 +214,6 @@
     "add_watermark": "添加水印"
   },
   "feedback": {
-    "text_1": "拾光图床（Fulei）是基于 GitHub API 的图床工具，提供图片上传托管、生成图片链接和常用图片工具箱服务。",
-    "text_2": "建议将本站添加到浏览器收藏夹，方便下次使用。",
-    "text_3": "拾光小记博客",
     "text_4": "郑重声明：使用拾光图床上传、存储、发布图片的用户，须严格遵守国家相关法律法规及平台规范，严禁上传涉政、色情、暴力、侵权、违禁等任何违法违规内容。因用户自行上传违规图片所引发的行政处罚、民事赔偿、法律追责等全部法律责任与经济后果，均由上传用户本人独立承担，本图床部署者不承担任何连带责任。",
     "toc": "目录",
     "disclaimer": "免责声明",
@@ -273,7 +247,6 @@
     "text_3": "正在使用 GitHub OAuth 授权登录",
     "text_4": "GitHub Token 已过期，请重新授权登录",
     "text_5": "正在使用填写 GitHub Token 登录",
-    "text_6": "返回登录页",
     "text_7": "切换",
     "text_8": "使用 GitHub OAuth 授权登录必须安装 Fulei GitHub APP",
     "text_9": "填写 GitHub Token 登录必须生成具有操作权限的 Token",

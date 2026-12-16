@@ -13,7 +13,6 @@ export interface GlobalSettingsModel {
   language: LanguageEnum
   languageToggleTip: boolean
   theme: ThemeModeEnum
-  showAnnouncement: boolean
   useCloudSettings: boolean
 }
 
