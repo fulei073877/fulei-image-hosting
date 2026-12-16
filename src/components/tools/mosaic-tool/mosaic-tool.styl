@@ -1,0 +1,141 @@
+$side-width = 250rem
+
+.mosaic-tool-container {
+  position relative
+  display flex
+  box-sizing border-box
+  width 100%
+  height 100%
+
+  .mosaic-tool-left {
+    display flex
+    flex-direction column
+    box-sizing border-box
+    width 'calc(100% - %s)' % $side-width
+    height 100%
+    padding-right 16rem
+
+    .stage {
+      display flex
+      flex 1
+      align-items center
+      justify-content center
+      box-sizing border-box
+      min-height 0
+      padding 12rem
+      background var(--background-color-2)
+      border 1px solid var(--border-color)
+      border-radius 10rem
+
+      .canvas-wrap {
+        position relative
+        display inline-block
+        max-width 100%
+        max-height 100%
+        line-height 0
+
+        .edit-canvas {
+          display block
+          max-width 100%
+          max-height 520rem
+          border-radius 4rem
+          cursor crosshair
+          touch-action none
+        }
+
+        .rect-preview {
+          position absolute
+          box-sizing border-box
+          background rgba(73, 117, 198, 0.14)
+          border 1px dashed var(--el-color-primary)
+          pointer-events none
+        }
+      }
+    }
+
+    .stage-tip {
+      flex-shrink 0
+      padding-top 10rem
+      color var(--text-color-4)
+      font-size 12rem
+    }
+  }
+
+  .mosaic-tool-right {
+    box-sizing border-box
+    width $side-width
+    height 100%
+    padding-left 16rem
+    overflow-y auto
+    border-left 1px solid var(--border-color)
+
+    .side-title {
+      margin-bottom 14rem
+      color var(--text-color)
+      font-weight 600
+      font-size 14rem
+    }
+
+    .side-repick {
+      margin-bottom 14rem
+    }
+
+    .mode-group {
+      display flex
+      flex-wrap wrap
+      gap 6rem
+      margin-bottom 12rem
+
+      :deep(.el-radio-button) {
+        flex 1 1 calc(50% - 6rem)
+      }
+
+      :deep(.el-radio-button__inner) {
+        width 100%
+        padding 6rem 9rem
+        text-align center
+        border-radius 6rem
+        box-shadow none
+      }
+    }
+
+    .option-row {
+      display flex
+      align-items center
+      margin 10rem 0
+
+      .option-label {
+        flex-shrink 0
+        width 74rem
+        color var(--text-color-3)
+        font-size 13rem
+      }
+
+      .option-slider {
+        flex 1
+        margin-right 12rem
+      }
+
+      .option-value {
+        color var(--text-color-2)
+        font-size 12rem
+      }
+    }
+
+    .text-input {
+      margin-bottom 6rem
+    }
+
+    .side-actions {
+      display flex
+      flex-direction column
+      gap 10rem
+      margin-top 14rem
+
+      .el-button {
+        width 100%
+        margin-left 0
+      }
+    }
+  }
+}

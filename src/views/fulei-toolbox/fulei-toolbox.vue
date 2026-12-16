@@ -1,91 +1,25 @@
 <template>
-  <div class="page-container">
-    <div v-if="showToolPanel" class="tool-panel">
-      <div class="panel-header">
-        <el-breadcrumb :separator-icon="ArrowRight">
-          <el-breadcrumb-item :to="{ path: toolboxPath }">
-            {{ $t('nav.toolbox') }}
-          </el-breadcrumb-item>
-          <el-breadcrumb-item>{{ $t(currentTool.name) }}</el-breadcrumb-item>
-        </el-breadcrumb>
-      </div>
-      <div class="panel-body">
-        <router-view />
-      </div>
-    </div>
-    <ul v-else class="toolbox">
-      <li class="tool-item" v-for="tool in toolboxList" :key="tool.uuid" @click="selectTool(tool)">
-        <div class="top">
-          <div class="left flex-center">
-            <el-icon :size="30">
-              <component :is="tool.icon"></component>
-            </el-icon>
-          </div>
-          <div class="right">{{ $t(tool.name) }}</div>
-        </div>
-        <div class="bottom">{{ $t(tool.desc) }}</div>
-      </li>
-    </ul>
+  <div class="page-container tool-page-container border-box">
+    <router-view />
   </div>
 </template>
 
 <script setup lang="ts">
-import { onMounted, ref, shallowRef, watch } from 'vue'
-import { useRouter } from 'vue-router'
-import { ToolItemModel } from '@/common/model'
-import { store } from '@/stores'
-import { toolboxList } from './fulei-toolbox.data'
+import { watch } from 'vue'
+import { useRoute } from 'vue-router'
+import { useStore } from '@/stores'
 
-const ArrowRight = shallowRef(IEpArrowRight)
+const route = useRoute()
+const store = useStore()
 
-const router = useRouter()
-
-const toolboxPath = ref('/toolbox')
-const showToolPanel = ref(false)
-
-const currentTool = ref<ToolItemModel>({
-  path: '',
-  icon: '',
-  name: '',
-  desc: '',
-  uuid: ''
-})
-
-const selectTool = (tool: ToolItemModel) => {
-  showToolPanel.value = true
-  currentTool.value = { ...tool }
-  store.dispatch('TOOLBOX_IMG_LIST_RESET')
-  router.push(`${toolboxPath.value}${tool.path}`)
-}
-
+// 切换到另一个工具时清空上一轮选中的图片，避免状态串台
 watch(
-  () => router.currentRoute.value,
-  (newValue) => {
-    if (newValue.path === toolboxPath.value) {
-      showToolPanel.value = false
-    }
+  () => route.path,
+  () => {
+    store.dispatch('TOOLBOX_IMG_LIST_RESET')
   },
-  {
-    deep: true
-  }
+  { immediate: true }
 )
-
-const initHandle = () => {
-  router.isReady().then(() => {
-    const currentPath = router.currentRoute.value.path
-    if (toolboxPath.value !== currentPath) {
-      const path = currentPath.substring(currentPath.lastIndexOf('/'))
-      const tool = toolboxList.value.find((x) => x.path === path)
-      if (tool) {
-        selectTool(tool)
-      }
-    }
-  })
-}
-
-onMounted(() => {
-  initHandle()
-})
 </script>
 
 <style scoped lang="stylus">

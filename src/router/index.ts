@@ -6,8 +6,13 @@ import settings from '@/views/fulei-settings/fulei-settings.vue'
 import toolbox from '@/views/fulei-toolbox/fulei-toolbox.vue'
 import feedback from '@/views/feedback-info/feedback-info.vue'
 import compressTool from '@/components/tools/compress-tool/compress-tool.vue'
+import convertTool from '@/components/tools/convert-tool/convert-tool.vue'
+import cropTool from '@/components/tools/crop-tool/crop-tool.vue'
+import gridTool from '@/components/tools/grid-tool/grid-tool.vue'
+import mosaicTool from '@/components/tools/mosaic-tool/mosaic-tool.vue'
 import base64Tool from '@/components/tools/base64-tool/base64-tool.vue'
 import watermarkTool from '@/components/tools/watermark-tool/watermark-tool.vue'
+import markdownTool from '@/components/tools/markdown-tool/markdown-tool.vue'
 import { setWindowTitle } from '@/utils'
 
 const routes: Array<RouteRecordRaw> = [
@@ -60,25 +65,55 @@ const routes: Array<RouteRecordRaw> = [
     path: '/toolbox',
     name: 'toolbox',
     component: toolbox,
-    meta: {
-      title: 'nav.toolbox',
-      desc: 'page_desc.toolbox'
-    },
+    redirect: '/toolbox/compress',
     children: [
       {
-        path: '/toolbox/compress',
+        path: 'compress',
         name: 'compress',
-        component: compressTool
+        component: compressTool,
+        meta: { title: 'toolbox.tool_1', desc: 'toolbox.tool_1_desc' }
       },
       {
-        path: '/toolbox/base64',
-        name: 'base64',
-        component: base64Tool
+        path: 'convert',
+        name: 'convert',
+        component: convertTool,
+        meta: { title: 'toolbox.tool_5', desc: 'toolbox.tool_5_desc' }
       },
       {
-        path: '/toolbox/watermark',
+        path: 'crop',
+        name: 'crop',
+        component: cropTool,
+        meta: { title: 'toolbox.tool_4', desc: 'toolbox.tool_4_desc' }
+      },
+      {
+        path: 'grid',
+        name: 'grid',
+        component: gridTool,
+        meta: { title: 'toolbox.tool_6', desc: 'toolbox.tool_6_desc' }
+      },
+      {
+        path: 'mosaic',
+        name: 'mosaic',
+        component: mosaicTool,
+        meta: { title: 'toolbox.tool_7', desc: 'toolbox.tool_7_desc' }
+      },
+      {
+        path: 'watermark',
         name: 'watermark',
-        component: watermarkTool
+        component: watermarkTool,
+        meta: { title: 'toolbox.tool_3', desc: 'toolbox.tool_3_desc' }
+      },
+      {
+        path: 'base64',
+        name: 'base64',
+        component: base64Tool,
+        meta: { title: 'toolbox.tool_2', desc: 'toolbox.tool_2_desc' }
+      },
+      {
+        path: 'markdown',
+        name: 'markdown',
+        component: markdownTool,
+        meta: { title: 'toolbox.tool_8', desc: 'toolbox.tool_8_desc' }
       }
     ]
   },

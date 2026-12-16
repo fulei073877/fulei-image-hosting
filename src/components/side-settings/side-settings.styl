@@ -22,6 +22,42 @@
   padding 8rem 0
   background var(--background-color)
 
+  .nav-row {
+    display flex
+    align-items center
+    padding 8rem 12rem
+    color var(--text-color-2)
+    font-size 13rem
+    cursor pointer
+    transition background 0.2s ease, color 0.2s ease
+
+    &:hover {
+      color var(--el-color-primary)
+      background var(--el-color-primary-light-9)
+    }
+
+    .nav-row-icon {
+      flex-shrink 0
+      margin-right 8rem
+      color var(--text-color-4)
+      font-size 15rem
+    }
+
+    &:hover .nav-row-icon {
+      color var(--el-color-primary)
+    }
+
+    .nav-row-name {
+      flex 1
+    }
+
+    .nav-row-arrow {
+      flex-shrink 0
+      color var(--text-color-4)
+      font-size 12rem
+    }
+  }
+
   .item-row {
     display flex
     align-items center

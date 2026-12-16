@@ -4,15 +4,6 @@ import { getUuid } from '@/utils'
 export const navInfoList = shallowRef([
   {
     uuid: getUuid(),
-    name: 'nav.config',
-    group: 'imageHost',
-    icon: IEpEdit,
-    isActive: false,
-    path: '/config',
-    isShow: true
-  },
-  {
-    uuid: getUuid(),
     name: 'nav.upload',
     group: 'imageHost',
     icon: IEpUpload,
@@ -31,26 +22,80 @@ export const navInfoList = shallowRef([
   },
   {
     uuid: getUuid(),
-    name: 'nav.settings',
-    group: 'imageHost',
-    icon: IEpSetting,
+    name: 'toolbox.tool_1',
+    group: 'tools',
+    icon: IEpMagicStick,
     isActive: false,
-    path: '/settings',
+    path: '/toolbox/compress',
     isShow: true
   },
   {
     uuid: getUuid(),
-    name: 'nav.toolbox',
+    name: 'toolbox.tool_5',
     group: 'tools',
-    icon: IEpFiles,
+    icon: IEpRefresh,
     isActive: false,
-    path: '/toolbox',
+    path: '/toolbox/convert',
+    isShow: true
+  },
+  {
+    uuid: getUuid(),
+    name: 'toolbox.tool_4',
+    group: 'tools',
+    icon: IEpCrop,
+    isActive: false,
+    path: '/toolbox/crop',
+    isShow: true
+  },
+  {
+    uuid: getUuid(),
+    name: 'toolbox.tool_6',
+    group: 'tools',
+    icon: IEpGrid,
+    isActive: false,
+    path: '/toolbox/grid',
+    isShow: true
+  },
+  {
+    uuid: getUuid(),
+    name: 'toolbox.tool_7',
+    group: 'tools',
+    icon: IEpAim,
+    isActive: false,
+    path: '/toolbox/mosaic',
+    isShow: true
+  },
+  {
+    uuid: getUuid(),
+    name: 'toolbox.tool_3',
+    group: 'tools',
+    icon: IEpPostcard,
+    isActive: false,
+    path: '/toolbox/watermark',
+    isShow: true
+  },
+  {
+    uuid: getUuid(),
+    name: 'toolbox.tool_2',
+    group: 'tools',
+    icon: IEpPaperclip,
+    isActive: false,
+    path: '/toolbox/base64',
+    isShow: true
+  },
+  {
+    uuid: getUuid(),
+    name: 'toolbox.tool_8',
+    group: 'tools',
+    icon: IEpDocument,
+    isActive: false,
+    path: '/toolbox/markdown',
     isShow: true
   },
   {
     uuid: getUuid(),
     name: 'nav.feedback',
-    group: 'tools',
+    group: 'help',
     icon: IEpChatDotRound,
     isActive: false,
     path: '/feedback',
@@ -60,5 +105,6 @@ export const navInfoList = shallowRef([
 
 export const navGroupList = [
   { key: 'imageHost', name: 'nav_group.image_host' },
-  { key: 'tools', name: 'nav_group.tools' }
+  { key: 'tools', name: 'nav_group.tools' },
+  { key: 'help', name: 'nav_group.help' }
 ]

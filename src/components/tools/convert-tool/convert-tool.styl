@@ -1,0 +1,95 @@
+$left-width = 260rem
+
+.convert-tool-container {
+  position relative
+  display flex
+  justify-content space-between
+  box-sizing border-box
+  width 100%
+  height 100%
+
+  .convert-tool-left {
+    position relative
+    box-sizing border-box
+    width $left-width
+    height 100%
+    padding 10rem
+    overflow-y auto
+    border-right 1px solid var(--border-color)
+
+    .el-image {
+      width 100%
+    }
+  }
+
+  .convert-tool-right {
+    position relative
+    box-sizing border-box
+    width 'calc(100% - %s)' % $left-width
+    height 100%
+    padding 20rem
+    overflow-y auto
+
+    &.no-img {
+      width 100%
+    }
+
+    .option-box {
+      margin-top 18rem
+      padding 16rem
+      border 1px solid var(--border-color)
+      border-radius 10rem
+
+      .option-row {
+        display flex
+        align-items center
+        min-height 34rem
+
+        & + .option-row {
+          margin-top 8rem
+        }
+
+        .option-label {
+          flex-shrink 0
+          width 84rem
+          color var(--text-color-3)
+          font-size 13rem
+        }
+
+        .option-slider {
+          flex 1
+          margin-right 14rem
+        }
+
+        .option-number {
+          width 110rem
+
+          :deep(.el-input__inner) {
+            text-align left
+          }
+        }
+
+        .option-value {
+          color var(--text-color-2)
+          font-size 13rem
+        }
+
+        .option-hint {
+          margin-left 10rem
+          color var(--text-color-4)
+          font-size 12rem
+        }
+      }
+    }
+
+    .user-operate {
+      display flex
+      justify-content flex-end
+      margin-top 20rem
+
+      &.converted {
+        justify-content space-between
+      }
+    }
+  }
+}

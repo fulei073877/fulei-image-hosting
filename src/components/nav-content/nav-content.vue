@@ -130,7 +130,6 @@ watch(
       // eslint-disable-next-line default-case
       switch (v.path) {
         case '/management':
-        case '/settings':
           // eslint-disable-next-line no-param-reassign
           v.isShow = _n
       }

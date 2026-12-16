@@ -1,8 +1,9 @@
 <template>
   <el-popover
+    ref="popoverRef"
     placement="right-end"
     trigger="click"
-    width="210rem"
+    width="220rem"
     :show-arrow="false"
     :popper-style="{
       padding: '0',
@@ -17,6 +18,20 @@
     </template>
 
     <ul class="side-settings-popover border-box">
+      <li class="nav-row" @click="go('/config')">
+        <el-icon class="nav-row-icon"><IEpEdit /></el-icon>
+        <span class="nav-row-name">{{ $t('nav.config') }}</span>
+        <el-icon class="nav-row-arrow"><IEpArrowRight /></el-icon>
+      </li>
+
+      <li class="nav-row" @click="go('/settings')">
+        <el-icon class="nav-row-icon"><IEpSetUp /></el-icon>
+        <span class="nav-row-name">{{ $t('nav.settings') }}</span>
+        <el-icon class="nav-row-arrow"><IEpArrowRight /></el-icon>
+      </li>
+
+      <el-divider />
+
       <li class="item-row">
         <span class="item-name">{{ $t('language') }}</span>
         <el-select
@@ -85,9 +100,14 @@
 </template>
 
 <script setup lang="ts">
-import { computed } from 'vue'
+import { computed, ref } from 'vue'
+import { useRouter } from 'vue-router'
 import { store } from '@/stores'
 import { LanguageEnum, ThemeModeEnum } from '@/common/model'
+
+const router = useRouter()
+
+const popoverRef = ref<any>(null)
 
 const userConfigInfo = computed(() => store.getters.getUserConfigInfo).value
 const userSettings = computed(() => store.getters.getUserSettings).value
@@ -99,6 +119,11 @@ const persistGlobalSettings = () => {
 
 const persistUserSettings = () => {
   store.dispatch('USER_SETTINGS_PERSIST')
+}
+
+const go = (path: string) => {
+  popoverRef.value?.hide()
+  router.push(path)
 }
 </script>
 

@@ -22,9 +22,10 @@ $left-width = 260rem
     }
   }
 
-
   .base64-tool-right {
     position relative
+    display flex
+    flex-direction column
     box-sizing border-box
     width 'calc(100% - %s)' % $left-width
     height 100%
@@ -34,10 +35,63 @@ $left-width = 260rem
       width 100%
     }
 
+    .tab-group {
+      align-self flex-start
+      margin-bottom 16rem
+    }
+
     .user-operate {
       display flex
       justify-content flex-end
       margin-top 20rem
+    }
+
+    .base64-input {
+      flex 0 0 160rem
+
+      :deep(.el-textarea__inner) {
+        height 100%
+        font-size 12rem
+        font-family ui-monospace, SFMono-Regular, Menlo, Consolas, monospace
+        line-height 1.6
+        border-radius 10rem
+      }
+    }
+
+    .base64-operate {
+      display flex
+      gap 10rem
+      justify-content flex-end
+      margin-top 14rem
+    }
+
+    .base64-preview {
+      display flex
+      flex 1
+      align-items center
+      justify-content center
+      min-height 0
+      margin-top 16rem
+      padding 12rem
+      overflow auto
+      background var(--background-color-2)
+      border 1px solid var(--border-color)
+      border-radius 10rem
+
+      img {
+        max-width 100%
+        max-height 100%
+        object-fit contain
+      }
+    }
+
+    .base64-error {
+      margin-top 16rem
+      padding 12rem 14rem
+      color var(--el-color-danger)
+      font-size 13rem
+      background var(--el-color-danger-light-9)
+      border-radius 8rem
     }
   }
 }
