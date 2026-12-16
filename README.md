@@ -14,7 +14,7 @@
 ## 如何使用
 
 1. 用 GitHub OAuth 授权登录（需先安装拾光 GitHub APP），或填写具有 `repo` 权限的 GitHub Token 登录。
-2. 在图床配置里确认仓库与分支（默认仓库 `fulei-images-hosting`，分支 `master`）。
+2. 在图床配置里确认仓库与分支（默认仓库 `shiguang-images-hosting`，分支 `master`）。
 3. 到上传图片页拖拽或粘贴图片，复制生成的链接即可。
 
 站内「使用指南」页面有完整的分步说明与常见问题。
@@ -28,7 +28,7 @@ corepack pnpm dev      # http://localhost:4000
 corepack pnpm build    # 产物输出到 dist/
 ```
 
-环境变量写在 `.env.development` / `.env.production`，涉及 OAuth 的 `VITE_CLIENT_ID`、`VITE_INSTALL_URL`、`VITE_REDIRECT_URI`。
+前端变量写在 `.env.development` / `.env.production`，后端变量写在平台的「环境变量」里，全部变量名与示例值见下文[环境变量一览](#环境变量一览)。
 
 ## 用 Docker 部署
 
@@ -39,7 +39,7 @@ cp server/oauth.env.example server/oauth.env   # 填 Client Secret
 docker compose up -d --build                   # 访问 http://服务器IP:8080
 ```
 
-`server/oauth.env` 里填 `GITHUB_CLIENT_ID`、`GITHUB_CLIENT_SECRET`，以及允许的来源/回调：把 `ALLOWED_ORIGINS`、`ALLOWED_REDIRECTS` 改成你实际访问的地址（例如 `https://img.example.com`）。凭据不会打进镜像。
+`server/oauth.env` 里填 `GITHUB_CLIENT_ID`、`GITHUB_CLIENT_SECRET`，以及允许的来源/回调：把 `ALLOWED_ORIGINS`、`ALLOWED_REDIRECTS` 改成你实际访问的地址（变量名与示例值见[环境变量一览](#环境变量一览)）。凭据不会打进镜像。
 
 说明：
 
@@ -61,7 +61,9 @@ OAuth 授权登录依赖一个 GitHub App 和一个换 Token 的小后端：`cli
 
 | 配置项 | 值 |
 | --- | --- |
-| App name | `Fulei Image Hosting` |
+| App name | `Shiguang Image Hosting`（GitHub 要求至少含一个字母数字，不能纯中文） |
+| App slug | `shiguang-image-hosting`（生成后固定，安装链接用它） |
+| Description | `拾光图床 · 图片托管与 GitHub 一键授权登录` |
 | Homepage URL | `https://img.073877.xyz` |
 | Callback URL | `http://localhost:4000`、`https://img.073877.xyz`（两个都填） |
 | 仓库权限 | Contents `Read and write`、Administration `Read and write`、Metadata `Read-only` |
@@ -96,7 +98,48 @@ GITHUB_CLIENT_ID=xxx GITHUB_CLIENT_SECRET=xxx node server/node.mjs
 
 ### 3. 前端环境变量
 
-`VITE_CLIENT_ID` 填上一步的 Client ID；`VITE_AUTHORIZE_API` 指向换 Token 接口；`VITE_INSTALL_URL`、`VITE_INSTALL_URL_USER` 里的 App slug 换成自己 App 的（`https://github.com/apps/<slug>/...`）。
+`VITE_CLIENT_ID` 填上一步的 Client ID；`VITE_AUTHORIZE_API` 指向换 Token 接口；`VITE_INSTALL_URL`、`VITE_INSTALL_URL_USER`、`VITE_APP_SLUG` 里的 App slug 换成自己 App 的（`https://github.com/apps/<slug>/...`）。逐项变量名与示例值见下面的[环境变量一览](#环境变量一览)。
+
+## 环境变量一览
+
+一共三类：前端构建变量（写进 `.env.*`，会打进静态产物）、后端换 Token 变量（只放平台环境变量或 `server/oauth.env`，不进产物）、平台构建变量（CI 里用的）。表里的「本站值」是 `img.073877.xyz` 这一套的实际配置，自己部署时把域名、Client ID、App slug 换成自己的。
+
+### 前端构建变量（`.env.development` / `.env.production`）
+
+| 变量名 | 本站值 | 示例（换域名后） | 说明 |
+| --- | --- | --- | --- |
+| `VITE_CLIENT_ID` | `Iv23licbxF28SkqY28o2` | 你自己的 Client ID | GitHub App 的 Client ID，属于公开信息，可以放前端 |
+| `VITE_REDIRECT_URI` | `https://img.073877.xyz` | `https://img.example.com` | OAuth 回调地址，必须与 App 里填的 Callback URL 完全一致；本地开发用 `http://localhost:4000` |
+| `VITE_AUTHORIZE_URI` | `https://github.com/login/oauth/authorize` | 固定值 | GitHub 授权页地址 |
+| `VITE_AUTHORIZE_API` | `/api/github-authorize` | 跨域时填 `https://oauth.example.com/api/github-authorize` | 换 Token 接口。同源部署（EdgeOne / Cloudflare Pages / Docker 反代）保持相对路径 |
+| `VITE_INSTALL_URL` | `https://github.com/apps/shiguang-image-hosting/installations/select_target` | `https://github.com/apps/<你的slug>/installations/select_target` | 「安装 App」按钮，`<slug>` 换成自己 App 的 |
+| `VITE_INSTALL_URL_USER` | `https://github.com/apps/shiguang-image-hosting/installations/new/permissions?target_id=` | 同上，尾部保留 `target_id=` | 个人账号维度的安装入口 |
+| `VITE_APP_SLUG` | `shiguang-image-hosting` | `<你的slug>` | App slug，用于在页面里拼安装链接 |
+| `VITE_PROJECT_REPO` | `fulei073877/fulei-image-hosting` | `<你的账号>/<你的仓库>` | 本项目源码仓库，用于「给项目点 Star」 |
+| `VITE_USE_PWA` | 生产 `true`、开发 `false` | 按需 | 是否生成并注册 Service Worker |
+
+### 后端换 Token 变量（EdgeOne / Cloudflare Functions、Worker、Docker 通用）
+
+| 变量名 | 本站值 | 说明 |
+| --- | --- | --- |
+| `GITHUB_CLIENT_ID` | `Iv23licbxF28SkqY28o2` | 必填，App 的 Client ID |
+| `GITHUB_CLIENT_SECRET` | 40 位十六进制串，在 App 设置页「Generate a new client secret」生成 | 必填，按 **Secret / 加密变量** 存；只显示一次，**不要写进仓库或前端** |
+| `ALLOWED_REDIRECTS` | `https://img.073877.xyz,http://localhost:4000` | 回调白名单，逗号分隔；留空则不校验（不建议）。填错会返回 `400 redirect_uri not allowed` |
+| `ALLOWED_ORIGINS` | `https://img.073877.xyz,http://localhost:4000` | 允许跨域的来源，逗号分隔；只有 Worker / Node 独立域名时才需要 |
+| `PORT` | `4010` | 仅 Node 后端（`server/node.mjs`）监听端口 |
+| `GITHUB_APP_PRIVATE_KEY` | 一般不用填 | 仅当走 App 身份签发 installation token 时才需要，值填 PEM 全文 |
+| `GITHUB_PIN_IPS` | 默认内置 GitHub 出口 IP | 可选，校验请求来源 IP |
+
+### 平台构建变量
+
+| 变量名 | 值 | 用在哪 |
+| --- | --- | --- |
+| `HUSKY` | `0` | EdgeOne / Cloudflare Pages / Docker 构建时跳过 git 钩子 |
+| `NODE_VERSION` | `22` | Cloudflare Pages |
+| `VITE_AUTHORIZE_API`（构建参数） | `/api/github-authorize` | Dockerfile 构建期注入，Nginx 反代到 `fulei-oauth:4010` |
+| `NODE_VERSION` / `PNPM_VERSION` | 见 `edgeone.json`（Node `22.11.0`） | EdgeOne Makers 已被 `edgeone.json` 覆盖，不用手填 |
+
+判断配置是否生效：`/api/github-authorize?code=fake&redirect_uri=<你的域名>` 返回 `401 The code passed is incorrect or expired.` 说明凭据正确；返回 `500 server not configured` 是变量没配上或没重新部署；返回 `400 redirect_uri not allowed` 是 `ALLOWED_REDIRECTS` 少了这个地址。
 
 ## 部署到静态托管平台
 
@@ -109,7 +152,16 @@ GITHUB_CLIENT_ID=xxx GITHUB_CLIENT_SECRET=xxx node server/node.mjs
 1. EdgeOne 控制台 → Makers → 创建项目 → 导入 Git 仓库，选 `fulei073877/fulei-image-hosting`（或你的 fork）。
 2. 框架选 Vite，构建配置会被 `edgeone.json` 覆盖：安装 `HUSKY=0 pnpm install --frozen-lockfile`、构建 `pnpm build`、输出 `dist`、Node `22.11.0`。
 3. 生产分支选 `master`，点部署；之后每次 push 自动重新部署。
-4. 项目设置里加环境变量 `GITHUB_CLIENT_ID`、`GITHUB_CLIENT_SECRET`，把 OAuth 换 Token 接口一并跑起来（`functions/api/github-authorize.js` 会自动映射成 `/api/github-authorize`）。
+4. 项目设置里加环境变量，把 OAuth 换 Token 接口一并跑起来（`functions/api/github-authorize.js` 会自动映射成 `/api/github-authorize`）：
+
+| 变量名 | 值 | 类型 |
+| --- | --- | --- |
+| `GITHUB_CLIENT_ID` | `Iv23licbxF28SkqY28o2` | 明文 |
+| `GITHUB_CLIENT_SECRET` | 你的 40 位 Client Secret | 加密 / Secret |
+| `ALLOWED_REDIRECTS` | `https://img.073877.xyz,http://localhost:4000` | 明文 |
+
+改完变量必须**重新部署一次**才生效，环境变量不会热更新。
+
 5. 不想接 Git 也可以用「直接上传」，把本地 `dist/` 拖进去——但这种方式只有静态文件，没有 Functions，OAuth 登录会不可用，只能走手动填 Token。想用 OAuth 就必须接 Git 仓库。
 
 注意：Makers 原生支持 `pnpm-lock.yaml`（pnpm 6–11），本项目锁的是 7.33.7，能直接识别；`.env.production` 里的 `VITE_REDIRECT_URI` 要改成 Makers 给的域名，OAuth 回跳才对。
@@ -118,7 +170,16 @@ GITHUB_CLIENT_ID=xxx GITHUB_CLIENT_SECRET=xxx node server/node.mjs
 
 仓库自带 `wrangler.toml`（`pages_build_output_dir = "dist"`）和 `public/_headers`（入口页与 `sw.js` 不缓存、`/assets/*` 长缓存）。
 
-- 控制台连 Git：框架预设选 Vite，构建命令 `pnpm build`，输出目录 `dist`，环境变量加 `HUSKY=0`（构建环境里执行 husky 的 git 钩子没必要）和 `NODE_VERSION=22`。
+- 控制台连 Git：框架预设选 Vite，构建命令 `pnpm build`，输出目录 `dist`，环境变量按下表填（`functions/` 目录会被 Pages Functions 自动接管）。
+
+| 变量名 | 值 | 类型 |
+| --- | --- | --- |
+| `HUSKY` | `0` | 明文（跳过 git 钩子） |
+| `NODE_VERSION` | `22` | 明文 |
+| `GITHUB_CLIENT_ID` | `Iv23licbxF28SkqY28o2` | 明文 |
+| `GITHUB_CLIENT_SECRET` | 你的 40 位 Client Secret | 加密 / Secret |
+| `ALLOWED_REDIRECTS` | `https://img.073877.xyz,http://localhost:4000` | 明文 |
+
 - CLI：`npx wrangler pages deploy dist --project-name fulei-image-hosting`。
 
 hash 路由不需要 `_redirects`，静态产物直接可用。

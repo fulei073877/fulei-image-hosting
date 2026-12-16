@@ -30,7 +30,7 @@ export interface GuideContent {
 
 const APP_INSTALL_URL = 'https://github.com/apps/shiguang-image-hosting/installations/select_target'
 const TOKEN_CREATE_URL =
-  'https://github.com/settings/tokens/new?scopes=repo&description=shiguang-fulei'
+  'https://github.com/settings/tokens/new?scopes=repo&description=shiguang-image-hosting'
 const REPO_URL = 'https://github.com/fulei073877/fulei-image-hosting'
 const POST_URL =
   'https://blog.073877.xyz/2026/12/10/Docker-%E6%90%AD%E5%BB%BA-picx-%E5%9B%BE%E5%BA%8A/'
@@ -49,7 +49,7 @@ const zhCN: GuideContent = {
       desc: '登录页左侧的「GitHub OAuth 授权登录」走的就是这条，前提是必须先在 GitHub 账号上安装拾光 GitHub APP。没装 App 直接授权，回来也建不了仓库。',
       steps: [
         '先装 App：点登录页下方的「安装拾光 GitHub APP」（或本页末尾的链接），在 GitHub 页面点 Install。',
-        '选授权范围：只勾 fulei-images-hosting 这一个仓库就够用，装到全部仓库也支持，按自己的习惯选。',
+        '选授权范围：只勾 shiguang-images-hosting 这一个仓库就够用，装到全部仓库也支持，按自己的习惯选。',
         '装完回到本站登录页，点「GitHub OAuth 授权登录」，浏览器跳转到 GitHub 授权页，点 Authorize 确认。',
         '授权成功会自动跳回本站并进入「图床配置」，不需要再粘 Token。',
         '装过 App 之后，登录页「安装拾光 GitHub APP」后面会多出一个绿色对勾，可以用来确认装没装成功。'
@@ -68,7 +68,7 @@ const zhCN: GuideContent = {
       desc: '登录页右侧的「填写 GitHub Token 登录」走的是这条，必须生成具有操作权限（repo）的 Token。权限不够会在建库或上传时直接 403。',
       steps: [
         '打开「创建 GitHub Token」页面（Settings → Developer settings → Personal access tokens → Tokens (classic)），链接里的 scope 已经预选了 repo。',
-        'Note 填个好认的名字，例如 shiguang-fulei；Expiration 按习惯选，建议 90 天，到期重新生成一次。',
+        'Note 填个好认的名字，例如 shiguang-image-hosting；Expiration 按习惯选，建议 90 天，到期重新生成一次。',
         '权限只勾 repo（整块勾上即可），admin:org、delete_repo 这些一律不用勾。',
         '点页面底部 Generate token，把那串只显示一次的 Token 复制下来，关掉页面就再也看不到了。',
         '回到本站登录页，点「填写 GitHub Token 登录」，把 Token 粘进输入框，回车确认。'
@@ -86,7 +86,7 @@ const zhCN: GuideContent = {
       title: '三、图床配置：一键配置会替你建好仓库',
       desc: '点完「一键配置」会自动做三件事，不需要自己去 GitHub 手动建库。',
       steps: [
-        '在你的 GitHub 账号下创建仓库 fulei-images-hosting。',
+        '在你的 GitHub 账号下创建仓库 shiguang-images-hosting。',
         '创建分支 master。',
         '把仓库、分支、目录写进图床配置，配置完成后直接进上传页。'
       ],
@@ -152,7 +152,7 @@ const zhCN: GuideContent = {
       qa: [
         {
           q: 'OAuth 授权完，页面还提示没装 GitHub APP',
-          a: '多半是 App 装到了另一个 GitHub 账号，或者装在组织上但没勾到目标仓库。重新点「安装拾光 GitHub APP」，在仓库选择里勾上 fulei-images-hosting 再回来授权。'
+          a: '多半是 App 装到了另一个 GitHub 账号，或者装在组织上但没勾到目标仓库。重新点「安装拾光 GitHub APP」，在仓库选择里勾上 shiguang-images-hosting 再回来授权。'
         },
         {
           q: 'Token 明明勾了 repo，还是 403',
@@ -202,7 +202,7 @@ const zhTW: GuideContent = {
       desc: '登入頁左側的「GitHub OAuth 授權登入」走的就是這條，前提是必須先在 GitHub 帳號上安裝 拾光 GitHub APP。沒裝 App 直接授權，回來也建不了倉庫。',
       steps: [
         '先裝 App：點登入頁下方的「安裝 拾光 GitHub APP」（或本頁末尾的連結），在 GitHub 頁面點 Install。',
-        '選授權範圍：只勾 fulei-images-hosting 這一個倉庫就夠用，裝到全部倉庫也支援，按自己的習慣選。',
+        '選授權範圍：只勾 shiguang-images-hosting 這一個倉庫就夠用，裝到全部倉庫也支援，按自己的習慣選。',
         '裝完回到本站登入頁，點「GitHub OAuth 授權登入」，瀏覽器跳轉到 GitHub 授權頁，點 Authorize 確認。',
         '授權成功會自動跳回本站並進入「圖床設定」，不需要再貼 Token。',
         '裝過 App 之後，登入頁「安裝 拾光 GitHub APP」後面會多出一個綠色勾勾，可以用來確認裝沒裝成功。'
@@ -221,7 +221,7 @@ const zhTW: GuideContent = {
       desc: '登入頁右側的「填寫 GitHub Token 登入」走的是這條，必須產生具有操作權限（repo）的 Token。權限不夠會在建立倉庫或上傳時直接 403。',
       steps: [
         '開啟「建立 GitHub Token」頁面（Settings → Developer settings → Personal access tokens → Tokens (classic)），連結裡的 scope 已經預選了 repo。',
-        'Note 填個好認的名字，例如 shiguang-fulei；Expiration 按習慣選，建議 90 天，到期重新產生一次。',
+        'Note 填個好認的名字，例如 shiguang-image-hosting；Expiration 按習慣選，建議 90 天，到期重新產生一次。',
         '權限只勾 repo（整塊勾上即可），admin:org、delete_repo 這些一律不用勾。',
         '點頁面底部 Generate token，把那串只顯示一次的 Token 複製下來，關掉頁面就再也看不到了。',
         '回到本站登入頁，點「填寫 GitHub Token 登入」，把 Token 貼進輸入框，按 Enter 確認。'
@@ -239,7 +239,7 @@ const zhTW: GuideContent = {
       title: '三、圖床設定：一鍵設定會替你建好倉庫',
       desc: '點完「一鍵設定」會自動做三件事，不需要自己去 GitHub 手動建立倉庫。',
       steps: [
-        '在你的 GitHub 帳號下建立倉庫 fulei-images-hosting。',
+        '在你的 GitHub 帳號下建立倉庫 shiguang-images-hosting。',
         '建立分支 master。',
         '把倉庫、分支、目錄寫進圖床設定，設定完成後直接進上傳頁。'
       ],
@@ -305,7 +305,7 @@ const zhTW: GuideContent = {
       qa: [
         {
           q: 'OAuth 授權完，頁面還提示沒裝 GitHub APP',
-          a: '多半是 App 裝到了另一個 GitHub 帳號，或者裝在組織上但沒勾到目標倉庫。重新點「安裝 拾光 GitHub APP」，在倉庫選擇裡勾上 fulei-images-hosting 再回來授權。'
+          a: '多半是 App 裝到了另一個 GitHub 帳號，或者裝在組織上但沒勾到目標倉庫。重新點「安裝 拾光 GitHub APP」，在倉庫選擇裡勾上 shiguang-images-hosting 再回來授權。'
         },
         {
           q: 'Token 明明勾了 repo，還是 403',
@@ -355,7 +355,7 @@ const en: GuideContent = {
       desc: 'This is the “GitHub OAuth” button on the left of the login page. It requires the Shiguang GitHub App to be installed on your GitHub account first; authorizing without the App cannot create a repository.',
       steps: [
         'Install the App: click “Install Shiguang GitHub APP” at the bottom of the login page (or the link at the end of this page), then click Install on GitHub.',
-        'Pick the scope: ticking only fulei-images-hosting is enough, but all repositories also works. Choose what you prefer.',
+        'Pick the scope: ticking only shiguang-images-hosting is enough, but all repositories also works. Choose what you prefer.',
         'Back on the login page, click “GitHub OAuth” and confirm with Authorize on GitHub.',
         'You are sent back to this site and land on the repository setup page. No token to paste.',
         'Once the App is installed, a green check appears after “Install Shiguang GitHub APP” on the login page.'
@@ -374,7 +374,7 @@ const en: GuideContent = {
       desc: 'This is the “GitHub Token” button on the right of the login page. The token must carry the repo scope, otherwise creating a repository or uploading returns 403.',
       steps: [
         'Open the token creation page (Settings → Developer settings → Personal access tokens → Tokens (classic)). The link already preselects the repo scope.',
-        'Give it a recognizable note such as shiguang-fulei, and pick an expiration. 90 days is a good default; regenerate when it expires.',
+        'Give it a recognizable note such as shiguang-image-hosting, and pick an expiration. 90 days is a good default; regenerate when it expires.',
         'Tick only repo (the whole block). Leave admin:org and delete_repo unchecked.',
         'Click Generate token at the bottom of the page and copy the value. It is shown only once.',
         'Back on the login page, click “GitHub Token”, paste it into the input and press Enter.'
@@ -392,7 +392,7 @@ const en: GuideContent = {
       title: '3. Repository setup: one click creates everything',
       desc: 'One click does three things, so you never create the repository by hand.',
       steps: [
-        'Create the repository fulei-images-hosting under your GitHub account.',
+        'Create the repository shiguang-images-hosting under your GitHub account.',
         'Create the master branch.',
         'Write repository, branch and directory into the settings and continue to upload.'
       ],
@@ -461,7 +461,7 @@ const en: GuideContent = {
       qa: [
         {
           q: 'After authorizing, the page still says the GitHub App is missing',
-          a: 'Usually the App was installed on a different account, or on an organization without the target repository ticked. Click “Install Shiguang GitHub APP” again, tick fulei-images-hosting and authorize once more.'
+          a: 'Usually the App was installed on a different account, or on an organization without the target repository ticked. Click “Install Shiguang GitHub APP” again, tick shiguang-images-hosting and authorize once more.'
         },
         {
           q: 'The token has repo scope but uploads still return 403',
