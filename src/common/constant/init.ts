@@ -4,9 +4,8 @@ export const PROJECT_REPO =
 // GitHub App 的 slug（安装页地址 /api 里比对用的那段），App 改名后改 .env 的 VITE_APP_SLUG
 export const APP_SLUG = (import.meta.env.VITE_APP_SLUG as string) || 'shiguang-image-hosting'
 
-// 图床仓库名：必须与 GitHub 上真实仓库名的大小写完全一致，
-// 否则 GitHub Pages 链接（https://user.github.io/repo/...）会 404。
-export const INIT_REPO_NAME = 'Fulei-images-hosting'
+// 图床仓库名：全小写，GitHub Pages 路径区分大小写，仓库名改动后这里必须同步
+export const INIT_REPO_NAME = 'shiguang-images-hosting'
 export const INIT_REPO_DESC = '拾光图床 · 图片托管仓库'
 export const INIT_REPO_BARNCH = 'master'
 export const GH_PAGES = 'gh-pages'
