@@ -1,7 +1,7 @@
 import { computed } from 'vue'
 import axios from 'axios'
 import { store } from '@/stores'
-import { FULEI_APP_SLUG, GITHUB_AUTHORIZE_EXPIRE } from '@/common/constant'
+import { APP_SLUG, GITHUB_AUTHORIZE_EXPIRE } from '@/common/constant'
 import { getUserInstallations } from '@/common/api'
 import i18n from '@/plugins/vue/i18n'
 
@@ -88,7 +88,7 @@ export const checkAppInstalled = async (token: string): Promise<boolean | null> 
       return null
     }
 
-    const hit = res.installations.find((item: any) => item.app_slug === FULEI_APP_SLUG)
+    const hit = res.installations.find((item: any) => item.app_slug === APP_SLUG)
 
     if (hit) {
       await store.dispatch('SET_GITHUB_AUTHORIZATION_INFO', {

@@ -1,5 +1,5 @@
 import request from '@/utils/request'
-import { FULEI_UPLOAD_IMGS_DESC } from '@/common/constant'
+import { UPLOAD_IMGS_DESC } from '@/common/constant'
 
 /**
  * 创建 blobs 的 tree
@@ -39,7 +39,7 @@ export const createCommit = (owner: string, repo: string, tree: any, head: any, 
     data: {
       tree: tree.sha,
       parents: [head.commit.sha],
-      message: msg || FULEI_UPLOAD_IMGS_DESC
+      message: msg || UPLOAD_IMGS_DESC
     }
   })
 }

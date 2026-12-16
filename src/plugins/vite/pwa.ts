@@ -10,10 +10,10 @@ export default function configPWAPlugin() {
     registerType: 'autoUpdate',
     injectRegister: 'auto',
     manifest: {
-      name: 'Fulei 图床',
-      short_name: 'Fulei',
+      name: '拾光图床',
+      short_name: 'Shiguang',
       description:
-        'Fulei 图床是一款基于 GitHub API 的图床工具，提供图片上传托管、生成图片链接和常用图片工具箱服务。',
+        '拾光图床是一款基于 GitHub API 的图床工具，提供图片上传托管、生成图片链接和常用图片工具箱服务。',
       icons: [
         {
           src: './logo@192x192.png',

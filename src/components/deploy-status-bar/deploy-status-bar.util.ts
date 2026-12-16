@@ -1,7 +1,7 @@
 import { computed } from 'vue'
 import { DeployServerEnum } from '@/components/deploy-status-bar/deploy-status-bar.model'
 import request from '@/utils/request'
-import { FULEI_INIT_DEPLOY_MSG, FULEI_UPDATE_DEPLOY_MSG } from '@/common/constant'
+import { INIT_DEPLOY_MSG, UPDATE_DEPLOY_MSG } from '@/common/constant'
 import { store } from '@/stores'
 
 const userConfigInfo = computed(() => store.getters.getUserConfigInfo).value
@@ -41,7 +41,7 @@ export const saveCloudDeployInfo = async () => {
   const res = await getCloudDeployInfo()
 
   const data: any = {
-    message: res ? FULEI_UPDATE_DEPLOY_MSG : FULEI_INIT_DEPLOY_MSG,
+    message: res ? UPDATE_DEPLOY_MSG : INIT_DEPLOY_MSG,
     content: window.btoa(JSON.stringify(deployStatusInfo))
   }
 

@@ -1,5 +1,5 @@
 import { UserConfigInfoModel } from '@/common/model'
-import { INIT_REPO_DESC, INIT_REPO_NAME, FULEI_INIT_REPO_MSG } from '@/common/constant'
+import { INIT_REPO_DESC, INIT_REPO_NAME, INIT_REPO_MSG } from '@/common/constant'
 import request from '@/utils/request'
 
 /**
@@ -61,9 +61,9 @@ export const getAllRepoList = async (owner: string) => {
  */
 export const initRepoREADME = async (userConfigInfo: UserConfigInfoModel) => {
   const README = `
-# Welcome to Fulei
+# Welcome to Shiguang
 
-Fulei 图床是一个基于 GitHub API 的图片托管工具，本仓库用于存放通过 Fulei 上传的图片。
+拾光图床是一个基于 GitHub API 的图片托管工具，本仓库用于存放通过 拾光上传的图片。
 
 图片通过 jsDelivr 等 CDN 对外提供访问，请勿删除本仓库或其提交历史，否则已发布的图片链接会失效。
         `
@@ -75,7 +75,7 @@ Fulei 图床是一个基于 GitHub API 的图片托管工具，本仓库用于�
     url: `/repos/${owner}/${repo}/contents/README.md`,
     method: 'PUT',
     data: {
-      message: FULEI_INIT_REPO_MSG,
+      message: INIT_REPO_MSG,
       branch,
       content: window.btoa(README)
     },

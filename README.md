@@ -1,10 +1,10 @@
 <p align="right">
-  <img width="88" alt="Fulei" src="./public/logo.png">
+  <img width="88" alt="拾光" src="./public/logo.png">
 </p>
 
-# Fulei 图床
+# 拾光图床
 
-Fulei 是我个人博客 [拾光小记](https://blog.073877.xyz/) 配套使用的图床程序：图片不落服务器，直接提交进你自己的 GitHub 仓库，再通过 jsDelivr 等 CDN 对外提供访问。
+拾光是我个人博客 [拾光小记](https://blog.073877.xyz/) 配套使用的图床程序：图片不落服务器，直接提交进你自己的 GitHub 仓库，再通过 jsDelivr 等 CDN 对外提供访问。
 
 - 在线使用，无需下载安装
 - 支持 GitHub OAuth 授权登录与 GitHub Token 登录
@@ -13,7 +13,7 @@ Fulei 是我个人博客 [拾光小记](https://blog.073877.xyz/) 配套使用�
 
 ## 如何使用
 
-1. 用 GitHub OAuth 授权登录（需先安装 Fulei GitHub APP），或填写具有 `repo` 权限的 GitHub Token 登录。
+1. 用 GitHub OAuth 授权登录（需先安装拾光 GitHub APP），或填写具有 `repo` 权限的 GitHub Token 登录。
 2. 在图床配置里确认仓库与分支（默认仓库 `fulei-images-hosting`，分支 `master`）。
 3. 到上传图片页拖拽或粘贴图片，复制生成的链接即可。
 

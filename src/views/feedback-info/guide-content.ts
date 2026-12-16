@@ -46,20 +46,20 @@ const zhCN: GuideContent = {
       key: 'login-oauth',
       icon: '🔐',
       title: '一、OAuth 授权登录（需装 GitHub APP）',
-      desc: '登录页左侧的「GitHub OAuth 授权登录」走的就是这条，前提是必须先在 GitHub 账号上安装 Fulei GitHub APP。没装 App 直接授权，回来也建不了仓库。',
+      desc: '登录页左侧的「GitHub OAuth 授权登录」走的就是这条，前提是必须先在 GitHub 账号上安装拾光 GitHub APP。没装 App 直接授权，回来也建不了仓库。',
       steps: [
-        '先装 App：点登录页下方的「安装 Fulei GitHub APP」（或本页末尾的链接），在 GitHub 页面点 Install。',
+        '先装 App：点登录页下方的「安装拾光 GitHub APP」（或本页末尾的链接），在 GitHub 页面点 Install。',
         '选授权范围：只勾 fulei-images-hosting 这一个仓库就够用，装到全部仓库也支持，按自己的习惯选。',
         '装完回到本站登录页，点「GitHub OAuth 授权登录」，浏览器跳转到 GitHub 授权页，点 Authorize 确认。',
         '授权成功会自动跳回本站并进入「图床配置」，不需要再粘 Token。',
-        '装过 App 之后，登录页「安装 Fulei GitHub APP」后面会多出一个绿色对勾，可以用来确认装没装成功。'
+        '装过 App 之后，登录页「安装拾光 GitHub APP」后面会多出一个绿色对勾，可以用来确认装没装成功。'
       ],
       tips: [
         'OAuth 只是把「你是谁」告诉本站，图片依旧写进你自己的仓库，不经过任何第三方服务器。',
         '点了没反应、或跳转被公司网络拦下，直接用方式二填 Token，功能完全一样。',
         '同一个浏览器换了访问域名（IP:端口 → 正式域名）之后，需要重新授权一次。'
       ],
-      links: [{ text: '安装 Fulei GitHub APP', url: APP_INSTALL_URL }]
+      links: [{ text: '安装拾光 GitHub APP', url: APP_INSTALL_URL }]
     },
     {
       key: 'login-token',
@@ -152,7 +152,7 @@ const zhCN: GuideContent = {
       qa: [
         {
           q: 'OAuth 授权完，页面还提示没装 GitHub APP',
-          a: '多半是 App 装到了另一个 GitHub 账号，或者装在组织上但没勾到目标仓库。重新点「安装 Fulei GitHub APP」，在仓库选择里勾上 fulei-images-hosting 再回来授权。'
+          a: '多半是 App 装到了另一个 GitHub 账号，或者装在组织上但没勾到目标仓库。重新点「安装拾光 GitHub APP」，在仓库选择里勾上 fulei-images-hosting 再回来授权。'
         },
         {
           q: 'Token 明明勾了 repo，还是 403',
@@ -181,8 +181,8 @@ const zhCN: GuideContent = {
       icon: '📚',
       title: '九、更多资料',
       links: [
-        { text: 'Fulei 项目仓库（AGPL-3.0）', url: REPO_URL },
-        { text: '拾光小记：用 Docker 搭一个 Fulei 图床', url: POST_URL }
+        { text: '拾光项目仓库（AGPL-3.0）', url: REPO_URL },
+        { text: '拾光小记：用 Docker 搭一个 拾光图床', url: POST_URL }
       ]
     }
   ]
@@ -199,20 +199,20 @@ const zhTW: GuideContent = {
       key: 'login-oauth',
       icon: '🔐',
       title: '一、OAuth 授權登入（需安裝 GitHub APP）',
-      desc: '登入頁左側的「GitHub OAuth 授權登入」走的就是這條，前提是必須先在 GitHub 帳號上安裝 Fulei GitHub APP。沒裝 App 直接授權，回來也建不了倉庫。',
+      desc: '登入頁左側的「GitHub OAuth 授權登入」走的就是這條，前提是必須先在 GitHub 帳號上安裝 拾光 GitHub APP。沒裝 App 直接授權，回來也建不了倉庫。',
       steps: [
-        '先裝 App：點登入頁下方的「安裝 Fulei GitHub APP」（或本頁末尾的連結），在 GitHub 頁面點 Install。',
+        '先裝 App：點登入頁下方的「安裝 拾光 GitHub APP」（或本頁末尾的連結），在 GitHub 頁面點 Install。',
         '選授權範圍：只勾 fulei-images-hosting 這一個倉庫就夠用，裝到全部倉庫也支援，按自己的習慣選。',
         '裝完回到本站登入頁，點「GitHub OAuth 授權登入」，瀏覽器跳轉到 GitHub 授權頁，點 Authorize 確認。',
         '授權成功會自動跳回本站並進入「圖床設定」，不需要再貼 Token。',
-        '裝過 App 之後，登入頁「安裝 Fulei GitHub APP」後面會多出一個綠色勾勾，可以用來確認裝沒裝成功。'
+        '裝過 App 之後，登入頁「安裝 拾光 GitHub APP」後面會多出一個綠色勾勾，可以用來確認裝沒裝成功。'
       ],
       tips: [
         'OAuth 只是把「你是誰」告訴本站，圖片依舊寫進你自己的倉庫，不經過任何第三方伺服器。',
         '點了沒反應、或跳轉被公司網路攔下，直接用方式二填 Token，功能完全一樣。',
         '同一個瀏覽器換了存取網域（IP:連接埠 → 正式網域）之後，需要重新授權一次。'
       ],
-      links: [{ text: '安裝 Fulei GitHub APP', url: APP_INSTALL_URL }]
+      links: [{ text: '安裝 拾光 GitHub APP', url: APP_INSTALL_URL }]
     },
     {
       key: 'login-token',
@@ -305,7 +305,7 @@ const zhTW: GuideContent = {
       qa: [
         {
           q: 'OAuth 授權完，頁面還提示沒裝 GitHub APP',
-          a: '多半是 App 裝到了另一個 GitHub 帳號，或者裝在組織上但沒勾到目標倉庫。重新點「安裝 Fulei GitHub APP」，在倉庫選擇裡勾上 fulei-images-hosting 再回來授權。'
+          a: '多半是 App 裝到了另一個 GitHub 帳號，或者裝在組織上但沒勾到目標倉庫。重新點「安裝 拾光 GitHub APP」，在倉庫選擇裡勾上 fulei-images-hosting 再回來授權。'
         },
         {
           q: 'Token 明明勾了 repo，還是 403',
@@ -334,8 +334,8 @@ const zhTW: GuideContent = {
       icon: '📚',
       title: '九、更多資料',
       links: [
-        { text: 'Fulei 專案倉庫（AGPL-3.0）', url: REPO_URL },
-        { text: '拾光小記：用 Docker 架一個 Fulei 圖床', url: POST_URL }
+        { text: '拾光專案倉庫（AGPL-3.0）', url: REPO_URL },
+        { text: '拾光小記：用 Docker 架一個 拾光圖床', url: POST_URL }
       ]
     }
   ]
@@ -352,20 +352,20 @@ const en: GuideContent = {
       key: 'login-oauth',
       icon: '🔐',
       title: '1. OAuth sign in (requires the GitHub App)',
-      desc: 'This is the “GitHub OAuth” button on the left of the login page. It requires the Fulei GitHub App to be installed on your GitHub account first; authorizing without the App cannot create a repository.',
+      desc: 'This is the “GitHub OAuth” button on the left of the login page. It requires the Shiguang GitHub App to be installed on your GitHub account first; authorizing without the App cannot create a repository.',
       steps: [
-        'Install the App: click “Install Fulei GitHub APP” at the bottom of the login page (or the link at the end of this page), then click Install on GitHub.',
+        'Install the App: click “Install Shiguang GitHub APP” at the bottom of the login page (or the link at the end of this page), then click Install on GitHub.',
         'Pick the scope: ticking only fulei-images-hosting is enough, but all repositories also works. Choose what you prefer.',
         'Back on the login page, click “GitHub OAuth” and confirm with Authorize on GitHub.',
         'You are sent back to this site and land on the repository setup page. No token to paste.',
-        'Once the App is installed, a green check appears after “Install Fulei GitHub APP” on the login page.'
+        'Once the App is installed, a green check appears after “Install Shiguang GitHub APP” on the login page.'
       ],
       tips: [
         'OAuth only tells this site who you are. Images still go into your own repository and never touch a third-party server.',
         'If nothing happens or your company network blocks the redirect, use the token method below. It has the same features.',
         'Changing the site domain in the same browser (IP:port to a real domain) requires authorizing again.'
       ],
-      links: [{ text: 'Install Fulei GitHub APP', url: APP_INSTALL_URL }]
+      links: [{ text: 'Install Shiguang GitHub APP', url: APP_INSTALL_URL }]
     },
     {
       key: 'login-token',
@@ -461,7 +461,7 @@ const en: GuideContent = {
       qa: [
         {
           q: 'After authorizing, the page still says the GitHub App is missing',
-          a: 'Usually the App was installed on a different account, or on an organization without the target repository ticked. Click “Install Fulei GitHub APP” again, tick fulei-images-hosting and authorize once more.'
+          a: 'Usually the App was installed on a different account, or on an organization without the target repository ticked. Click “Install Shiguang GitHub APP” again, tick fulei-images-hosting and authorize once more.'
         },
         {
           q: 'The token has repo scope but uploads still return 403',
@@ -490,8 +490,8 @@ const en: GuideContent = {
       icon: '📚',
       title: '9. More resources',
       links: [
-        { text: 'Fulei repository (AGPL-3.0)', url: REPO_URL },
-        { text: 'Shiguang Notes: hosting Fulei with Docker', url: POST_URL }
+        { text: 'Shiguang repository (AGPL-3.0)', url: REPO_URL },
+        { text: 'Shiguang Notes: hosting Shiguang with Docker', url: POST_URL }
       ]
     }
   ]

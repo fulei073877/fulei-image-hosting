@@ -1,6 +1,6 @@
 {
   "brand": {
-    "name": "Fulei Image Hosting",
+    "name": "Shiguang Image Hosting",
     "sub": "Shiguang Notes · Album"
   },
   "repo": "Repository",
@@ -265,8 +265,8 @@
   "toggle_language_msg": "Detected that your IP belongs to {region}. Do you want to switch to {language}?",
   "authorization": {
     "msg_1": "GitHub OAuth authorization has expired. Please reauthorize.",
-    "msg_2": "Fulei APP is not installed on GitHub, no operational permissions currently.",
-    "msg_3": "Fulei GitHub APP installed successfully. Would you like to authorize and log in?",
+    "msg_2": "Shiguang APP is not installed on GitHub, no operational permissions currently.",
+    "msg_3": "Shiguang GitHub APP installed successfully. Would you like to authorize and log in?",
     "msg_4": "Authorization failed. Please try again later.",
     "btn_1": "Install Now",
     "loading_1": "Authorizing login...",
@@ -276,9 +276,9 @@
     "text_4": "GitHub Token has expired. Please reauthorize login.",
     "text_5": "Logging in using GitHub Token",
     "text_7": "Switch",
-    "text_8": "No token needed — install the Fulei GitHub App and sign in with one click.",
+    "text_8": "No token needed — install the Shiguang GitHub App and sign in with one click.",
     "text_9": "Already have an access token? Paste a token with repo read/write scope to connect.",
-    "text_11": "Install Fulei GitHub APP",
+    "text_11": "Install Shiguang GitHub APP",
     "text_12": "Create GitHub Token",
     "text_13": "Authorize now",
     "text_14": "Revoke the authorization on GitHub at any time",
@@ -290,13 +290,13 @@
     "text_20": "Recommended",
     "text_21": "Please enter your GitHub Token",
     "text_22": "Token verification failed. Check that this token has repo scope.",
-    "login_title": "Sign in to Fulei",
+    "login_title": "Sign in to Shiguang",
     "login_sub": "Sign in to upload images and manage your hosting",
     "method_oauth": "GitHub OAuth",
     "method_token": "Token",
     "close": "Close",
-    "msg_5": "Fulei GitHub App installed, continuing authorization…",
-    "msg_6": "Fulei GitHub App is required, redirecting to the install page…",
+    "msg_5": "Shiguang GitHub App installed, continuing authorization…",
+    "msg_6": "Shiguang GitHub App is required, redirecting to the install page…",
     "msg_7": "Token exchange service unreachable: pnpm dev starts it automatically (port 4010); if it still fails, check whether the port is occupied",
     "msg_8": "The token exchange endpoint returned no token: production needs a working /api/github-authorize backend, pure static hosting cannot exchange tokens",
     "msg_9": "Token exchange service is not configured: add GITHUB_CLIENT_ID and GITHUB_CLIENT_SECRET to your deployment platform env vars and redeploy, or sign in with a Token for now"

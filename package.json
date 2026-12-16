@@ -74,5 +74,5 @@
     "vite": "~2.7.13",
     "vite-plugin-pwa": "^0.12.8"
   },
-  "description": "Fulei 图床：基于 GitHub API 的图片托管工具"
+  "description": "拾光图床：基于 GitHub API 的图片托管工具"
 }

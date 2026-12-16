@@ -1,5 +1,5 @@
 import request from '@/utils/request'
-import { FULEI_REPO_NAME } from '@/common/constant'
+import { PROJECT_REPO } from '@/common/constant'
 
 /**
  * 获取 GitHub 用户信息
@@ -13,7 +13,7 @@ export const getGitHubUserInfo = (token: string) => {
   })
 }
 
-export const starredRepo = (repo: string = FULEI_REPO_NAME) => {
+export const starredRepo = (repo: string = PROJECT_REPO) => {
   return request({
     url: `/user/starred/${repo}`,
     method: 'PUT',
