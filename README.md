@@ -73,6 +73,11 @@ OAuth 授权登录依赖一个 GitHub App 和一个换 Token 的小后端：`cli
 
 建好后记下 **Client ID**，并在 App 设置页点「Generate a new client secret」拿到 **Client Secret**（只显示一次）。手动建也行，参数与上表一致。
 
+> **App 和 Secret 是私有的，不能共用。** `Client Secret` 只在 App 所有者登录 GitHub 后、在 `Settings → Developer settings → GitHub Apps → 你的 App → Client secrets` 里生成和查看，页面关掉就再也看不到（只能重新生成，旧的立即失效）。所以别人部署这套程序时，必须自己注册一个 App、自己生成 Secret；拿别人的 Client ID 配自己的 Secret 一定换不到 Token（GitHub 返回 `incorrect_client_credentials`）。
+>
+> 变量值从哪来，一句话记法：`VITE_CLIENT_ID` / `GITHUB_CLIENT_ID` 来自 App 页顶部的 **Client ID**；`GITHUB_CLIENT_SECRET` 来自同一页的 **Client secrets → Generate a new client secret**；`VITE_APP_SLUG` 来自 App 的公开链接 `https://github.com/apps/<slug>`。
+
+
 ### 2. 换 Token 后端（三种放法，选一种）
 
 | 方式 | 文件 | 适用 |
@@ -116,7 +121,7 @@ GITHUB_CLIENT_ID=xxx GITHUB_CLIENT_SECRET=xxx node server/node.mjs
 | `VITE_INSTALL_URL_USER` | `https://github.com/apps/shiguang-image-hosting/installations/new/permissions?target_id=` | 同上，尾部保留 `target_id=` | 个人账号维度的安装入口 |
 | `VITE_APP_SLUG` | `shiguang-image-hosting` | `<你的slug>` | App slug，用于在页面里拼安装链接 |
 | `VITE_PROJECT_REPO` | `fulei073877/fulei-image-hosting` | `<你的账号>/<你的仓库>` | 本项目源码仓库，用于「给项目点 Star」 |
-| `VITE_PAGES_DOMAIN` | `blog.073877.xyz` | 留空用 `{{owner}}.github.io` | 图床仓库 Pages 的域名。给 Pages 绑了自定义域名就填这里，国内直连 `github.io` 常被污染，走自有域名更稳 |
+| `VITE_PAGES_DOMAIN` | 留空 | 留空用 `{{owner}}.github.io`；填了就给图片链接换成你的 Pages 自定义域 | 图床仓库 Pages 的域名。国内直连 `github.io` 常被污染，绑了自定义域（如 `img.example.com`）就填这里。也可以不改变量，在站点「设置 → 图片链接规则」里直接改 GitHub Pages 那条规则 |
 | `VITE_USE_PWA` | 生产 `true`、开发 `false` | 按需 | 是否生成并注册 Service Worker |
 
 ### 后端换 Token 变量（EdgeOne / Cloudflare Functions、Worker、Docker 通用）
