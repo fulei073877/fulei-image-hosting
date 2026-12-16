@@ -4,10 +4,10 @@
     :class="{ folded: store.getters.getGlobalSettings.folded }"
   >
     <div class="brand-box" @click="router.push('/')">
-      <img class="brand-logo" :src="logoUrl" alt="拾光图床" />
+      <img class="brand-logo" :src="logoUrl" :alt="$t('brand.name')" />
       <div class="brand-text">
-        <div class="brand-name">拾光图床</div>
-        <div class="brand-sub">拾光小记 · 图床</div>
+        <div class="brand-name">{{ $t('brand.name') }}</div>
+        <div class="brand-sub">{{ $t('brand.sub') }}</div>
       </div>
     </div>
 

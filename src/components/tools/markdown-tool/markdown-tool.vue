@@ -117,8 +117,15 @@
       <div class="option-row">
         <span class="option-label">{{ $t('tool.bg_image') }}</span>
         <div class="bg-image-actions">
-          <el-button size="small" plain @click="pickBgImage">
-            {{ bgImageName || $t('tool.pick') }}
+          <el-button
+            class="bg-pick-btn"
+            size="small"
+            plain
+            :title="bgImageName || $t('tool.pick')"
+            @click="pickBgImage"
+          >
+            <el-icon class="bg-pick-icon"><IEpPictureFilled /></el-icon>
+            <span class="bg-pick-name">{{ bgImageName || $t('tool.pick') }}</span>
           </el-button>
           <el-button v-if="bgImageUrl" size="small" plain @click="clearBgImage">
             {{ $t('reset') }}
@@ -408,28 +415,28 @@ onMounted(() => {
     display flex
     flex-direction column
     gap 10rem
-}
+  }
 
   .style-row {
     display flex
     gap 10rem
     align-items center
     justify-content space-between
-}
+  }
 
   .style-label {
     flex-shrink 0
     color #6b7280
     font-size 12rem
     white-space nowrap
-}
+  }
 
   .style-select {
     width 118rem
-}
+  }
 
   .style-number {
     width 92rem
-}
+  }
 }
 </style>

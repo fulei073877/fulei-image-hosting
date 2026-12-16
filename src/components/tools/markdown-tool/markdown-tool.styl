@@ -188,10 +188,38 @@ $editor-width = 240rem
 
     .bg-image-actions {
       display flex
-      gap 8rem
+      flex-direction column
+      gap 6rem
 
       .el-button {
+        width 100%
         margin-left 0
+      }
+
+      .bg-pick-btn {
+        display flex
+        justify-content flex-start
+        width 100%
+        overflow hidden
+
+        :deep(> span) {
+          display flex
+          align-items center
+          min-width 0
+          overflow hidden
+        }
+      }
+
+      .bg-pick-icon {
+        flex-shrink 0
+        margin-right 5rem
+        font-size 13rem
+      }
+
+      .bg-pick-name {
+        overflow hidden
+        white-space nowrap
+        text-overflow ellipsis
       }
     }
 

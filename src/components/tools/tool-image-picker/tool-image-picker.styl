@@ -1,21 +1,24 @@
+// 与上传页选图区（getting-images）保持同一版式：实线描边、圆形图标底、300rem 高度
 .tool-image-picker {
+  position relative
+  z-index 1
   display flex
   flex-direction column
   align-items center
   justify-content center
   box-sizing border-box
   width 100%
-  min-height 240rem
-  padding 34rem 20rem
+  min-height 300rem
+  padding 20rem
   background var(--background-color-2)
-  border 1px dashed var(--border-color)
+  border 1px solid var(--border-color)
   border-radius 14rem
   cursor pointer
-  transition border-color 0.2s ease, background 0.2s ease, transform 0.2s ease
+  transition all 0.2s ease
 
   &:hover
   &.dragging {
-    background var(--el-color-primary-light-9)
+    background rgba(73, 117, 198, 0.05)
     border-color var(--el-color-primary)
   }
 
@@ -24,42 +27,42 @@
   }
 
   &.compact {
-    min-height 132rem
-    padding 20rem 16rem
+    min-height 150rem
+    padding 16rem
   }
 
   .picker-icon-box {
     display flex
     align-items center
     justify-content center
+    box-sizing border-box
     width 64rem
     height 64rem
-    margin-bottom 14rem
-    background var(--el-color-primary-light-9)
-    border-radius 20rem
+    margin-bottom 10rem
+    background rgba(73, 117, 198, 0.1)
+    border-radius 50%
     transition background 0.2s ease
 
     .picker-icon {
       color var(--el-color-primary)
-      font-size 30rem
+      font-size 36rem
     }
   }
 
   &.compact .picker-icon-box {
     width 44rem
     height 44rem
-    margin-bottom 10rem
-    border-radius 14rem
 
     .picker-icon {
-      font-size 22rem
+      font-size 24rem
     }
   }
 
   .picker-text {
-    color var(--text-color-3)
-    font-size 13rem
+    color var(--text-color-4)
+    font-size 14rem
     text-align center
+    user-select none
   }
 
   .picker-hint {
@@ -67,6 +70,7 @@
     color var(--text-color-4)
     font-size 12rem
     text-align center
+    user-select none
   }
 
   &.compact .picker-hint {

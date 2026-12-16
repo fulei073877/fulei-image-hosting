@@ -1,4 +1,8 @@
 {
+  "brand": {
+    "name": "Fulei Image Hosting",
+    "sub": "Shiguang Notes · Album"
+  },
   "repo": "Repository",
   "branch": "Branch",
   "dir": "Directory",
@@ -286,10 +290,16 @@
     "text_20": "Recommended",
     "text_21": "Please enter your GitHub Token",
     "text_22": "Token verification failed. Check that this token has repo scope.",
+    "login_title": "Sign in to Fulei",
+    "login_sub": "Sign in to upload images and manage your hosting",
+    "method_oauth": "GitHub OAuth",
+    "method_token": "Token",
+    "close": "Close",
     "msg_5": "Fulei GitHub App installed, continuing authorization…",
     "msg_6": "Fulei GitHub App is required, redirecting to the install page…",
     "msg_7": "Token exchange service unreachable: pnpm dev starts it automatically (port 4010); if it still fails, check whether the port is occupied",
-    "msg_8": "The token exchange endpoint returned no token: production needs a working /api/github-authorize backend, pure static hosting cannot exchange tokens"
+    "msg_8": "The token exchange endpoint returned no token: production needs a working /api/github-authorize backend, pure static hosting cannot exchange tokens",
+    "msg_9": "Token exchange service is not configured: add GITHUB_CLIENT_ID and GITHUB_CLIENT_SECRET to your deployment platform env vars and redeploy, or sign in with a Token for now"
   },
   "tool": {
     "pick": "Choose image",
@@ -310,6 +320,9 @@
     "crop": "Crop and download",
     "crop_tip": "Drag the box to move, drag corners to resize",
     "rows": "Rows",
+    "preset": "Grid style",
+    "preset_nine": "Nine-grid",
+    "preset_free": "Custom",
     "cols": "Columns",
     "slice": "Split",
     "download_all": "Download all",

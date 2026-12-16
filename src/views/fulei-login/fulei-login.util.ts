@@ -3,11 +3,14 @@ import axios from 'axios'
 import { store } from '@/stores'
 import { FULEI_APP_SLUG, GITHUB_AUTHORIZE_EXPIRE } from '@/common/constant'
 import { getUserInstallations } from '@/common/api'
-import router from '@/router'
 import i18n from '@/plugins/vue/i18n'
 
 const redirect_uri = import.meta!.env.VITE_REDIRECT_URI
 const authorize_api = import.meta!.env.VITE_AUTHORIZE_API as string
+
+// 懒加载 router：本文件被登录页引用，而登录页又被 router/index.ts 静态引入，
+// 顶层 import router 会形成循环依赖（白屏 / TDZ），改成调用时再取
+const getRouter = async () => (await import('@/router')).default
 
 /**
  * 判断授权获取的 Token 是否已过期
@@ -34,11 +37,14 @@ export const goInstallApp = async () => {
 
 /**
  * 探测换 Token 服务是否可用（避免跳一圈 GitHub 回来才发现后端没起）
- * @returns true 可用 / false 不可用 / null 无法判断
+ * @returns { ok, reason } reason: ok 可用 / offline 接口不存在或网络不通 / unconfigured 接口在但缺凭据
  */
-export const pingAuthorizeServer = async (): Promise<boolean> => {
+export const pingAuthorizeServer = async (): Promise<{
+  ok: boolean
+  reason: 'ok' | 'offline' | 'unconfigured'
+}> => {
   if (!authorize_api) {
-    return false
+    return { ok: false, reason: 'offline' }
   }
   try {
     // 不带 code 请求：服务可用时会立刻返回 JSON（missing code），不会真的去换 Token
@@ -49,10 +55,15 @@ export const pingAuthorizeServer = async (): Promise<boolean> => {
     const text = await res.text()
 
     // 静态托管会把 index.html 回给任意路径，JSON 解析失败即视为接口不存在
-    JSON.parse(text)
-    return true
+    const body = JSON.parse(text)
+
+    if (body?.msg === 'server not configured') {
+      return { ok: false, reason: 'unconfigured' }
+    }
+
+    return { ok: true, reason: 'ok' }
   } catch (e) {
-    return false
+    return { ok: false, reason: 'offline' }
   }
 }
 
@@ -119,6 +130,7 @@ export const resumeAfterInstall = async (): Promise<boolean> => {
     duration: 1600
   })
 
+  const router = await getRouter()
   router.push({ path: '/config', query: { auto: '1' } })
   return true
 }
@@ -218,6 +230,7 @@ export const githubAppAuthorizeCallback = async () => {
         }
 
         // 跳转到图床配置页面，进行一键自动配置（hash 路由必须走 router）
+        const router = await getRouter()
         router.push({ path: '/config', query: { auto: '1' } })
         return
       }
@@ -230,13 +243,15 @@ export const githubAppAuthorizeCallback = async () => {
 
       let msg = i18n.global.t('authorization.msg_4')
 
-      if (offline) {
+      if (detail === 'server not configured') {
+        msg = i18n.global.t('authorization.msg_9')
+      } else if (offline) {
         msg = i18n.global.t('authorization.msg_7')
       } else if (detail) {
         msg = `${i18n.global.t('authorization.msg_4')}（${detail}）`
       }
 
-      ElMessage.error({ message: msg, duration: 8000 })
+      ElMessage.error({ message: msg, duration: 9000 })
     }
   }
 }
@@ -250,7 +265,8 @@ export const initGithubAuthorize = async () => {
   ).value
 
   const goLoginPage = async (cb?: any) => {
-    router.push({ path: '/login', query: { jump: '0' } }).then(() => {
+    const router = await getRouter()
+    router.push({ path: '/', query: { jump: '0' } }).then(() => {
       // eslint-disable-next-line no-unused-expressions
       cb && cb()
     })

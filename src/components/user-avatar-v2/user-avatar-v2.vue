@@ -66,14 +66,14 @@ const store = useStore()
 const userConfigInfo = computed(() => store.getters.getUserConfigInfo).value
 
 const onLogin = () => {
-  router.push('/login')
+  router.push({ path: '/', query: { jump: '0' } })
   document.body.click()
 }
 
 // 退出登录
 const onLogout = () => {
   store.dispatch('LOGOUT')
-  router.push('/login')
+  router.push({ path: '/', query: { jump: '0' } })
   document.body.click()
   setTimeout(() => {
     window.location.reload()

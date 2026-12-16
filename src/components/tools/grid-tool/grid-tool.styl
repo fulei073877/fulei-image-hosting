@@ -17,7 +17,6 @@ $side-width = 250rem
     overflow-y auto
 
     &.no-img {
-      justify-content center
       width 'calc(100% - %s)' % $side-width
     }
 
@@ -139,6 +138,46 @@ $side-width = 250rem
         width 56rem
         color var(--text-color-3)
         font-size 13rem
+      }
+    }
+
+    .preset-row {
+      align-items flex-start
+
+      .option-label {
+        width auto
+        margin-right 8rem
+        padding-top 2rem
+        white-space nowrap
+      }
+    }
+
+    .preset-chips {
+      display flex
+      flex 1
+      flex-wrap wrap
+      gap 6rem
+
+      .preset-chip {
+        padding 4rem 9rem
+        color var(--text-color-3)
+        font-size 12rem
+        background var(--background-color-2)
+        border 1px solid var(--border-color)
+        border-radius 999rem
+        cursor pointer
+        transition all 0.18s ease
+
+        &:hover {
+          color var(--el-color-primary)
+          border-color var(--el-color-primary)
+        }
+
+        &.active {
+          color var(--el-color-primary)
+          background var(--el-color-primary-light-9)
+          border-color var(--el-color-primary)
+        }
       }
     }
 

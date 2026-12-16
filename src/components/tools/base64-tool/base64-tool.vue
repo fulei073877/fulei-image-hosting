@@ -10,46 +10,48 @@
       />
     </div>
 
-    <div class="base64-tool-right" :class="{ 'no-img': tab === 'toBase64' && !imgList.length }">
-      <el-radio-group v-model="tab" size="small" class="tab-group">
-        <el-radio-button label="toBase64">{{ $t('tool.img_to_base64') }}</el-radio-button>
-        <el-radio-button label="toImage">{{ $t('tool.base64_to_img') }}</el-radio-button>
-      </el-radio-group>
+    <div class="base64-tool-right" :class="{ 'no-img': !(tab === 'toBase64' && imgList.length) }">
+      <div class="base64-inner">
+        <el-radio-group v-model="tab" size="small" class="tab-group">
+          <el-radio-button label="toBase64">{{ $t('tool.img_to_base64') }}</el-radio-button>
+          <el-radio-button label="toImage">{{ $t('tool.base64_to_img') }}</el-radio-button>
+        </el-radio-group>
 
-      <template v-if="tab === 'toBase64'">
-        <getting-images ref="gettingImagesRef" @getImgList="getImgList"></getting-images>
+        <template v-if="tab === 'toBase64'">
+          <getting-images ref="gettingImagesRef" @getImgList="getImgList"></getting-images>
 
-        <div class="user-operate">
-          <el-button v-if="imgList.length" plain type="warning" @click="reset">
-            {{ $t('reset') }}
-          </el-button>
-        </div>
-      </template>
+          <div class="user-operate">
+            <el-button v-if="imgList.length" plain type="warning" @click="reset">
+              {{ $t('reset') }}
+            </el-button>
+          </div>
+        </template>
 
-      <template v-else>
-        <el-input
-          v-model="base64Input"
-          type="textarea"
-          resize="none"
-          class="base64-input"
-          :placeholder="$t('tool.base64_input')"
-          @input="parseBase64"
-        />
+        <template v-else>
+          <el-input
+            v-model="base64Input"
+            type="textarea"
+            resize="none"
+            class="base64-input"
+            :placeholder="$t('tool.base64_input')"
+            @input="parseBase64"
+          />
 
-        <div class="base64-operate">
-          <el-button plain @click="clearBase64">{{ $t('tool.clear') }}</el-button>
-          <el-button v-if="resultFile" plain type="primary" @click="download">
-            {{ $t('tool.download') }}
-          </el-button>
-        </div>
+          <div class="base64-operate">
+            <el-button plain @click="clearBase64">{{ $t('tool.clear') }}</el-button>
+            <el-button v-if="resultFile" plain type="primary" @click="download">
+              {{ $t('tool.download') }}
+            </el-button>
+          </div>
 
-        <div v-if="resultUrl" class="base64-preview border-box">
-          <img :src="resultUrl" alt="base64" />
-        </div>
-        <div v-else-if="base64Input && parseFailed" class="base64-error">
-          {{ $t('tool.base64_invalid') }}
-        </div>
-      </template>
+          <div v-if="resultUrl" class="base64-preview border-box">
+            <img :src="resultUrl" alt="base64" />
+          </div>
+          <div v-else-if="base64Input && parseFailed" class="base64-error">
+            {{ $t('tool.base64_invalid') }}
+          </div>
+        </template>
+      </div>
     </div>
   </div>
 </template>

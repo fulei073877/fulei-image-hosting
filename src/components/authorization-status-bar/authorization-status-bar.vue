@@ -25,9 +25,11 @@
 
 <script setup lang="ts">
 import { shallowRef, computed } from 'vue'
-import router from '@/router'
+import { useRouter } from 'vue-router'
 import { store } from '@/stores'
 import { isAuthorizeExpire } from '@/views/fulei-login/fulei-login.util'
+
+const router = useRouter()
 
 const icon = shallowRef({ IEpCheck, IEpClose, IEpSwitch })
 
@@ -36,7 +38,7 @@ const { token, isAutoAuthorize, installed } = computed(
 ).value
 
 const onOK = () => {
-  router.push({ path: '/login', query: { jump: '0' } })
+  router.push({ path: '/', query: { jump: '0' } })
 }
 </script>
 

@@ -52,6 +52,21 @@
       <template v-if="imgSource">
         <tool-image-picker class="side-repick" compact @pick="onPick" />
 
+        <div class="option-row preset-row">
+          <span class="option-label">{{ $t('tool.preset') }}</span>
+          <div class="preset-chips">
+            <button
+              v-for="item in presets"
+              :key="item.label"
+              class="preset-chip"
+              :class="{ active: rows === item.rows && cols === item.cols }"
+              @click="applyPreset(item.rows, item.cols)"
+            >
+              {{ item.label }}
+            </button>
+          </div>
+        </div>
+
         <div class="option-row">
           <span class="option-label">{{ $t('tool.rows') }}</span>
           <el-input-number v-model="rows" :min="1" :max="6" size="small" @change="clearSlices" />
@@ -76,9 +91,10 @@
 </template>
 
 <script setup lang="ts">
-import { ref } from 'vue'
+import { computed, ref } from 'vue'
 import { ImageHandleResult } from '@/common/model'
 import { downloadImage, loadImage, sliceCanvas, blobToFile } from '@/utils'
+import i18n from '@/plugins/vue/i18n'
 
 interface SliceItem {
   name: string
@@ -99,6 +115,13 @@ const slicing = ref<boolean>(false)
 const clearSlices = () => {
   slices.value = []
 }
+
+// 快捷样式：九宫格 3×3 点一下直接切好
+const presets = computed(() => [
+  { label: '2×2', rows: 2, cols: 2 },
+  { label: i18n.global.t('tool.preset_nine'), rows: 3, cols: 3 },
+  { label: '4×4', rows: 4, cols: 4 }
+])
 
 const onPick = async (res: ImageHandleResult) => {
   imgSource.value = res.base64
@@ -151,6 +174,17 @@ const downloadAll = async () => {
     downloadImage(item.file)
     // eslint-disable-next-line no-await-in-loop
     await new Promise((resolve) => setTimeout(resolve, 260))
+  }
+}
+
+// 套用快捷样式，选好图后一键切成九宫格
+const applyPreset = async (r: number, c: number) => {
+  rows.value = r
+  cols.value = c
+  clearSlices()
+
+  if (imgElement.value && imgSource.value) {
+    await slice()
   }
 }
 </script>

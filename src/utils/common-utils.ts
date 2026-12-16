@@ -152,7 +152,7 @@ export const throttle = <T extends (...args: any[]) => void>(func: T, wait: numb
  */
 export const setWindowTitle = (title: string) => {
   if (title) {
-    ;(<any>window).document.title = `${i18n.global.t(title)} | 拾光图床`
+    ;(<any>window).document.title = `${i18n.global.t(title)} | ${i18n.global.t('brand.name')}`
   }
 }
 

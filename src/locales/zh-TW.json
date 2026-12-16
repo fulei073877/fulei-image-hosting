@@ -1,4 +1,8 @@
 {
+  "brand": {
+    "name": "拾光圖床",
+    "sub": "拾光小記 · 圖床"
+  },
   "repo": "倉庫",
   "branch": "分支",
   "dir": "目錄",
@@ -286,10 +290,16 @@
     "text_20": "推薦",
     "text_21": "請填寫 GitHub Token",
     "text_22": "Token 驗證失敗，請檢查該 Token 是否具備 repo 權限",
+    "login_title": "登入拾光圖床",
+    "login_sub": "登入後即可上傳圖片、管理自己的圖床",
+    "method_oauth": "GitHub 授權",
+    "method_token": "Token 登入",
+    "close": "關閉",
     "msg_5": "Fulei GitHub APP 已安裝，正在繼續授權…",
     "msg_6": "還需要安裝 Fulei GitHub APP，正在跳轉安裝頁…",
     "msg_7": "換 Token 服務沒有連上：pnpm dev 會自動啟動它（連接埠 4010），若仍失敗請檢查連接埠是否被占用",
-    "msg_8": "換 Token 接口沒有回傳結果：線上部署必須同時提供 /api/github-authorize 後端接口，純靜態託管無法換取 Token"
+    "msg_8": "換 Token 接口沒有回傳結果：線上部署必須同時提供 /api/github-authorize 後端接口，純靜態託管無法換取 Token",
+    "msg_9": "線上換 Token 服務未配置：請在部署平台（EdgeOne Pages / Cloudflare Pages）的環境變數中加入 GITHUB_CLIENT_ID 與 GITHUB_CLIENT_SECRET，重新部署後再試；也可以先用 Token 登入"
   },
   "tool": {
     "pick": "選擇圖片",
@@ -310,6 +320,9 @@
     "crop": "裁切並下載",
     "crop_tip": "拖動選框移動區域，拖動四角改變大小",
     "rows": "列",
+    "preset": "九宮格樣式",
+    "preset_nine": "九宮格",
+    "preset_free": "自訂",
     "cols": "欄",
     "slice": "切圖",
     "download_all": "全部下載",

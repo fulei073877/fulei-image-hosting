@@ -1,188 +1,309 @@
-.login-container {
-  display grid
-  grid-template-columns repeat(auto-fit, minmax(330rem, 1fr))
-  grid-auto-rows 1fr
-  gap 20rem
-  align-items stretch
+.login-mask {
+  position fixed
+  top 0
+  right 0
+  bottom 0
+  left 0
+  z-index 2000
+  display flex
+  align-items center
+  justify-content center
+  padding 24rem
+  overflow auto
+  background rgba(28, 46, 78, 0.28)
+  backdrop-filter blur(6px)
+  animation mask-in 0.2s ease
 
-  .login-card {
+  .login-dialog {
+    position relative
     display flex
     flex-direction column
     box-sizing border-box
-    padding 30rem 32rem 24rem
+    width 100%
+    max-width 480rem
+    padding 28rem 30rem 24rem
     background var(--background-color)
     border 1px solid var(--border-color)
-    border-radius 18rem
-    box-shadow 0 10rem 30rem -18rem rgba(20, 45, 90, 0.28)
+    border-radius 20rem
+    box-shadow 0 18rem 48rem -20rem rgba(20, 45, 90, 0.45)
+    animation dialog-in 0.24s cubic-bezier(0.22, 0.68, 0.42, 1)
 
-    .card-head {
+    .dialog-close {
+      position absolute
+      top 14rem
+      right 14rem
       display flex
-      align-items flex-start
-      justify-content space-between
-      gap 12rem
-
-      .card-icon {
-        display flex
-        align-items center
-        justify-content center
-        width 58rem
-        height 58rem
-        color var(--text-color-2)
-        background var(--background-color-2)
-        border-radius 15rem
-
-        .github-logo {
-          width 28rem
-          height 28rem
-        }
-      }
-
-      .card-badge {
-        flex-shrink 0
-        padding 5rem 13rem
-        color var(--el-color-primary)
-        font-size 13rem
-        line-height 18rem
-        background var(--el-color-primary-light-9)
-        border-radius 999rem
-      }
-    }
-
-    .card-title {
-      margin 20rem 0 10rem
-      color var(--text-color-2)
-      font-weight 700
-      font-size 27rem
-      line-height 36rem
-    }
-
-    .card-desc {
-      margin 0
-      color var(--text-color-4)
-      font-size 14rem
-      line-height 24rem
-    }
-
-    .card-note {
-      display flex
-      gap 6rem
       align-items center
-      margin 16rem 0 0
+      justify-content center
+      width 28rem
+      height 28rem
+      padding 0
       color var(--text-color-4)
-      font-size 13rem
-      line-height 20rem
-    }
-
-    .token-label {
-      display block
-      margin 22rem 0 9rem
-      color var(--text-color-3)
-      font-weight 600
-      font-size 13rem
-      line-height 20rem
-    }
-
-    .token-input {
-      :deep(.el-input__wrapper) {
-        height 44rem
-        padding 0 12rem
-        border-radius 9rem
-        box-shadow 0 0 0 1px var(--border-color) inset
-
-        &.is-focus {
-          box-shadow 0 0 0 1px var(--el-color-primary) inset
-        }
-      }
-
-      :deep(.el-input__inner) {
-        font-size 14rem
-      }
-
-      :deep(.el-input__suffix) {
-        color var(--text-color-4)
-      }
-
-      .token-eye {
-        color var(--text-color-4)
-        font-size 16rem
-        cursor pointer
-        transition color 0.2s ease-in
-
-        &:hover {
-          color var(--el-color-primary)
-        }
-      }
-    }
-
-    .card-spacer {
-      flex 1
-      min-height 28rem
-    }
-
-    .card-btn {
-      width 100%
-      height 46rem
-      margin 0
       font-size 15rem
-      border-radius 9rem
-
-      .btn-icon {
-        margin-right 6rem
-
-        svg {
-          width 17rem
-          height 17rem
-        }
-      }
-    }
-
-    .card-foot {
-      display flex
-      align-items center
-      justify-content space-between
-      gap 12rem
-      margin-top 20rem
-      font-size 14rem
-      line-height 20rem
-    }
-
-    .foot-link {
-      display flex
-      gap 4rem
-      align-items center
-      color var(--el-color-primary)
+      background transparent
+      border none
+      border-radius 8rem
       cursor pointer
-      transition color 0.2s ease-in
+      transition all 0.18s ease
 
       &:hover {
-        color var(--el-color-primary-light-3)
+        color var(--text-color-2)
+        background var(--background-color-2)
+      }
+    }
+
+    .dialog-head {
+      display flex
+      gap 14rem
+      align-items center
+      padding-right 26rem
+
+      .dialog-logo {
+        flex-shrink 0
+        width 48rem
+        height 48rem
+        object-fit cover
+        border-radius 13rem
       }
 
-      &.muted {
-        color var(--text-color-4)
+      .dialog-head-text {
+        min-width 0
+
+        .dialog-title {
+          margin 0
+          color var(--text-color-2)
+          font-weight 700
+          font-size 21rem
+          line-height 28rem
+        }
+
+        .dialog-sub {
+          margin 4rem 0 0
+          overflow hidden
+          color var(--text-color-4)
+          font-size 12.5rem
+          line-height 18rem
+          white-space nowrap
+          text-overflow ellipsis
+        }
+      }
+    }
+
+    // 登录方式切换
+    .method-switch {
+      display grid
+      grid-template-columns 1fr 1fr
+      gap 8rem
+      margin 22rem 0 18rem
+      padding 5rem
+      background var(--background-color-2)
+      border-radius 13rem
+
+      .method-item {
+        display flex
+        gap 7rem
+        align-items center
+        justify-content center
+        padding 9rem 10rem
+        color var(--text-color-3)
+        font-size 13rem
+        background transparent
+        border 1px solid transparent
+        border-radius 10rem
+        cursor pointer
+        transition all 0.18s ease
 
         &:hover {
+          color var(--text-color-2)
+        }
+
+        &.active {
           color var(--el-color-primary)
+          font-weight 600
+          background var(--background-color)
+          border-color var(--el-color-primary-light-7)
+          box-shadow 0 2rem 8rem -4rem rgba(20, 45, 90, 0.35)
+        }
+
+        .method-logo {
+          width 16rem
+          height 16rem
+          object-fit cover
+          border-radius 4rem
+        }
+
+        .method-icon {
+          font-size 15rem
+        }
+
+        .method-name {
+          white-space nowrap
+        }
+
+        .method-tag {
+          padding 1rem 6rem
+          color var(--el-color-primary)
+          font-weight 400
+          font-size 10.5rem
+          line-height 15rem
+          background var(--el-color-primary-light-9)
+          border-radius 999rem
+        }
+      }
+    }
+
+    .dialog-body {
+      display flex
+      flex-direction column
+
+      .body-desc {
+        margin 0
+        color var(--text-color-4)
+        font-size 13.5rem
+        line-height 22rem
+      }
+
+      .body-note {
+        display flex
+        gap 6rem
+        align-items center
+        margin 12rem 0 0
+        color var(--text-color-4)
+        font-size 12.5rem
+        line-height 18rem
+      }
+
+      .token-label {
+        margin 18rem 0 8rem
+        color var(--text-color-3)
+        font-weight 600
+        font-size 12.5rem
+      }
+
+      .token-input {
+        :deep(.el-input__wrapper) {
+          height 42rem
+          padding 0 12rem
+          border-radius 9rem
+          box-shadow 0 0 0 1px var(--border-color) inset
+
+          &.is-focus {
+            box-shadow 0 0 0 1px var(--el-color-primary) inset
+          }
+        }
+
+        :deep(.el-input__inner) {
+          font-size 13.5rem
+        }
+
+        :deep(.el-input__suffix) {
+          color var(--text-color-4)
+        }
+
+        .token-eye {
+          color var(--text-color-4)
+          font-size 15rem
+          cursor pointer
+          transition color 0.2s ease-in
+
+          &:hover {
+            color var(--el-color-primary)
+          }
         }
       }
 
-      .install-status {
-        color var(--el-color-success)
+      .dialog-btn {
+        width 100%
+        height 44rem
+        margin 20rem 0 0
+        font-size 14.5rem
+        border-radius 10rem
+
+        .btn-logo {
+          width 18rem
+          height 18rem
+          margin-right 7rem
+          object-fit cover
+          border-radius 4rem
+        }
+
+        .btn-icon {
+          margin-right 6rem
+          font-size 16rem
+        }
+      }
+
+      .dialog-foot {
+        display flex
+        gap 12rem
+        align-items center
+        justify-content space-between
+        margin-top 18rem
+        font-size 12.5rem
+        line-height 18rem
+
+        .foot-link {
+          display flex
+          gap 4rem
+          align-items center
+          color var(--el-color-primary)
+          cursor pointer
+          transition color 0.2s ease-in
+
+          &:hover {
+            color var(--el-color-primary-light-3)
+          }
+
+          &.muted {
+            color var(--text-color-4)
+
+            &:hover {
+              color var(--el-color-primary)
+            }
+          }
+
+          .install-status {
+            color var(--el-color-success)
+          }
+        }
       }
     }
   }
 
   +fulei-mobile() {
-    grid-template-columns 1fr
+    align-items flex-start
 
-    .login-card {
+    .login-dialog {
+      margin-top 6vh
       padding 22rem 20rem 18rem
+      border-radius 16rem
 
-      .card-title {
-        margin 16rem 0 8rem
-        font-size 22rem
-        line-height 30rem
+      .dialog-head .dialog-head-text .dialog-title {
+        font-size 18rem
+        line-height 24rem
       }
     }
+  }
+}
+
+@keyframes mask-in {
+  from {
+    opacity 0
+  }
+
+  to {
+    opacity 1
+  }
+}
+
+@keyframes dialog-in {
+  from {
+    transform translateY(10rem) scale(0.98)
+    opacity 0
+  }
+
+  to {
+    transform translateY(0) scale(1)
+    opacity 1
   }
 }
