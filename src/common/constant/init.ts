@@ -2,7 +2,7 @@ export const PROJECT_REPO =
   (import.meta.env.VITE_PROJECT_REPO as string) || 'fulei073877/fulei-image-hosting'
 
 // GitHub App 的 slug（安装页地址 /api 里比对用的那段），App 改名后改 .env 的 VITE_APP_SLUG
-export const APP_SLUG = (import.meta.env.VITE_APP_SLUG as string) || 'fulei-image-hosting'
+export const APP_SLUG = (import.meta.env.VITE_APP_SLUG as string) || 'shiguang-image-hosting'
 
 // 新建图床仓库的默认名字与描述
 export const INIT_REPO_NAME = 'shiguang-images-hosting'

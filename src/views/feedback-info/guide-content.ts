@@ -28,7 +28,7 @@ export interface GuideContent {
   sections: GuideSection[]
 }
 
-const APP_INSTALL_URL = 'https://github.com/apps/fulei-image-hosting/installations/select_target'
+const APP_INSTALL_URL = 'https://github.com/apps/shiguang-image-hosting/installations/select_target'
 const TOKEN_CREATE_URL =
   'https://github.com/settings/tokens/new?scopes=repo&description=shiguang-fulei'
 const REPO_URL = 'https://github.com/fulei073877/fulei-image-hosting'
