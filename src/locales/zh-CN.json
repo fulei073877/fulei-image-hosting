@@ -32,7 +32,9 @@
   },
   "nav_group": {
     "image_host": "图床",
-    "tools": "工具",
+    "basic": "基础处理",
+    "edit": "图片编辑",
+    "convert": "格式互转",
     "help": "帮助"
   },
   "page_desc": {
@@ -196,7 +198,20 @@
     "contextmenu_1": "从当前位置上传新图片",
     "contextmenu_2": "上传图片到 {dir}",
     "text_1": "请输入新的图片名称",
-    "text_2": "立即上传"
+    "text_2": "立即上传",
+    "move_to": "移动到目录",
+    "copy_to": "复制到目录",
+    "move_title": "移动到其他目录",
+    "copy_title": "复制到其他目录",
+    "move_tip": "选中的 {total} 张图片将移动到目标目录，原目录里的文件会被移除",
+    "copy_tip": "选中的 {total} 张图片将复制到目标目录，原目录里的图片保留",
+    "dir_target": "目标目录",
+    "root_dir": "根目录",
+    "move_done": "已移动 {total} 张图片",
+    "copy_done": "已复制 {total} 张图片",
+    "op_partial": "{total} 张处理失败",
+    "target_same": "目标目录与当前目录相同",
+    "target_empty": "请选择目标目录"
   },
   "toolbox": {
     "tool_1": "图片压缩",
@@ -272,16 +287,6 @@
     "text_21": "请填写 GitHub Token",
     "text_22": "Token 校验失败，请检查该 Token 是否具备 repo 权限"
   },
-  "copy_repo_img": {
-    "text_1": "复制仓库图片",
-    "text_2": "请输入仓库名称",
-    "text_3": "请输入分支名称",
-    "text_4": "仓库或分支不正确，请重新输入",
-    "text_6": "{repo} 仓库图片复制成功",
-    "text_7": "{repo} 仓库图片复制失败，稍后重试",
-    "text_8": "复制其他仓库图片",
-    "loading_1": "复制中"
-  },
   "tool": {
     "pick": "选择图片",
     "drop_tip": "拖拽 / 粘贴 / 点击此处选择图片",
@@ -334,6 +339,53 @@
     "md_tip": "支持标题、列表、引用、代码块、链接与图片",
     "preview": "预览",
     "pixel": "像素",
-    "result": "处理结果"
+    "result": "处理结果",
+    "bg_color": "背景颜色",
+    "text_color": "文字颜色",
+    "code_color": "代码文字颜色",
+    "code_bg_color": "代码块背景",
+    "bg_image": "背景图片",
+    "bg_image_opacity": "图片透明度",
+    "img_invalid": "请选择图片文件",
+    "wm_placeholder": "输入水印文字",
+    "wm_tip": "拖动水印调整位置，拖右下角手柄缩放大小",
+    "wm_size": "水印字号",
+    "wm_opacity": "不透明度",
+    "live_preview": "实时预览",
+    "md_empty_tip": "在左侧输入 Markdown，这里会实时生成预览",
+    "md_sample": "示例",
+    "refresh": "刷新预览",
+    "pick_hint": "支持 PNG / JPG / WebP / GIF，全部在本地处理",
+    "zoom_tip": "点击预览图可放大查看",
+    "style": "样式",
+    "font": "字体",
+    "font_system": "系统默认",
+    "font_sans": "黑体",
+    "font_serif": "宋体",
+    "font_round": "圆体",
+    "font_mono": "等宽"
+  },
+  "site_count": {
+    "pv": "访问量",
+    "uv": "访客数"
+  },
+  "dir_info_bar": {
+    "pick": "选择目录",
+    "create": "新建目录",
+    "remove": "删除目录",
+    "create_title": "新建目录",
+    "create_placeholder": "输入目录名，例如 2024 或 blog/2024",
+    "create_tip": "GitHub 不能保存空目录，会写入一个 .gitkeep 占位文件；创建后会直接切换到该目录",
+    "create_ok": "创建",
+    "remove_title": "删除目录",
+    "remove_tip": "只能删除空目录或仅含占位文件的目录，目录中已有图片时请先清空图片",
+    "remove_ok": "删除",
+    "created": "目录已创建",
+    "removed": "目录已删除",
+    "create_fail": "目录创建失败",
+    "remove_fail": "目录删除失败",
+    "not_empty": "该目录里还有 {total} 个文件，请先清空再删除",
+    "name_invalid": "目录名不能为空，也不要包含空格或 # ? % 等符号",
+    "no_selected": "请先选择一个目录"
   }
 }

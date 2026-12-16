@@ -8,8 +8,11 @@
     @drop.stop.prevent="onDrop"
   >
     <input ref="inputRef" type="file" accept="image/*" hidden @change="onSelect" />
-    <el-icon class="picker-icon"><IEpUploadFilled /></el-icon>
+    <div class="picker-icon-box">
+      <el-icon class="picker-icon"><IEpUploadFilled /></el-icon>
+    </div>
     <div class="picker-text">{{ $t('tool.drop_tip') }}</div>
+    <div class="picker-hint">{{ $t('tool.pick_hint') }}</div>
   </div>
 </template>
 

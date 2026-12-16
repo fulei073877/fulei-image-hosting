@@ -1,4 +1,5 @@
-$side-width = 268rem
+$side-width = 210rem
+$editor-width = 240rem
 
 .markdown-tool-container {
   position relative
@@ -7,13 +8,42 @@ $side-width = 268rem
   width 100%
   height 100%
 
+  .panel-head {
+    display flex
+    flex-shrink 0
+    align-items center
+    justify-content space-between
+    box-sizing border-box
+    height 28rem
+    margin-bottom 8rem
+
+    .panel-name {
+      color var(--text-color)
+      font-weight 600
+      font-size 13rem
+      letter-spacing 0.2px
+    }
+
+    .preview-meta {
+      color var(--text-color-4)
+      font-size 12rem
+    }
+
+    .head-right {
+      display flex
+      flex-shrink 0
+      gap 8rem
+      align-items center
+    }
+  }
+
   .markdown-tool-left {
     display flex
     flex-direction column
     box-sizing border-box
-    width 'calc(100% - %s)' % $side-width
+    width $editor-width
     height 100%
-    padding-right 16rem
+    padding-right 14rem
 
     .md-input {
       flex 1
@@ -25,7 +55,9 @@ $side-width = 268rem
         font-size 13rem
         font-family ui-monospace, SFMono-Regular, Menlo, Consolas, monospace
         line-height 1.7
-        border-radius 10rem
+        background var(--background-color-2)
+        border-radius 12rem
+        box-shadow none
       }
     }
 
@@ -37,6 +69,86 @@ $side-width = 268rem
     }
   }
 
+  .markdown-tool-preview {
+    display flex
+    flex 1
+    flex-direction column
+    box-sizing border-box
+    min-width 0
+    height 100%
+    padding-right 14rem
+
+    .preview-body {
+      display flex
+      flex 1
+      align-items flex-start
+      justify-content center
+      box-sizing border-box
+      min-height 0
+      padding 14rem
+      overflow auto
+      background var(--background-color-2)
+      border 1px solid var(--border-color)
+      border-radius 12rem
+
+      .preview-img {
+        display block
+        width 100%
+        max-width 100%
+        border-radius 6rem
+        box-shadow 0 2px 10px var(--shadow-color)
+        cursor zoom-in
+      }
+
+      .preview-empty {
+        display flex
+        flex-direction column
+        align-items center
+        justify-content center
+        width 100%
+        height 100%
+        color var(--text-color-4)
+        font-size 13rem
+
+        .preview-empty-icon {
+          margin-bottom 10rem
+          font-size 40rem
+          opacity 0.5
+        }
+      }
+    }
+  }
+
+  .preview-tip {
+    flex-shrink 0
+    padding-top 10rem
+    color var(--text-color-4)
+    font-size 12rem
+    text-align center
+  }
+
+  .preview-mask {
+    position fixed
+    top 0
+    right 0
+    bottom 0
+    left 0
+    z-index 2100
+    display flex
+    align-items center
+    justify-content center
+    padding 40rem
+    background rgba(0, 0, 0, 0.72)
+    cursor zoom-out
+
+    .preview-zoom-img {
+      max-width 100%
+      max-height 100%
+      border-radius 8rem
+      box-shadow 0 12px 40px rgba(0, 0, 0, 0.45)
+    }
+  }
+
   .markdown-tool-right {
     box-sizing border-box
     width $side-width
@@ -45,51 +157,79 @@ $side-width = 268rem
     overflow-y auto
     border-left 1px solid var(--border-color)
 
-    .side-title {
-      margin-bottom 14rem
-      color var(--text-color)
-      font-weight 600
-      font-size 14rem
-    }
-
     .option-row {
       display flex
       flex-direction column
-      margin-bottom 12rem
 
       .option-label {
         margin-bottom 6rem
-        color var(--text-color-3)
-        font-size 13rem
       }
+
+      :deep(.el-radio-group) {
+        display flex
+      }
+
+      :deep(.el-radio-button) {
+        flex 1 1 auto
+        margin-right 4rem
+      }
+
+      :deep(.el-radio-button__inner) {
+        width 100%
+        padding 6rem 8rem
+        border-radius 6rem
+        box-shadow none
+      }
+    }
+
+    .option-divider {
+      margin 10rem 0 12rem
+    }
+
+    .bg-image-actions {
+      display flex
+      gap 8rem
+
+      .el-button {
+        margin-left 0
+      }
+    }
+
+    .bg-file-input {
+      display none
     }
 
     .side-actions {
       display flex
       flex-direction column
       gap 10rem
-      margin-top 12rem
 
       .el-button {
         width 100%
         margin-left 0
-      }
-    }
-
-    .result-box {
-      margin-top 14rem
-
-      .result-title {
-        margin-bottom 8rem
-        color var(--text-color-3)
-        font-size 13rem
-      }
-
-      img {
-        width 100%
-        border 1px solid var(--border-color)
         border-radius 8rem
       }
     }
   }
+
+  +fulei-mobile() {
+    flex-direction column
+
+    .markdown-tool-left
+    .markdown-tool-preview
+    .markdown-tool-right {
+      width 100%
+      height auto
+      padding-right 0
+      padding-left 0
+      border-left none
+    }
+
+    .markdown-tool-preview {
+      margin 12rem 0
+    }
+  }
 }
+
+@import '../../../styles/tool-page.styl'
+

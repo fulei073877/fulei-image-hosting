@@ -32,7 +32,9 @@
   },
   "nav_group": {
     "image_host": "Image Host",
-    "tools": "Tools",
+    "basic": "Basics",
+    "edit": "Editing",
+    "convert": "Conversion",
     "help": "Help"
   },
   "page_desc": {
@@ -196,7 +198,20 @@
     "contextmenu_1": "Upload new images from the current location",
     "contextmenu_2": "Upload images to {dir}",
     "text_1": "Please enter a new image name",
-    "text_2": "Upload now"
+    "text_2": "Upload now",
+    "move_to": "Move to folder",
+    "copy_to": "Copy to folder",
+    "move_title": "Move to another folder",
+    "copy_title": "Copy to another folder",
+    "move_tip": "{total} selected images will be moved to the target folder",
+    "copy_tip": "{total} selected images will be copied to the target folder",
+    "dir_target": "Target folder",
+    "root_dir": "Root",
+    "move_done": "{total} images moved",
+    "copy_done": "{total} images copied",
+    "op_partial": "{total} operations failed",
+    "target_same": "Target folder is the current folder",
+    "target_empty": "Pick a target folder"
   },
   "toolbox": {
     "tool_1": "Image Compression",
@@ -272,16 +287,6 @@
     "text_21": "Please enter your GitHub Token",
     "text_22": "Token verification failed. Check that this token has repo scope."
   },
-  "copy_repo_img": {
-    "text_1": "Copy repository images",
-    "text_2": "Please enter the repository name",
-    "text_3": "Please enter the branch name",
-    "text_4": "The repository or branch is incorrect, please re-enter",
-    "text_6": "{repo} repository images copied successfully",
-    "text_7": "{repo} repository images copy failed, try again later",
-    "text_8": "Copy other repository images",
-    "loading_1": "Copying"
-  },
   "tool": {
     "pick": "Choose image",
     "drop_tip": "Drag / paste / click to choose an image",
@@ -334,6 +339,53 @@
     "md_tip": "Supports headings, lists, quotes, code blocks, links and images",
     "preview": "Preview",
     "pixel": "px",
-    "result": "Result"
+    "result": "Result",
+    "bg_color": "Background color",
+    "text_color": "Text color",
+    "code_color": "Code text color",
+    "code_bg_color": "Code block background",
+    "bg_image": "Background image",
+    "bg_image_opacity": "Image opacity",
+    "img_invalid": "Please choose an image file",
+    "wm_placeholder": "Watermark text",
+    "wm_tip": "Drag the watermark to move it, drag the corner handle to resize",
+    "wm_size": "Watermark size",
+    "wm_opacity": "Opacity",
+    "live_preview": "Live preview",
+    "md_empty_tip": "Type Markdown on the left to see a live preview here",
+    "md_sample": "Sample",
+    "refresh": "Refresh preview",
+    "pick_hint": "PNG / JPG / WebP / GIF, all processed locally",
+    "zoom_tip": "Click the preview to enlarge",
+    "style": "Style",
+    "font": "Font",
+    "font_system": "System",
+    "font_sans": "Sans",
+    "font_serif": "Serif",
+    "font_round": "Rounded",
+    "font_mono": "Mono"
+  },
+  "site_count": {
+    "pv": "Views",
+    "uv": "Visitors"
+  },
+  "dir_info_bar": {
+    "pick": "Pick folder",
+    "create": "New folder",
+    "remove": "Delete folder",
+    "create_title": "New folder",
+    "create_placeholder": "Folder name, e.g. 2024 or blog/2024",
+    "create_tip": "GitHub cannot store an empty folder, a .gitkeep placeholder is created; you will switch to it right away",
+    "create_ok": "Create",
+    "remove_title": "Delete folder",
+    "remove_tip": "Only empty folders (or folders with a placeholder only) can be deleted. Clear the images first",
+    "remove_ok": "Delete",
+    "created": "Folder created",
+    "removed": "Folder deleted",
+    "create_fail": "Failed to create folder",
+    "remove_fail": "Failed to delete folder",
+    "not_empty": "This folder still has {total} files, empty it first",
+    "name_invalid": "Folder name cannot be empty or contain spaces / # ? %",
+    "no_selected": "Pick a folder first"
   }
 }

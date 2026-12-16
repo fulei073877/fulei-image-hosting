@@ -9,7 +9,7 @@
     :key="elKey"
     v-model="userConfigInfo.selectedDirList"
     filterable
-    :placeholder="$t('config_page.placeholder_5')"
+    :placeholder="elPlaceholder || $t('config_page.placeholder_5')"
     :clearable="elClearable"
     @change="cascaderChange"
   />
@@ -41,12 +41,17 @@ defineProps({
   elClearable: {
     type: Boolean,
     default: false
+  },
+  elPlaceholder: {
+    type: String,
+    default: ''
   }
 })
 
 const cascaderProps = {
   lazy: true,
   checkStrictly: true,
+  expandTrigger: 'hover',
   async lazyLoad(node: any, resolve: any) {
     const { level, pathLabels } = node
     let dirs: any[]

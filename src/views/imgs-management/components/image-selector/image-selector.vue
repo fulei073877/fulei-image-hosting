@@ -16,6 +16,22 @@
     <div class="selector-right-box">
       <el-tooltip
         placement="top"
+        :content="$t('management_page.move_to')"
+        :show-arrow="false"
+        :offset="6"
+      >
+        <el-icon class="btn-icon" @click="openDirDialog('move')"><IEpFolderAdd /></el-icon>
+      </el-tooltip>
+      <el-tooltip
+        placement="top"
+        :content="$t('management_page.copy_to')"
+        :show-arrow="false"
+        :offset="6"
+      >
+        <el-icon class="btn-icon" @click="openDirDialog('copy')"><IEpFolderChecked /></el-icon>
+      </el-tooltip>
+      <el-tooltip
+        placement="top"
         :content="$t('management_page.batchCopy')"
         :show-arrow="false"
         :offset="6"
@@ -31,13 +47,44 @@
         <el-icon class="btn-icon" @click="batchDeleteImage"><IEpDelete /></el-icon>
       </el-tooltip>
     </div>
+
+    <el-dialog
+      v-model="dirDialogVisible"
+      :title="
+        dirDialogMode === 'move'
+          ? $t('management_page.move_title')
+          : $t('management_page.copy_title')
+      "
+      width="420"
+      class="dir-target-dialog"
+      :close-on-click-modal="false"
+    >
+      <div class="dir-target-tip">
+        {{
+          dirDialogMode === 'move'
+            ? $t('management_page.move_tip', { total: getImageCardCheckedNum })
+            : $t('management_page.copy_tip', { total: getImageCardCheckedNum })
+        }}
+      </div>
+
+      <div class="dir-target-label">{{ $t('management_page.dir_target') }}</div>
+      <repo-dir-picker v-model="targetDir" />
+
+      <template #footer>
+        <el-button @click="dirDialogVisible = false">{{ $t('cancel') }}</el-button>
+        <el-button type="primary" :loading="dirWorking" @click="confirmDirDialog">
+          {{ $t('confirm') }}
+        </el-button>
+      </template>
+    </el-dialog>
   </div>
 </template>
 <script lang="ts" setup>
 import { computed, onMounted, watch, ref, getCurrentInstance } from 'vue'
 import { useStore } from '@/stores'
 import { UploadedImageModel, DeleteStatusEnum } from '@/common/model'
-import { batchCopyImageLinks, deleteImageOfGitHub } from '@/utils'
+import { batchCopyImageLinks, deleteImageOfGitHub, copyImageToDir, moveImageToDir } from '@/utils'
+import { getRepoPathContent } from '@/common/api'
 
 const props = defineProps({
   currentDirImageList: {
@@ -68,12 +115,82 @@ const batchCopy = () => {
   batchCopyImageLinks(getImageCardCheckedArr.value)
 }
 
+const dirDialogVisible = ref(false)
+const dirDialogMode = ref<'move' | 'copy'>('move')
+const dirWorking = ref(false)
+const targetDir = ref('')
+
+const openDirDialog = (mode: 'move' | 'copy') => {
+  dirDialogMode.value = mode
+  targetDir.value = ''
+  dirDialogVisible.value = true
+}
+
+const reloadCurrentDir = async () => {
+  const { viewDir } = userConfigInfo
+  await store.dispatch('DIR_IMAGE_LIST_INIT_DIR', viewDir)
+  await getRepoPathContent(userConfigInfo, viewDir)
+}
+
 const cancelPick = () => {
   props.currentDirImageList.forEach((item: any) => {
     if (item.checked) {
       item.checked = false
     }
   })
+}
+
+const confirmDirDialog = async () => {
+  const currentDir = (userConfigInfo.viewDir || '').replace(/^\/+|\/+$/g, '')
+
+  if (!targetDir.value) {
+    ElMessage.warning(instance?.proxy?.$t('management_page.target_empty'))
+    return
+  }
+
+  if (targetDir.value === currentDir) {
+    ElMessage.warning(instance?.proxy?.$t('management_page.target_same'))
+    return
+  }
+
+  const imgs = [...getImageCardCheckedArr.value]
+  if (!imgs.length) {
+    return
+  }
+
+  dirWorking.value = true
+
+  let failed = 0
+  // eslint-disable-next-line no-restricted-syntax
+  for (const img of imgs) {
+    const handler = dirDialogMode.value === 'move' ? moveImageToDir : copyImageToDir
+    // eslint-disable-next-line no-await-in-loop
+    const res = await handler(userConfigInfo, img as UploadedImageModel, targetDir.value)
+    if (!res) {
+      failed += 1
+    }
+  }
+
+  dirWorking.value = false
+  dirDialogVisible.value = false
+
+  const total = imgs.length - failed
+
+  if (total > 0) {
+    ElMessage.success(
+      instance?.proxy?.$t(
+        dirDialogMode.value === 'move' ? 'management_page.move_done' : 'management_page.copy_done',
+        { total }
+      )
+    )
+  }
+
+  if (failed > 0) {
+    ElMessage.error(instance?.proxy?.$t('management_page.op_partial', { total: failed }))
+  }
+
+  cancelPick()
+  await reloadCurrentDir()
 }
 
 const batchDeleteImage = () => {
@@ -121,4 +238,21 @@ onMounted(() => {
 
 <style scoped lang="stylus">
 @import 'image-selector.styl'
+</style>
+
+<style lang="stylus">
+.dir-target-dialog {
+  .dir-target-tip {
+    margin-bottom 12rem
+    color var(--text-color-3)
+    font-size 13rem
+    line-height 1.6
+  }
+
+  .dir-target-label {
+    margin-bottom 8rem
+    color var(--text-color-2)
+    font-size 13rem
+  }
+}
 </style>

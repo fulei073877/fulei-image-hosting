@@ -22,7 +22,7 @@ import i18n from '@/plugins/vue/i18n'
 const initSettings: UserSettingsModel = {
   imageName: {
     enableHash: true,
-    addPrefix: { enable: false, prefix: '' }
+    addPrefix: { enable: false, prefix: 'fulei' }
   },
   compress: {
     enable: true,
@@ -84,7 +84,7 @@ const initSettings: UserSettingsModel = {
   starred: false,
   watermark: {
     enable: false,
-    text: 'Fulei',
+    text: '拾光小记',
     fontSize: 50,
     position: WatermarkPositionEnum.rightBottom,
     textColor: '#FFFFFF',

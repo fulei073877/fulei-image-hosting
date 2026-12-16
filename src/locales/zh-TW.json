@@ -32,7 +32,9 @@
   },
   "nav_group": {
     "image_host": "圖床",
-    "tools": "工具",
+    "basic": "基礎處理",
+    "edit": "圖片編輯",
+    "convert": "格式互轉",
     "help": "說明"
   },
   "page_desc": {
@@ -196,7 +198,20 @@
     "contextmenu_1": "從目前位置上傳新圖片",
     "contextmenu_2": "上傳圖片到 {dir}",
     "text_1": "請輸入新的圖片名稱",
-    "text_2": "立即上傳"
+    "text_2": "立即上傳",
+    "move_to": "移動到目錄",
+    "copy_to": "複製到目錄",
+    "move_title": "移動到其他目錄",
+    "copy_title": "複製到其他目錄",
+    "move_tip": "選中的 {total} 張圖片將移動到目標目錄，原目錄裡的檔案會被移除",
+    "copy_tip": "選中的 {total} 張圖片將複製到目標目錄，原目錄裡的圖片保留",
+    "dir_target": "目標目錄",
+    "root_dir": "根目錄",
+    "move_done": "已移動 {total} 張圖片",
+    "copy_done": "已複製 {total} 張圖片",
+    "op_partial": "{total} 張處理失敗",
+    "target_same": "目標目錄與目前目錄相同",
+    "target_empty": "請選擇目標目錄"
   },
   "toolbox": {
     "tool_1": "圖片壓縮",
@@ -272,16 +287,6 @@
     "text_21": "請填寫 GitHub Token",
     "text_22": "Token 驗證失敗，請檢查該 Token 是否具備 repo 權限"
   },
-  "copy_repo_img": {
-    "text_1": "複製倉庫圖片",
-    "text_2": "請輸入倉庫名稱",
-    "text_3": "請輸入分支名稱",
-    "text_4": "倉庫或分支不正確，請重新輸入",
-    "text_6": "{repo} 倉庫圖片複製成功",
-    "text_7": "{repo} 倉庫圖片複製失敗，稍後重試",
-    "text_8": "複製其他倉庫圖片",
-    "loading_1": "複製中"
-  },
   "tool": {
     "pick": "選擇圖片",
     "drop_tip": "拖曳 / 貼上 / 點擊此處選擇圖片",
@@ -334,6 +339,53 @@
     "md_tip": "支援標題、列表、引用、程式碼區塊、連結與圖片",
     "preview": "預覽",
     "pixel": "像素",
-    "result": "處理結果"
+    "result": "處理結果",
+    "bg_color": "背景顏色",
+    "text_color": "文字顏色",
+    "code_color": "程式碼文字顏色",
+    "code_bg_color": "程式碼區塊背景",
+    "bg_image": "背景圖片",
+    "bg_image_opacity": "圖片透明度",
+    "img_invalid": "請選擇圖片檔案",
+    "wm_placeholder": "輸入水印文字",
+    "wm_tip": "拖動水印調整位置，拖右下角手柄縮放大小",
+    "wm_size": "水印字號",
+    "wm_opacity": "不透明度",
+    "live_preview": "即時預覽",
+    "md_empty_tip": "在左側輸入 Markdown，這裡會即時生成預覽",
+    "md_sample": "範例",
+    "refresh": "重新整理預覽",
+    "pick_hint": "支援 PNG / JPG / WebP / GIF，全部在本機處理",
+    "zoom_tip": "點擊預覽圖可放大檢視",
+    "style": "樣式",
+    "font": "字體",
+    "font_system": "系統預設",
+    "font_sans": "黑體",
+    "font_serif": "宋體",
+    "font_round": "圓體",
+    "font_mono": "等寬"
+  },
+  "site_count": {
+    "pv": "訪問量",
+    "uv": "訪客數"
+  },
+  "dir_info_bar": {
+    "pick": "選擇目錄",
+    "create": "新建目錄",
+    "remove": "刪除目錄",
+    "create_title": "新建目錄",
+    "create_placeholder": "輸入目錄名，例如 2024 或 blog/2024",
+    "create_tip": "GitHub 無法保存空目錄，會寫入一個 .gitkeep 佔位檔；建立後會直接切換到該目錄",
+    "create_ok": "建立",
+    "remove_title": "刪除目錄",
+    "remove_tip": "只能刪除空目錄或僅含佔位檔的目錄，目錄中已有圖片時請先清空圖片",
+    "remove_ok": "刪除",
+    "created": "目錄已建立",
+    "removed": "目錄已刪除",
+    "create_fail": "目錄建立失敗",
+    "remove_fail": "目錄刪除失敗",
+    "not_empty": "該目錄還有 {total} 個檔案，請先清空再刪除",
+    "name_invalid": "目錄名不能為空，也不要包含空格或 # ? % 等符號",
+    "no_selected": "請先選擇一個目錄"
   }
 }

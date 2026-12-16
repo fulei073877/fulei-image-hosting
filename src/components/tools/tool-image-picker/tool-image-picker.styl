@@ -5,13 +5,13 @@
   justify-content center
   box-sizing border-box
   width 100%
-  min-height 220rem
-  padding 30rem 20rem
+  min-height 240rem
+  padding 34rem 20rem
   background var(--background-color-2)
   border 1px dashed var(--border-color)
-  border-radius 10rem
+  border-radius 14rem
   cursor pointer
-  transition border-color 0.2s ease, background 0.2s ease
+  transition border-color 0.2s ease, background 0.2s ease, transform 0.2s ease
 
   &:hover
   &.dragging {
@@ -19,19 +19,57 @@
     border-color var(--el-color-primary)
   }
 
-  &.compact {
-    min-height 120rem
+  &.dragging {
+    transform scale(0.995)
   }
 
-  .picker-icon {
-    color var(--el-color-primary)
-    font-size 42rem
+  &.compact {
+    min-height 132rem
+    padding 20rem 16rem
+  }
+
+  .picker-icon-box {
+    display flex
+    align-items center
+    justify-content center
+    width 64rem
+    height 64rem
+    margin-bottom 14rem
+    background var(--el-color-primary-light-9)
+    border-radius 20rem
+    transition background 0.2s ease
+
+    .picker-icon {
+      color var(--el-color-primary)
+      font-size 30rem
+    }
+  }
+
+  &.compact .picker-icon-box {
+    width 44rem
+    height 44rem
+    margin-bottom 10rem
+    border-radius 14rem
+
+    .picker-icon {
+      font-size 22rem
+    }
   }
 
   .picker-text {
-    margin-top 12rem
-    color var(--text-color-4)
+    color var(--text-color-3)
     font-size 13rem
     text-align center
+  }
+
+  .picker-hint {
+    margin-top 6rem
+    color var(--text-color-4)
+    font-size 12rem
+    text-align center
+  }
+
+  &.compact .picker-hint {
+    display none
   }
 }

@@ -20,10 +20,11 @@ export const navInfoList = shallowRef([
     path: '/management',
     isShow: true
   },
+  // 基础处理：压缩 / 裁剪 / 格式转换 / 切图
   {
     uuid: getUuid(),
     name: 'toolbox.tool_1',
-    group: 'tools',
+    group: 'basic',
     icon: IEpMagicStick,
     isActive: false,
     path: '/toolbox/compress',
@@ -31,17 +32,8 @@ export const navInfoList = shallowRef([
   },
   {
     uuid: getUuid(),
-    name: 'toolbox.tool_5',
-    group: 'tools',
-    icon: IEpRefresh,
-    isActive: false,
-    path: '/toolbox/convert',
-    isShow: true
-  },
-  {
-    uuid: getUuid(),
     name: 'toolbox.tool_4',
-    group: 'tools',
+    group: 'basic',
     icon: IEpCrop,
     isActive: false,
     path: '/toolbox/crop',
@@ -49,17 +41,27 @@ export const navInfoList = shallowRef([
   },
   {
     uuid: getUuid(),
+    name: 'toolbox.tool_5',
+    group: 'basic',
+    icon: IEpRefresh,
+    isActive: false,
+    path: '/toolbox/convert',
+    isShow: true
+  },
+  {
+    uuid: getUuid(),
     name: 'toolbox.tool_6',
-    group: 'tools',
+    group: 'basic',
     icon: IEpGrid,
     isActive: false,
     path: '/toolbox/grid',
     isShow: true
   },
+  // 图片编辑：打码 / 水印
   {
     uuid: getUuid(),
     name: 'toolbox.tool_7',
-    group: 'tools',
+    group: 'edit',
     icon: IEpAim,
     isActive: false,
     path: '/toolbox/mosaic',
@@ -68,16 +70,17 @@ export const navInfoList = shallowRef([
   {
     uuid: getUuid(),
     name: 'toolbox.tool_3',
-    group: 'tools',
+    group: 'edit',
     icon: IEpPostcard,
     isActive: false,
     path: '/toolbox/watermark',
     isShow: true
   },
+  // 格式互转：Base64 / Markdown
   {
     uuid: getUuid(),
     name: 'toolbox.tool_2',
-    group: 'tools',
+    group: 'convert',
     icon: IEpPaperclip,
     isActive: false,
     path: '/toolbox/base64',
@@ -86,7 +89,7 @@ export const navInfoList = shallowRef([
   {
     uuid: getUuid(),
     name: 'toolbox.tool_8',
-    group: 'tools',
+    group: 'convert',
     icon: IEpDocument,
     isActive: false,
     path: '/toolbox/markdown',
@@ -105,6 +108,8 @@ export const navInfoList = shallowRef([
 
 export const navGroupList = [
   { key: 'imageHost', name: 'nav_group.image_host' },
-  { key: 'tools', name: 'nav_group.tools' },
+  { key: 'basic', name: 'nav_group.basic' },
+  { key: 'edit', name: 'nav_group.edit' },
+  { key: 'convert', name: 'nav_group.convert' },
   { key: 'help', name: 'nav_group.help' }
 ]

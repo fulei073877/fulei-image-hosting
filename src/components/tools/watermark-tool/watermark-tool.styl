@@ -1,47 +1,160 @@
-$left-width = 260rem
+$side-width = 250rem
 
 .watermark-tool-container {
   position relative
   display flex
-  justify-content space-between
   box-sizing border-box
   width 100%
   height 100%
 
   .watermark-tool-left {
-    position relative
+    display flex
+    flex-direction column
     box-sizing border-box
-    width $left-width
+    width 'calc(100% - %s)' % $side-width
     height 100%
-    padding 10rem
-    overflow-y auto
-    border-right 1px solid var(--border-color)
+    padding-right 16rem
 
-    .el-image {
-      width 100%
+    .stage {
+      display flex
+      flex 1
+      align-items center
+      justify-content center
+      box-sizing border-box
+      min-height 0
+      padding 12rem
+      background var(--background-color-2)
+      border 1px solid var(--border-color)
+      border-radius 10rem
+
+      .stage-wrap {
+        position relative
+        display inline-block
+        max-width 100%
+        max-height 100%
+        line-height 0
+        touch-action none
+
+        .stage-img {
+          display block
+          max-width 100%
+          max-height 520rem
+          border-radius 4rem
+          user-select none
+          -webkit-user-drag none
+        }
+
+        .wm-box {
+          position absolute
+          display flex
+          align-items center
+          justify-content center
+          box-sizing border-box
+          padding 4rem 8rem
+          border 1px dashed rgba(255, 255, 255, 0.65)
+          border-radius 4rem
+          transform translate(-50%, -50%)
+          cursor move
+          user-select none
+          touch-action none
+
+          &:hover {
+            border-color var(--el-color-primary)
+          }
+
+          &.dragging {
+            border-color var(--el-color-primary)
+          }
+
+          .wm-text {
+            line-height 1.2
+            white-space pre
+            text-shadow 0 1px 3px rgba(0, 0, 0, 0.45)
+            pointer-events none
+          }
+
+          .wm-handle {
+            position absolute
+            right -5rem
+            bottom -5rem
+            width 10rem
+            height 10rem
+            background var(--el-color-primary)
+            border 2px solid #fff
+            border-radius 50%
+            cursor nwse-resize
+          }
+        }
+      }
+    }
+
+    .stage-tip {
+      flex-shrink 0
+      padding-top 10rem
+      color var(--text-color-4)
+      font-size 12rem
     }
   }
 
-
   .watermark-tool-right {
-    position relative
     box-sizing border-box
-    width 'calc(100% - %s)' % $left-width
+    width $side-width
     height 100%
-    padding 20rem
+    padding-left 16rem
+    overflow-y auto
+    border-left 1px solid var(--border-color)
 
-    &.no-img {
-      width 100%
+    .side-title {
+      margin-bottom 14rem
+      color var(--text-color)
+      font-weight 600
+      font-size 14rem
     }
 
-    .user-operate {
-      display flex
-      justify-content flex-end
-      margin-top 20rem
+    .side-repick {
+      margin-bottom 14rem
+    }
 
-      &.watermarked {
-        justify-content space-between
+    .text-input {
+      margin-bottom 6rem
+    }
+
+    .option-row {
+      display flex
+      align-items center
+      margin 10rem 0
+
+      .option-label {
+        flex-shrink 0
+        width 74rem
+        color var(--text-color-3)
+        font-size 13rem
+      }
+
+      .option-slider {
+        flex 1
+        margin-right 12rem
+      }
+
+      .option-value {
+        color var(--text-color-2)
+        font-size 12rem
+      }
+    }
+
+    .side-actions {
+      display flex
+      flex-direction column
+      gap 10rem
+      margin-top 14rem
+
+      .el-button {
+        width 100%
+        margin-left 0
       }
     }
   }
 }
+
+@import '../../../styles/tool-page.styl'
+

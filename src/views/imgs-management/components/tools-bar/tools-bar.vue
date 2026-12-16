@@ -13,7 +13,6 @@
       </div>
     </div>
     <div class="right flex-end">
-      <copy-source-repo position="management" />
       <el-tooltip
         placement="top"
         :content="$t('management_page.reload')"

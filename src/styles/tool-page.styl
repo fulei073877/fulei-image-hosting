@@ -1,0 +1,74 @@
+// ============================================================
+// 工具页统一视觉规范（在各工具 styl 末尾 @import，用于覆盖局部样式）
+// ============================================================
+
+.stage {
+  background var(--background-color-2)
+  border 1px solid var(--border-color)
+  border-radius 14rem
+  box-shadow inset 0 1px 3px rgba(0, 0, 0, 0.04)
+}
+
+.stage-tip {
+  display block
+  padding-top 12rem
+  color var(--text-color-4)
+  font-size 12rem
+  text-align center
+}
+
+.side-title {
+  position relative
+  margin-bottom 16rem
+  padding-left 11rem
+  color var(--text-color)
+  font-weight 600
+  font-size 14rem
+  line-height 1.4
+  letter-spacing 0.2px
+
+  &::before {
+    position absolute
+    top 50%
+    left 0
+    width 3rem
+    height 14rem
+    background var(--el-color-primary)
+    border-radius 2rem
+    transform translateY(-50%)
+    content ''
+  }
+}
+
+.option-row {
+  margin 12rem 0
+
+  .option-label {
+    color var(--text-color-3)
+    font-size 12.5rem
+  }
+}
+
+.side-actions {
+  position sticky
+  bottom 0
+  z-index 3
+  margin-top 18rem
+  padding 14rem 0 4rem
+  background var(--background-color)
+
+  &::before {
+    display block
+    margin-bottom 12rem
+    border-top 1px solid var(--border-color)
+    content ''
+  }
+}
+
+.result-box {
+  margin-top 16rem
+  padding 12rem
+  background var(--background-color-2)
+  border 1px solid var(--border-color)
+  border-radius 12rem
+}

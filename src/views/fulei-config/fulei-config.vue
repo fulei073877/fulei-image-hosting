@@ -45,7 +45,6 @@
           <el-link type="primary" :href="getImageHostingURL(userConfigInfo)" target="_blank">
             {{ userConfigInfo.repo }}
           </el-link>
-          <copy-source-repo />
         </div>
       </el-descriptions-item>
 

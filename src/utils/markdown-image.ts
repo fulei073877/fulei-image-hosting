@@ -3,12 +3,32 @@
  * 支持：标题、段落、粗体/斜体/行内代码/链接、无序与有序列表、引用、代码块、分割线、图片
  */
 
+export interface MdPalette {
+  bg?: string
+  text?: string
+  muted?: string
+  codeBg?: string
+  codeText?: string
+  border?: string
+  link?: string
+  quote?: string
+}
+
+export interface MdBackgroundImage {
+  image: HTMLImageElement
+  opacity: number
+  fit: 'cover' | 'contain'
+}
+
 export interface MdRenderOptions {
   theme: 'light' | 'dark'
   width: number
   fontSize: number
   padding: number
   scale: number
+  palette?: MdPalette
+  backgroundImage?: MdBackgroundImage | null
+  fontFamily?: string
 }
 
 interface Run {
@@ -54,9 +74,23 @@ const THEMES = {
   }
 }
 
+/** 取某个主题的默认配色，供界面回填颜色选择器 */
+export const mdPaletteOf = (theme: 'light' | 'dark'): MdPalette => ({ ...THEMES[theme] })
+
 const FONT_FAMILY =
   '-apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif'
 const MONO_FAMILY = 'ui-monospace, SFMono-Regular, Menlo, Consolas, "Courier New", monospace'
+
+/** 可供界面选择的字体族 */
+export const MD_FONT_PRESETS = [
+  { key: 'system', value: FONT_FAMILY },
+  { key: 'sans', value: '"Microsoft YaHei", "PingFang SC", "Hiragino Sans GB", sans-serif' },
+  { key: 'serif', value: '"Songti SC", SimSun, Georgia, "Times New Roman", serif' },
+  { key: 'round', value: '"Yuanti SC", "PingFang SC", "Microsoft YaHei", sans-serif' },
+  { key: 'mono', value: MONO_FAMILY }
+]
+
+let activeFamily = FONT_FAMILY
 
 const roundRect = (
   ctx: CanvasRenderingContext2D,
@@ -216,7 +250,7 @@ const parseMarkdown = (markdown: string): Block[] => {
 const fontOf = (size: number, run?: Run): string => {
   const weight = run?.bold ? 600 : 400
   const style = run?.italic ? 'italic ' : ''
-  const family = run?.code ? MONO_FAMILY : FONT_FAMILY
+  const family = run?.code ? MONO_FAMILY : activeFamily
   return `${style}${weight} ${size}px ${family}`
 }
 
@@ -301,7 +335,8 @@ export const renderMarkdownToCanvas = async (
   markdown: string,
   options: MdRenderOptions
 ): Promise<HTMLCanvasElement> => {
-  const theme = THEMES[options.theme]
+  const theme = { ...THEMES[options.theme], ...(options.palette || {}) }
+  activeFamily = options.fontFamily || FONT_FAMILY
   const base = options.fontSize
   const { padding } = options
   const contentWidth = options.width - padding * 2
@@ -363,6 +398,22 @@ export const renderMarkdownToCanvas = async (
 
   ctx.fillStyle = theme.bg
   ctx.fillRect(0, 0, options.width, totalHeight)
+
+  const bgImage = options.backgroundImage?.image
+  if (bgImage && bgImage.naturalWidth && bgImage.naturalHeight) {
+    const fit = options.backgroundImage?.fit || 'cover'
+    const fitScale =
+      fit === 'cover'
+        ? Math.max(options.width / bgImage.naturalWidth, totalHeight / bgImage.naturalHeight)
+        : Math.min(options.width / bgImage.naturalWidth, totalHeight / bgImage.naturalHeight)
+    const drawW = bgImage.naturalWidth * fitScale
+    const drawH = bgImage.naturalHeight * fitScale
+
+    ctx.save()
+    ctx.globalAlpha = Math.min(1, Math.max(0, options.backgroundImage?.opacity ?? 0.2))
+    ctx.drawImage(bgImage, (options.width - drawW) / 2, (totalHeight - drawH) / 2, drawW, drawH)
+    ctx.restore()
+  }
 
   let cursorY = padding
 
