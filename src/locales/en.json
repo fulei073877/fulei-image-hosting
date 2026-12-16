@@ -28,8 +28,8 @@
     "theme": "Theme",
     "announcement": {
       "text_1": "Website Announcement",
-      "text_2": "1. Lei Ji Micro·Graphics Bed is built and deployed based on PicX v3.0 to further simplify user operations and uniformly use built-in warehouses and branches.",
-      "text_3": "2. If you need to continue using custom warehouses and branches, please jump to using the ones deployed by the original author.",
+      "text_2": "1. Shiguang Image Hosting is built and deployed on top of Fulei, using built-in repositories and branches to simplify usage.",
+      "text_3": "2. If you need custom repositories and branches, deploy your own modified build.",
       "text_4": "Don't remind again"
     }
   },
@@ -39,8 +39,21 @@
     "management": "Image Hosting Management",
     "settings": "Image Hosting Settings",
     "toolbox": "Toolbox",
-    "feedback": "Feedback",
+    "feedback": "Usage Guide",
     "actions": "Quick Actions"
+  },
+  "nav_group": {
+    "image_host": "Image Host",
+    "tools": "Tools & Help"
+  },
+  "page_desc": {
+    "login": "Sign in to upload images and manage your own hosting",
+    "config": "Fill in a token to configure hosting; repository and branch are created automatically",
+    "upload": "Drag or paste images to upload; links are copied automatically",
+    "management": "Browse images by directory, delete or copy links in bulk",
+    "settings": "Naming, compression, watermark and image link preferences",
+    "toolbox": "Compress, convert to Base64 and add watermarks, all handled locally",
+    "feedback": "A walkthrough from signing in to getting an image link"
   },
   "actions": {
     "watermark": "Image watermark",
@@ -224,10 +237,10 @@
     "add_watermark": "Add Watermark"
   },
   "feedback": {
-    "text_1": "Lei Ji Micro Picture Bed is built based on PicX v3.0 deployment. It is a picture bed tool developed based on the GitHub API. It provides image upload and hosting, image link generation and common image toolbox services. ",
+    "text_1": "Shiguang Image Hosting (Fulei) is an image hosting tool built on the GitHub API, providing image upload and hosting, image link generation and a built-in image toolbox.",
     "text_2": "It is recommended to add this site to your browser bookmarks for convenient use in the future.",
-    "text_3": "Lei Ji micro Blog",
-    "text_4": "Users who use Lei Ji Weibo to transmit, store and publish pictures on the bed must strictly abide by relevant national laws, regulations and platform specifications, and are strictly prohibited from uploading any illegal and illegal content such as political, *graphic, violent, infringing, and prohibited content. All legal responsibilities and economic consequences such as administrative penalties, civil compensation, and legal accountability caused by users uploading illegal pictures by themselves shall be borne independently by the uploading user himself. The deployer of this picture bed and the original author of the program shall not bear any joint and several liability."
+    "text_3": "Shiguang Notes Blog",
+    "text_4": "Users who use Shiguang Image Hosting to upload, store and publish images must strictly abide by relevant national laws, regulations and platform specifications, and are strictly prohibited from uploading any illegal and illegal content such as political, *graphic, violent, infringing, and prohibited content. All legal responsibilities and economic consequences such as administrative penalties, civil compensation, and legal accountability caused by users uploading illegal pictures by themselves shall be borne independently by the uploading user himself. The deployer of this image hosting service assumes no joint liability."
   },
   "region": {
     "CN": "Mainland China",
@@ -247,8 +260,8 @@
   "toggle_language_msg": "Detected that your IP belongs to {region}. Do you want to switch to {language}?",
   "authorization": {
     "msg_1": "GitHub OAuth authorization has expired. Please reauthorize.",
-    "msg_2": "PicX APP is not installed on GitHub, no operational permissions currently.",
-    "msg_3": "PicX GitHub APP installed successfully. Would you like to authorize and log in?",
+    "msg_2": "Fulei APP is not installed on GitHub, no operational permissions currently.",
+    "msg_3": "Fulei GitHub APP installed successfully. Would you like to authorize and log in?",
     "msg_4": "Authorization failed. Please try again later.",
     "btn_1": "Install Now",
     "loading_1": "Authorizing login...",
@@ -259,10 +272,10 @@
     "text_5": "Logging in using GitHub Token",
     "text_6": "Return to Login Page",
     "text_7": "Switch",
-    "text_8": "GitHub OAuth Authorization Login requires PicX GitHub APP installation.",
+    "text_8": "GitHub OAuth Authorization Login requires Fulei GitHub APP installation.",
     "text_9": "Login with GitHub Token requires generating a Token with operational permissions.",
     "text_10": "View Tutorial",
-    "text_11": "Install PicX GitHub APP",
+    "text_11": "Install Fulei GitHub APP",
     "text_12": "Create GitHub Token",
     "text_13": "Authorize now"
   },

@@ -128,7 +128,7 @@ export const uploadSourceRepoImages = async (imgs: any[], sourceRepo: string) =>
     repo,
     treeRes,
     branchRes,
-    `Copy \`${sourceRepo}\` image${imgs.length ? 's' : ''} via PicX (https://github.com/XPoet/picx)`
+    `Copy \`${sourceRepo}\` image${imgs.length ? 's' : ''} via Fulei`
   )
   if (!commitRes) {
     return Promise.resolve(false)

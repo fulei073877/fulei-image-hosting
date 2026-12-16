@@ -1,14 +1,14 @@
 {
-  "name": "picx",
+  "name": "fulei-image-hosting",
   "version": "3.0.2",
   "private": false,
   "packageManager": "pnpm@7.33.7",
-  "author": "XPoet <i@xpoet.cn>",
+  "author": "fulei",
   "license": "AGPL-3.0",
   "bugs": {
-    "url": "https://github.com/XPoet/picx/issues"
+    "url": "https://github.com/fulei073877/picx/issues"
   },
-  "homepage": "https://github.com/XPoet/picx#readme",
+  "homepage": "https://github.com/fulei073877/picx#readme",
   "scripts": {
     "dev": "vite",
     "build": "vite build",
@@ -72,5 +72,6 @@
     "unplugin-vue-components": "^0.24.1",
     "vite": "~2.7.13",
     "vite-plugin-pwa": "^0.12.8"
-  }
+  },
+  "description": "Fulei 图床：基于 GitHub API 的图片托管工具"
 }

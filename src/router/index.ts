@@ -16,7 +16,8 @@ const routes: Array<RouteRecordRaw> = [
     name: 'login',
     component: login,
     meta: {
-      title: 'login'
+      title: 'login',
+      desc: 'page_desc.login'
     }
   },
   {
@@ -24,7 +25,8 @@ const routes: Array<RouteRecordRaw> = [
     name: 'config',
     component: () => import('@/views/picx-config/picx-config.vue'),
     meta: {
-      title: 'nav.config'
+      title: 'nav.config',
+      desc: 'page_desc.config'
     }
   },
   {
@@ -32,7 +34,8 @@ const routes: Array<RouteRecordRaw> = [
     name: 'upload',
     component: upload,
     meta: {
-      title: 'nav.upload'
+      title: 'nav.upload',
+      desc: 'page_desc.upload'
     }
   },
   {
@@ -40,7 +43,8 @@ const routes: Array<RouteRecordRaw> = [
     name: 'Management',
     component: management,
     meta: {
-      title: 'nav.management'
+      title: 'nav.management',
+      desc: 'page_desc.management'
     }
   },
   {
@@ -48,7 +52,8 @@ const routes: Array<RouteRecordRaw> = [
     name: 'settings',
     component: settings,
     meta: {
-      title: 'nav.settings'
+      title: 'nav.settings',
+      desc: 'page_desc.settings'
     }
   },
   {
@@ -56,7 +61,8 @@ const routes: Array<RouteRecordRaw> = [
     name: 'Toolbox',
     component: toolbox,
     meta: {
-      title: 'nav.toolbox'
+      title: 'nav.toolbox',
+      desc: 'page_desc.toolbox'
     },
     children: [
       {
@@ -81,7 +87,8 @@ const routes: Array<RouteRecordRaw> = [
     name: 'feedback',
     component: feedback,
     meta: {
-      title: 'nav.feedback'
+      title: 'nav.feedback',
+      desc: 'page_desc.feedback'
     }
   },
   {

@@ -84,7 +84,7 @@ const initSettings: UserSettingsModel = {
   starred: false,
   watermark: {
     enable: false,
-    text: 'PicX',
+    text: 'Fulei',
     fontSize: 50,
     position: WatermarkPositionEnum.rightBottom,
     textColor: '#FFFFFF',

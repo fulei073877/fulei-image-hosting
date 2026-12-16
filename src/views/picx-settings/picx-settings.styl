@@ -1,5 +1,5 @@
 :deep(.el-collapse-item__header) {
-  font-size 16rem
+  font-size 15rem
 }
 
 
@@ -19,22 +19,37 @@
   padding 0
 
   .setting-item {
-    margin-bottom 10rem
+    margin-bottom 4rem
+    padding 8rem 0
 
     &:last-child {
       margin-bottom 0
+      padding-bottom 0
     }
 
 
     &.has-desc {
-      display flex
-      align-items center
+      display block
       color var(--text-color-4)
       font-size 12rem
       user-select none
 
+      :deep() .el-switch {
+        display inline-flex
+        align-items center
+
+        .el-switch__label {
+          color var(--text-color-2)
+          font-size 14rem
+        }
+      }
+
       .desc {
-        margin-left 10rem
+        display block
+        margin-top 5rem
+        color var(--text-color-3)
+        font-size 12rem
+        line-height 19rem
 
         +picx-mobile() {
           display none
@@ -50,8 +65,9 @@
 
 
     .prefix-input {
-      width calc(100% - 58rem)
-      margin-left 58rem
+      width 240rem
+      max-width 100%
+      margin-top 8rem
     }
 
 

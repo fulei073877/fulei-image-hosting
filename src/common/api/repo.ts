@@ -61,13 +61,11 @@ export const getAllRepoList = async (owner: string) => {
  */
 export const initRepoREADME = async (userConfigInfo: UserConfigInfoModel) => {
   const README = `
-# Welcome to use PicX
+# Welcome to Fulei
 
-[PicX](https://github.com/XPoet/picx) is a simple and powerful image hosting tool. It supports image hosting services via GitHub repository.
+Fulei 图床是一个基于 GitHub API 的图片托管工具，本仓库用于存放通过 Fulei 上传的图片。
 
-PicX is completely open source, and you can use it for free.
-
-If you like it, please give it a star on [GitHub](https://github.com/XPoet/picx).
+图片通过 jsDelivr 等 CDN 对外提供访问，请勿删除本仓库或其提交历史，否则已发布的图片链接会失效。
         `
   const { owner, repo, branch } = userConfigInfo
 

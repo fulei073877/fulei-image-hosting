@@ -33,7 +33,7 @@ export default function request(requestConfig: CustomAxiosRequestConfig): Promis
           const code = err?.status
           const msg = err?.data?.message
           if (!noShowErrMsg) {
-            console.error('PicX Error // ', err)
+            console.error('Fulei Error // ', err)
             if (code !== undefined && msg !== undefined) {
               ElMessage.error({ duration: 6000, message: `Code: ${code}, Message: ${msg}` })
             }

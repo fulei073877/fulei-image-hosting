@@ -1,6 +1,6 @@
 <template>
   <el-popover
-    placement="bottom-end"
+    placement="top-start"
     trigger="click"
     width="240rem"
     :show-arrow="false"
@@ -23,7 +23,6 @@
           />
           <el-icon class="user-filled-icon" v-else><IEpUserFilled /></el-icon>
         </div>
-        <el-icon class="popover-tip-icon"><IEpCaretBottom /></el-icon>
       </div>
     </template>
     <ul class="personal-center-popover border-box">
@@ -41,43 +40,6 @@
         <div class="info-item name" v-if="userConfigInfo.email">{{ userConfigInfo.email }}</div>
       </li>
       <el-divider v-if="userConfigInfo.logined" />
-      <li class="content-item border-box">
-        <span class="flex-center">{{ $t('language') }}</span>
-        <el-select
-          size="small"
-          style="width: 100rem"
-          v-model="globalSettings.language"
-          @change="persistGlobalSettings"
-        >
-          <el-option label="中文简体" :value="LanguageEnum.zhCN"></el-option>
-          <el-option label="中文繁體" :value="LanguageEnum.zhTW"></el-option>
-          <el-option label="English" :value="LanguageEnum.en"></el-option>
-        </el-select>
-      </li>
-      <el-divider />
-      <li class="content-item border-box">
-        <span class="flex-center">{{ $t('header.theme') }}</span>
-        <el-select
-          size="small"
-          style="width: 100rem"
-          v-model="globalSettings.theme"
-          @change="persistGlobalSettings"
-        >
-          <el-option
-            :label="$t('settings_page.theme.system')"
-            :value="ThemeModeEnum.system"
-          ></el-option>
-          <el-option
-            :label="$t('settings_page.theme.light')"
-            :value="ThemeModeEnum.light"
-          ></el-option>
-          <el-option
-            :label="$t('settings_page.theme.dark')"
-            :value="ThemeModeEnum.dark"
-          ></el-option>
-        </el-select>
-      </li>
-      <el-divider />
       <li
         class="content-item border-box"
         v-if="userConfigInfo.name || userConfigInfo.owner"
@@ -97,13 +59,11 @@ import { computed } from 'vue'
 import { useRouter } from 'vue-router'
 import { useStore } from '@/stores'
 import { getGitHubOwnerURL } from '@/utils'
-import { LanguageEnum, ThemeModeEnum } from '@/common/model'
 
 const router = useRouter()
 const store = useStore()
 
 const userConfigInfo = computed(() => store.getters.getUserConfigInfo).value
-const globalSettings = computed(() => store.getters.getGlobalSettings).value
 
 const onLogin = () => {
   router.push('/login')
@@ -118,10 +78,6 @@ const onLogout = () => {
   setTimeout(() => {
     window.location.reload()
   })
-}
-
-const persistGlobalSettings = () => {
-  store.dispatch('USER_GLOBAL_PERSIST')
 }
 </script>
 

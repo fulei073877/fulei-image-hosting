@@ -3,39 +3,52 @@
     class="nav-content-container border-box"
     :class="{ folded: store.getters.getGlobalSettings.folded }"
   >
+    <div class="brand-box" @click="router.push('/')">
+      <img class="brand-logo" :src="logoUrl" alt="拾光图床" />
+      <div class="brand-text">
+        <div class="brand-name">拾光图床</div>
+        <div class="brand-sub">拾光小记 · 图床</div>
+      </div>
+    </div>
+
     <div class="top-box border-box">
-      <ul class="nav-menu-list border-box">
-        <el-tooltip
-          placement="left"
-          :content="$t(nav.name)"
-          v-for="(nav, idx) in navInfoList"
-          :key="idx + nav.uuid"
-          :show-arrow="false"
-          :disabled="!store.getters.getGlobalSettings.folded"
-        >
-          <li
-            class="nav-menu-item border-box"
-            :class="{ active: nav.isActive }"
-            @click="onNavClick(nav)"
-            v-show="nav.isShow"
+      <div class="nav-group" v-for="group in navGroups" :key="group.key">
+        <div class="group-head">
+          <span class="group-name">{{ $t(group.name) }}</span>
+          <span class="group-line"></span>
+        </div>
+
+        <ul class="nav-menu-list border-box">
+          <el-tooltip
+            placement="left"
+            :content="$t(nav.name)"
+            v-for="(nav, idx) in group.items"
+            :key="idx + nav.uuid"
+            :show-arrow="false"
+            :disabled="!store.getters.getGlobalSettings.folded"
           >
-            <el-icon class="nav-icon" :size="navIconSize">
-              <component :is="nav.icon"></component>
-            </el-icon>
-            <span class="nav-name">{{ $t(nav.name) }}</span>
-          </li>
-        </el-tooltip>
-      </ul>
+            <li
+              class="nav-menu-item border-box"
+              :class="{ active: nav.isActive }"
+              @click="onNavClick(nav)"
+              v-show="nav.isShow"
+            >
+              <el-icon class="nav-icon" :size="navIconSize">
+                <component :is="nav.icon"></component>
+              </el-icon>
+              <span class="nav-name">{{ $t(nav.name) }}</span>
+            </li>
+          </el-tooltip>
+        </ul>
+      </div>
     </div>
 
     <div class="bottom-box border-box">
-      <el-icon v-if="globalSettings.folded" class="fold-icon" @click="onFoldNav">
-        <IEpDArrowRight />
-      </el-icon>
-      <el-icon v-else class="fold-icon" @click="onFoldNav">
-        <IEpDArrowLeft />
-      </el-icon>
       <site-count class="site-count" :showPV="true" :showUV="true" />
+      <div class="user-box border-box">
+        <user-avatar-v2 />
+        <side-settings />
+      </div>
     </div>
   </aside>
 </template>
@@ -45,8 +58,9 @@ import { computed, onMounted, triggerRef, watch } from 'vue'
 import { useRouter } from 'vue-router'
 import { useStore } from '@/stores'
 import { ElementPlusSizeEnum } from '@/common/model'
-import { navInfoList } from './nav-content.data'
+import { navInfoList, navGroupList } from './nav-content.data'
 import i18n from '@/plugins/vue/i18n'
+import logoUrl from '@/assets/logo.png'
 
 const router = useRouter()
 const store = useStore()
@@ -57,13 +71,23 @@ const globalSettings = computed(() => store.getters.getGlobalSettings).value
 const navIconSize = computed(() => {
   switch (globalSettings.elementPlusSize) {
     case ElementPlusSizeEnum.small:
-      return 21
+      return 20
     case ElementPlusSizeEnum.large:
-      return 25
-    default:
       return 23
+    default:
+      return 22
   }
 })
+
+const navGroups = computed(() =>
+  navGroupList
+    .map((group) => ({
+      key: group.key,
+      name: group.name,
+      items: navInfoList.value.filter((nav) => nav.group === group.key && nav.isShow)
+    }))
+    .filter((group) => group.items.length > 0)
+)
 
 const onNavClick = (e: any) => {
   const { path } = e
@@ -92,12 +116,6 @@ const changeNavActive = (currentPath: string) => {
   })
 
   triggerRef(navInfoList)
-}
-
-const onFoldNav = () => {
-  store.dispatch('SET_GLOBAL_SETTINGS', {
-    folded: !globalSettings.folded
-  })
 }
 
 watch(

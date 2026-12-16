@@ -101,31 +101,30 @@ const onUseTokenLogin = () => {
 }
 
 const goTargetUrl = (type: UrlTypeEnum) => {
-  let url: string = 'https://picx-docs.xpoet.cn'
-
   switch (type) {
-    case UrlTypeEnum.installGitHubAppURL:
-      url = import.meta.env.VITE_INSTALL_URL as string
+    case UrlTypeEnum.installGitHubAppURL: {
+      let url = import.meta.env.VITE_INSTALL_URL as string
       if (userConfigInfo.id) {
         url = import.meta.env.VITE_INSTALL_URL_USER + userConfigInfo.id
       }
       window.location.href = url
       break
+    }
 
     case UrlTypeEnum.oauthLoginDocs:
-      window.open(`${url}/usage-guide/config.html#github-oauth-授权登录`)
+      router.push({ path: '/feedback', query: { section: 'login-oauth' } })
       break
 
     case UrlTypeEnum.generateTokenURL:
-      window.open('https://github.com/settings/tokens/new')
+      window.open('https://github.com/settings/tokens/new?scopes=repo&description=shiguang-fulei')
       break
 
     case UrlTypeEnum.tokenLoginDocs:
-      window.open(`${url}/usage-guide/config.html#填写-github-token-登录`)
+      router.push({ path: '/feedback', query: { section: 'login-token' } })
       break
 
     default:
-      window.open(url)
+      break
   }
 }
 

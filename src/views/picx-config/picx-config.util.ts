@@ -61,7 +61,7 @@ export const goUploadPage = async (inputRef: any) => {
 }
 
 /**
- * PicX GitHub APP 安装状态处理
+ * Fulei GitHub APP 安装状态处理
  * @param repoInfo
  * @param authorized
  * @param token
@@ -139,7 +139,7 @@ export const oneClickAutoConfig = async (tokenInput: any) => {
     // 保存用户信息
     await saveUserInfo(userInfo)
 
-    // 判断是否已存在 PicX 图床仓库
+    // 判断是否已存在 Fulei 图床仓库
     let isExistInitRepo: boolean = false
     const initRepoInfo = await getRepoInfo(userConfigInfo.owner, INIT_REPO_NAME)
     console.log('initRepoInfo : ', initRepoInfo)
@@ -153,7 +153,7 @@ export const oneClickAutoConfig = async (tokenInput: any) => {
     const repoInfo = await createRepo(userConfigInfo.token)
     console.log('createRepo >> ', repoInfo)
 
-    // ---- PicX GitHub APP 安装状态处理
+    // ---- Fulei GitHub APP 安装状态处理
     const authorizationInfo = computed(() => store.getters.getGitHubAuthorizationInfo).value
     const { token, authorized } = authorizationInfo
     await installedStatusHandle(repoInfo, authorized, token)

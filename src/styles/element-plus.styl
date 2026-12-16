@@ -16,3 +16,83 @@
     height 15rem
   }
 }
+
+
+// ========================================================================
+//  统一卡片、按钮、输入框的观感
+// ========================================================================
+.el-button {
+  border-radius 6rem
+}
+
+.el-input__wrapper
+.el-textarea__inner
+.el-select__wrapper {
+  border-radius 6rem
+}
+
+.el-card {
+  background var(--background-color)
+  border 1px solid var(--border-color)
+  border-radius $box-border-radius
+  box-shadow 0 1rem 2rem var(--shadow-color)
+}
+
+.el-dialog {
+  border-radius $box-border-radius
+}
+
+.el-collapse {
+  overflow hidden
+  background var(--background-color)
+  border 1px solid var(--border-color)
+  border-radius $box-border-radius
+  box-shadow 0 1rem 2rem var(--shadow-color)
+}
+
+.el-collapse-item__header {
+  height 46rem
+  padding 0 16rem
+  color var(--text-color-2)
+  font-weight bold
+  font-size 14rem
+  line-height 46rem
+  background var(--background-color)
+  border-bottom-color var(--border-color)
+}
+
+.el-collapse-item__wrap {
+  background var(--background-color)
+  border-bottom none
+}
+
+.el-collapse-item__content {
+  padding 0 16rem 14rem
+  color var(--text-color)
+  font-size 13rem
+}
+
+.el-descriptions {
+  overflow hidden
+  border-radius $box-border-radius
+
+  .el-descriptions__body {
+    background var(--background-color)
+  }
+
+  .el-descriptions__label {
+    color var(--text-color-3)
+    font-weight normal
+  }
+}
+
+.el-tabs__item {
+  font-size 14rem
+}
+
+.el-empty {
+  --el-empty-description-margin-top 10rem
+
+  padding 20rem 0
+  color var(--text-color-4)
+}

@@ -1,0 +1,48 @@
+.side-settings-trigger {
+  display flex
+  align-items center
+  justify-content center
+  width 28rem
+  height 28rem
+  color var(--text-color-4)
+  font-size 17rem
+  border-radius 8rem
+  cursor pointer
+  user-select none
+
+  &:hover {
+    color var(--el-color-primary)
+    background var(--el-color-primary-light-9)
+  }
+}
+
+
+.side-settings-popover {
+  width 100%
+  padding 8rem 0
+  background var(--background-color)
+
+  .item-row {
+    display flex
+    align-items center
+    justify-content space-between
+    padding 6rem 12rem
+    color var(--text-color-3)
+    font-size 13rem
+  }
+
+  .switch-row {
+    display flex
+    align-items center
+    padding 7rem 12rem
+
+    :deep(.el-switch__label) {
+      color var(--text-color-3)
+      font-size 13rem
+    }
+  }
+
+  :deep(.el-divider) {
+    margin 4rem 0
+  }
+}

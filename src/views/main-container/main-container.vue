@@ -1,25 +1,27 @@
 <template>
   <main class="main-container">
-    <div class="top-container border-box">
-      <header-content />
-    </div>
-    <div class="bottom-container border-box">
-      <div
-        class="bottom-left-box border-box"
-        :class="{ folded: store.getters.getGlobalSettings.folded }"
-      >
-        <nav-content />
+    <aside class="side-panel" :class="{ folded: globalSettings.folded }">
+      <nav-content />
+    </aside>
+
+    <section class="content-area">
+      <div class="content-head border-box">
+        <div class="head-text">
+          <h1 class="head-title">{{ $t(currentTitle) }}</h1>
+          <p class="head-desc" v-if="currentDesc">{{ $t(currentDesc) }}</p>
+        </div>
       </div>
-      <div class="bottom-right-box border-box">
+
+      <div class="content-body border-box">
         <router-view />
       </div>
-    </div>
+    </section>
   </main>
 </template>
 
 <script setup lang="ts">
-import { onMounted } from 'vue'
-import HeaderContent from '@/components/header-content/header-content.vue'
+import { computed, onMounted } from 'vue'
+import { useRoute } from 'vue-router'
 import NavContent from '@/components/nav-content/nav-content.vue'
 import themeModeHandle from '@/utils/set-theme-mode'
 import { store } from '@/stores'
@@ -27,6 +29,12 @@ import {
   getCloudDeployInfo,
   setCloudDeployInfo
 } from '@/components/deploy-status-bar/deploy-status-bar.util'
+
+const route = useRoute()
+const globalSettings = computed(() => store.getters.getGlobalSettings)
+
+const currentTitle = computed(() => (route.meta.title as string) || 'nav.config')
+const currentDesc = computed(() => (route.meta.desc as string) || '')
 
 const initDeployStatus = async () => {
   const res = await getCloudDeployInfo()
