@@ -135,21 +135,134 @@ const zhCN: GuideContent = {
       ]
     },
     {
-      key: 'toolbox',
-      icon: '🧰',
-      title: '七、工具箱',
-      desc: '三个常用小工具，全部在浏览器本地处理，图片不会离开你的电脑。',
+      key: 'tool-compress',
+      icon: '🗜️',
+      title: '七、图片压缩',
+      desc: '不限制张数和单张体积的离线压缩，压完体积能明显下降，适合上传前先过一遍。',
       steps: [
-        '图片压缩：上传前先压一遍，体积能明显下降。',
-        '图片转 Base64：生成可直接内嵌到 CSS / HTML 的编码。',
-        '图片水印：批量加文字或图片水印。'
+        '把图片拖进选图区，或直接粘贴截图。',
+        '在「选择图片压缩算法」里挑一种，质量越低体积越小。',
+        '点开始压缩，处理完在结果卡片里逐张下载或批量下载。'
+      ],
+      tips: [
+        '截图类图片压太狠文字会发虚，压完放大看一眼再决定要不要降质量。',
+        '只是想把图变小，压缩比格式转换更省事；要换扩展名才去格式转换。'
+      ]
+    },
+    {
+      key: 'tool-crop',
+      icon: '✂️',
+      title: '八、图片裁剪',
+      desc: '自由裁剪，或直接套 1:1、4:3、16:9 等固定比例，拖动选框即时预览。',
+      steps: [
+        '选图后在「裁剪比例」里选自由或某个固定比例。',
+        '拖动选框移动位置，拖四角改变大小。',
+        '点「裁剪并下载」拿到裁好的图。'
+      ],
+      tips: [
+        '选固定比例后宽高比会锁死，怎么拖都不会裁歪。',
+        '原图不会被覆盖，裁得不满意重新选一次就行。'
+      ]
+    },
+    {
+      key: 'tool-convert',
+      icon: '🔄',
+      title: '九、格式转换',
+      desc: 'PNG、JPG、WebP 互转，可调质量与宽度，全程本地完成。',
+      steps: [
+        '选图后在「输出格式」里选目标格式。',
+        '需要的话改「质量」和「宽度」，宽度留空就是保持原尺寸。',
+        '点「开始转换」，完成后下载。'
+      ],
+      tips: [
+        'PNG 转 JPG 会把透明区域填成白色，带透明底的图慎转。',
+        '目标格式选成和原图一样、只改宽度，就等于等比缩放。',
+        'WebP 体积最小，但很老的系统或软件可能打不开。'
+      ]
+    },
+    {
+      key: 'tool-grid',
+      icon: '⬜',
+      title: '十、九宫格切图',
+      desc: '把一张图切成 2×2、3×3、4×4 网格，朋友圈、小红书的九宫格就靠它。',
+      steps: [
+        '选图后在网格选项里挑 2×2、3×3 或 4×4。',
+        '看预览确认切片的顺序和边界。',
+        '逐张下载，或一次性批量下载全部切片。'
+      ],
+      tips: [
+        '切之前先用「图片裁剪」把主体挪到正中，拼回去才对得上。',
+        '原图不是正方形时边缘会被裁掉，先裁成 1:1 再切最稳。'
+      ]
+    },
+    {
+      key: 'tool-mosaic',
+      icon: '▩',
+      title: '十一、图片打码',
+      desc: '马赛克涂抹、矩形打码，还能加文字与箭头标注，用来遮住手机号、地址这类隐私信息。',
+      steps: [
+        '选图后在上方工具条里选马赛克、矩形、文字或箭头。',
+        '按住拖动涂抹，或框选一块区域。',
+        '调笔刷大小与强度，满意后下载。'
+      ],
+      tips: [
+        '涂完放大到 100% 检查一遍，边角最容易漏。',
+        '打码直接改像素，下载后不可逆，别忘了原始图另存一份。'
+      ]
+    },
+    {
+      key: 'tool-watermark',
+      icon: '💧',
+      title: '十二、图片水印',
+      desc: '自定义水印文字、字号、颜色、透明度与位置，给图片加个出处。',
+      steps: [
+        '选图后输入水印文字。',
+        '调字号、颜色、透明度，再选位置（含九宫格位置）。',
+        '确认预览后下载。'
+      ],
+      tips: [
+        '浅色底用深色水印、深色底用浅色水印，透明度 30%~50% 最不碍眼。',
+        '水印只在当前这张图上生效，换图要重新设一次。'
+      ]
+    },
+    {
+      key: 'tool-base64',
+      icon: '🔁',
+      title: '十三、图片 Base64 互转',
+      desc: '图片与 Base64 编码双向互转，纯本地处理，适合做小图标内嵌。',
+      steps: [
+        '图片转 Base64：选图后自动生成编码，点复制就能粘进 CSS / HTML / Markdown。',
+        'Base64 转图片：把编码（可以带 data:image/... 前缀）粘进输入框，预览正常就能下载成图片文件。'
+      ],
+      tips: [
+        'Base64 会让体积涨约三分之一，只适合小图标、小表情，别整张大图内嵌。',
+        '提示「这段内容不是有效的 Base64 图片」，通常是编码被截断或粘的不是图片数据。'
+      ]
+    },
+    {
+      key: 'tool-markdown',
+      icon: '📝',
+      title: '十四、Markdown 转图片',
+      desc: '把 Markdown 渲染成一张分享长图，支持标题、列表、代码块与图片，左边写右边实时预览。',
+      steps: [
+        '左侧输入或粘贴 Markdown，右侧立刻出效果（4:6 分栏）。',
+        '需要的话在侧栏换背景、调主题。',
+        '点导出，把长图存到本地。'
+      ],
+      tips: [
+        '代码块标上语言，导出才有语法高亮。',
+        '文中的外链图片必须公网可访问，否则导出来是空白。'
       ]
     },
     {
       key: 'faq',
       icon: '❓',
-      title: '八、常见问题',
+      title: '十五、常见问题',
       qa: [
+        {
+          q: '工具箱会消耗图床流量或上传图片吗',
+          a: '不会。八个小工具全部在浏览器本地用 Canvas 处理，图片不会发到任何服务器，也不占用 GitHub 仓库和 jsDelivr 流量。只有你主动去「上传图片」页才会写进仓库。'
+        },
         {
           q: 'OAuth 授权完，页面还提示没装 GitHub APP',
           a: '多半是 App 装到了另一个 GitHub 账号，或者装在组织上但没勾到目标仓库。重新点「安装拾光 GitHub APP」，在仓库选择里勾上 shiguang-images-hosting 再回来授权。'
@@ -179,7 +292,7 @@ const zhCN: GuideContent = {
     {
       key: 'more',
       icon: '📚',
-      title: '九、更多资料',
+      title: '十六、更多资料',
       links: [
         { text: '拾光项目仓库（AGPL-3.0）', url: REPO_URL },
         { text: '拾光小记：用 Docker 搭一个 拾光图床', url: POST_URL }
@@ -288,21 +401,134 @@ const zhTW: GuideContent = {
       ]
     },
     {
-      key: 'toolbox',
-      icon: '🧰',
-      title: '七、工具箱',
-      desc: '三個常用小工具，全部在瀏覽器本機處理，圖片不會離開你的電腦。',
+      key: 'tool-compress',
+      icon: '🗜️',
+      title: '七、圖片壓縮',
+      desc: '不限制張數與單張體積的離線壓縮，壓完體積能明顯下降，適合上傳前先過一遍。',
       steps: [
-        '圖片壓縮：上傳前先壓一遍，體積能明顯下降。',
-        '圖片轉 Base64：產生可直接內嵌到 CSS / HTML 的編碼。',
-        '圖片浮水印：批次加上文字或圖片浮水印。'
+        '把圖片拖進選圖區，或直接貼上截圖。',
+        '在「選擇圖片壓縮演算法」裡挑一種，品質越低體積越小。',
+        '點開始壓縮，處理完在結果卡片裡逐張下載或批次下載。'
+      ],
+      tips: [
+        '截圖類圖片壓太狠文字會發虛，壓完放大看一眼再決定要不要降品質。',
+        '只是想把圖變小，壓縮比格式轉換更省事；要換副檔名才去格式轉換。'
+      ]
+    },
+    {
+      key: 'tool-crop',
+      icon: '✂️',
+      title: '八、圖片裁剪',
+      desc: '自由裁剪，或直接套 1:1、4:3、16:9 等固定比例，拖動選框即時預覽。',
+      steps: [
+        '選圖後在「裁剪比例」裡選自由或某個固定比例。',
+        '拖動選框移動位置，拖四角改變大小。',
+        '點「裁剪並下載」拿到裁好的圖。'
+      ],
+      tips: [
+        '選固定比例後寬高比會鎖死，怎麼拖都不會裁歪。',
+        '原圖不會被覆蓋，裁得不滿意重新選一次就行。'
+      ]
+    },
+    {
+      key: 'tool-convert',
+      icon: '🔄',
+      title: '九、格式轉換',
+      desc: 'PNG、JPG、WebP 互轉，可調品質與寬度，全程本機完成。',
+      steps: [
+        '選圖後在「輸出格式」裡選目標格式。',
+        '需要的話改「品質」和「寬度」，寬度留空就是保持原尺寸。',
+        '點「開始轉換」，完成後下載。'
+      ],
+      tips: [
+        'PNG 轉 JPG 會把透明區域填成白色，帶透明底的圖慎轉。',
+        '目標格式選成和原圖一樣、只改寬度，就等於等比縮放。',
+        'WebP 體積最小，但很舊的系統或軟體可能打不開。'
+      ]
+    },
+    {
+      key: 'tool-grid',
+      icon: '⬜',
+      title: '十、九宮格切圖',
+      desc: '把一張圖切成 2×2、3×3、4×4 網格，朋友圈、小紅書的九宮格就靠它。',
+      steps: [
+        '選圖後在網格選項裡挑 2×2、3×3 或 4×4。',
+        '看預覽確認切片的順序與邊界。',
+        '逐張下載，或一次批次下載全部切片。'
+      ],
+      tips: [
+        '切之前先用「圖片裁剪」把主體挪到正中，拼回去才對得上。',
+        '原圖不是正方形時邊緣會被裁掉，先裁成 1:1 再切最穩。'
+      ]
+    },
+    {
+      key: 'tool-mosaic',
+      icon: '▩',
+      title: '十一、圖片打碼',
+      desc: '馬賽克塗抹、矩形打碼，還能加文字與箭頭標註，用來遮住手機號、地址這類隱私資訊。',
+      steps: [
+        '選圖後在上方工具列選馬賽克、矩形、文字或箭頭。',
+        '按住拖動塗抹，或框選一塊區域。',
+        '調筆刷大小與強度，滿意後下載。'
+      ],
+      tips: [
+        '塗完放大到 100% 檢查一遍，邊角最容易漏。',
+        '打碼直接改像素，下載後不可逆，別忘了原始圖另存一份。'
+      ]
+    },
+    {
+      key: 'tool-watermark',
+      icon: '💧',
+      title: '十二、圖片浮水印',
+      desc: '自訂浮水印文字、字級、顏色、透明度與位置，給圖片加個出處。',
+      steps: [
+        '選圖後輸入浮水印文字。',
+        '調字級、顏色、透明度，再選位置（含九宮格位置）。',
+        '確認預覽後下載。'
+      ],
+      tips: [
+        '淺色底用深色浮水印、深色底用淺色浮水印，透明度 30%~50% 最不礙眼。',
+        '浮水印只在當前這張圖上生效，換圖要重新設一次。'
+      ]
+    },
+    {
+      key: 'tool-base64',
+      icon: '🔁',
+      title: '十三、圖片 Base64 互轉',
+      desc: '圖片與 Base64 編碼雙向互轉，純本機處理，適合做小圖示內嵌。',
+      steps: [
+        '圖片轉 Base64：選圖後自動產生編碼，點複製就能貼進 CSS / HTML / Markdown。',
+        'Base64 轉圖片：把編碼（可以帶 data:image/... 前綴）貼進輸入框，預覽正常就能下載成圖片檔。'
+      ],
+      tips: [
+        'Base64 會讓體積漲約三分之一，只適合小圖示、小表情，別整張大圖內嵌。',
+        '提示「這段內容不是有效的 Base64 圖片」，通常是編碼被截斷或貼的不是圖片資料。'
+      ]
+    },
+    {
+      key: 'tool-markdown',
+      icon: '📝',
+      title: '十四、Markdown 轉圖片',
+      desc: '把 Markdown 渲染成一張分享長圖，支援標題、清單、程式碼區塊與圖片，左邊寫右邊即時預覽。',
+      steps: [
+        '左側輸入或貼上 Markdown，右側立刻出效果（4:6 分欄）。',
+        '需要的話在側欄換背景、調主題。',
+        '點匯出，把長圖存到本機。'
+      ],
+      tips: [
+        '程式碼區塊標上語言，匯出才有語法高亮。',
+        '文中的外連圖片必須公開可存取，否則匯出來是空白。'
       ]
     },
     {
       key: 'faq',
       icon: '❓',
-      title: '八、常見問題',
+      title: '十五、常見問題',
       qa: [
+        {
+          q: '工具箱會消耗圖床流量或上傳圖片嗎',
+          a: '不會。八個小工具全部在瀏覽器本機用 Canvas 處理，圖片不會送到任何伺服器，也不佔用 GitHub 倉庫和 jsDelivr 流量。只有你主動去「上傳圖片」頁才會寫進倉庫。'
+        },
         {
           q: 'OAuth 授權完，頁面還提示沒裝 GitHub APP',
           a: '多半是 App 裝到了另一個 GitHub 帳號，或者裝在組織上但沒勾到目標倉庫。重新點「安裝 拾光 GitHub APP」，在倉庫選擇裡勾上 shiguang-images-hosting 再回來授權。'
@@ -332,7 +558,7 @@ const zhTW: GuideContent = {
     {
       key: 'more',
       icon: '📚',
-      title: '九、更多資料',
+      title: '十六、更多資料',
       links: [
         { text: '拾光專案倉庫（AGPL-3.0）', url: REPO_URL },
         { text: '拾光小記：用 Docker 架一個 拾光圖床', url: POST_URL }
@@ -444,21 +670,134 @@ const en: GuideContent = {
       ]
     },
     {
-      key: 'toolbox',
-      icon: '🧰',
-      title: '7. Toolbox',
-      desc: 'Three small tools that run entirely in your browser. Images never leave your computer.',
+      key: 'tool-compress',
+      icon: '🗜️',
+      title: '7. Compress',
+      desc: 'Offline compression with no limit on count or file size. Compress before uploading to cut down repo growth.',
       steps: [
-        'Compress: shrink images before uploading.',
-        'To Base64: produce an encoded string for inline CSS or HTML.',
-        'Watermark: add text or image watermarks in bulk.'
+        'Drop images into the picker, or paste a screenshot.',
+        'Pick an algorithm under “Choose a compression algorithm”; lower quality means a smaller file.',
+        'Start compression, then download each result or grab them all at once.'
+      ],
+      tips: [
+        'Screenshots with text look mushy when pushed too far, so zoom in after compressing.',
+        'Compress is the fastest way to shrink a file; switch to Convert only when you need a different extension.'
+      ]
+    },
+    {
+      key: 'tool-crop',
+      icon: '✂️',
+      title: '8. Crop',
+      desc: 'Crop freely, or lock to 1:1, 4:3, 16:9 and other ratios with a live preview while you drag.',
+      steps: [
+        'Pick an image, then choose free mode or a fixed ratio.',
+        'Drag inside the box to move it, drag a corner to resize.',
+        'Click “Crop and download” to save the result.'
+      ],
+      tips: [
+        'A fixed ratio locks the aspect ratio, so the crop can never come out skewed.',
+        'The original file is untouched — just pick the image again if you crop badly.'
+      ]
+    },
+    {
+      key: 'tool-convert',
+      icon: '🔄',
+      title: '9. Format conversion',
+      desc: 'Convert between PNG, JPG and WebP with adjustable quality and width, all locally.',
+      steps: [
+        'Pick an image, then choose the target format under “Output format”.',
+        'Adjust quality and width if needed; leaving width empty keeps the original size.',
+        'Click “Start conversion”, then download.'
+      ],
+      tips: [
+        'PNG to JPG fills transparent areas with white, so be careful with logos.',
+        'Keeping the same format and only changing width is a plain resize.',
+        'WebP is the smallest, but very old systems may not open it.'
+      ]
+    },
+    {
+      key: 'tool-grid',
+      icon: '⬜',
+      title: '10. Grid split',
+      desc: 'Slice one image into a 2×2, 3×3 or 4×4 grid — the usual way to post a nine-tile set.',
+      steps: [
+        'Pick an image, then choose 2×2, 3×3 or 4×4.',
+        'Check the preview to confirm tile order and edges.',
+        'Download tiles one by one, or grab them all at once.'
+      ],
+      tips: [
+        'Crop the subject to the centre first, otherwise the tiles will not line up when reassembled.',
+        'A non-square source loses its edges; crop to 1:1 before splitting.'
+      ]
+    },
+    {
+      key: 'tool-mosaic',
+      icon: '▩',
+      title: '11. Blur and annotate',
+      desc: 'Mosaic brush, rectangular blur, plus text and arrow annotations — handy for hiding phone numbers or addresses.',
+      steps: [
+        'Pick an image, then choose mosaic, rectangle, text or arrow in the toolbar.',
+        'Drag to paint, or drag out a rectangle.',
+        'Tune brush size and strength, then download.'
+      ],
+      tips: [
+        'Zoom to 100% afterwards — edges are where leaks happen.',
+        'Blurring rewrites pixels and cannot be undone, so keep the original file.'
+      ]
+    },
+    {
+      key: 'tool-watermark',
+      icon: '💧',
+      title: '12. Watermark',
+      desc: 'Custom watermark text with your own size, colour, opacity and position.',
+      steps: [
+        'Pick an image and type the watermark text.',
+        'Adjust size, colour and opacity, then pick a position (nine anchors available).',
+        'Check the preview and download.'
+      ],
+      tips: [
+        'Dark watermark on light images and vice versa; 30–50% opacity is usually invisible enough.',
+        'The watermark applies to the current image only — set it again for the next one.'
+      ]
+    },
+    {
+      key: 'tool-base64',
+      icon: '🔁',
+      title: '13. Image ↔ Base64',
+      desc: 'Two-way conversion between images and Base64 strings, processed locally. Best for inlining small icons.',
+      steps: [
+        'Image to Base64: pick an image and the string is generated; copy it into CSS, HTML or Markdown.',
+        'Base64 to image: paste the string (a data:image/... prefix is fine), and download the preview as a file.'
+      ],
+      tips: [
+        'Base64 grows a file by roughly a third, so keep it to small icons and emoji.',
+        '“This is not valid Base64 image data” usually means the string was truncated.'
+      ]
+    },
+    {
+      key: 'tool-markdown',
+      icon: '📝',
+      title: '14. Markdown to image',
+      desc: 'Render Markdown into a shareable long image, with headings, lists, code blocks and images, previewing live as you type.',
+      steps: [
+        'Type or paste Markdown on the left; the right pane renders it instantly (4:6 split).',
+        'Change the background or theme from the side panel if you like.',
+        'Export to save the long image locally.'
+      ],
+      tips: [
+        'Tag code blocks with a language to get syntax highlighting in the export.',
+        'Linked images must be publicly reachable, otherwise they export as blank.'
       ]
     },
     {
       key: 'faq',
       icon: '❓',
-      title: '8. FAQ',
+      title: '15. FAQ',
       qa: [
+        {
+          q: 'Do the toolbox tools use up hosting traffic or upload anything',
+          a: 'No. All eight tools run locally with Canvas; images never reach a server and never consume repository or jsDelivr traffic. Only the Upload page writes into your repository.'
+        },
         {
           q: 'After authorizing, the page still says the GitHub App is missing',
           a: 'Usually the App was installed on a different account, or on an organization without the target repository ticked. Click “Install Shiguang GitHub APP” again, tick shiguang-images-hosting and authorize once more.'
@@ -488,7 +827,7 @@ const en: GuideContent = {
     {
       key: 'more',
       icon: '📚',
-      title: '9. More resources',
+      title: '16. More resources',
       links: [
         { text: 'Shiguang repository (AGPL-3.0)', url: REPO_URL },
         { text: 'Shiguang Notes: hosting Shiguang with Docker', url: POST_URL }

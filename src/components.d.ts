@@ -52,6 +52,7 @@ declare module '@vue/runtime-core' {
     ElTooltip: typeof import('element-plus/es')['ElTooltip']
     GettingImages: typeof import('./components/getting-images/getting-images.vue')['default']
     GridTool: typeof import('./components/tools/grid-tool/grid-tool.vue')['default']
+    IEpArrowDown: typeof import('~icons/ep/arrow-down')['default']
     IEpArrowLeftBold: typeof import('~icons/ep/arrow-left-bold')['default']
     IEpArrowRight: typeof import('~icons/ep/arrow-right')['default']
     IEpCaretBottom: typeof import('~icons/ep/caret-bottom')['default']
