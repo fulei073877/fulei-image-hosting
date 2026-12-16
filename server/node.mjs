@@ -15,8 +15,17 @@ import fs from 'node:fs'
 import path from 'node:path'
 
 const PORT = Number(process.env.PORT || 4010)
-const CLIENT_ID = process.env.GITHUB_CLIENT_ID || ''
-const CLIENT_SECRET = process.env.GITHUB_CLIENT_SECRET || ''
+
+// 优先读环境变量；本地没有配置时，读 GitHub App Manifest 流程生成的凭据文件
+let fileCreds = {}
+try {
+  fileCreds = JSON.parse(fs.readFileSync(path.join(process.cwd(), 'server', 'app-credentials.json'), 'utf8'))
+} catch {
+  fileCreds = {}
+}
+
+const CLIENT_ID = process.env.GITHUB_CLIENT_ID || fileCreds.client_id || ''
+const CLIENT_SECRET = process.env.GITHUB_CLIENT_SECRET || fileCreds.client_secret || ''
 const ALLOWED_ORIGINS = (process.env.ALLOWED_ORIGINS || 'http://localhost:4000')
   .split(',')
   .map((s) => s.trim().replace(/\/$/, ''))
