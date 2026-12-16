@@ -1,5 +1,4 @@
 $side-width = 210rem
-$editor-width = 240rem
 
 .markdown-tool-container {
   position relative
@@ -37,11 +36,14 @@ $editor-width = 240rem
     }
   }
 
+  // 编辑区与预览区按 4 : 6 分配剩余横向空间（右侧样式栏固定宽度）
   .markdown-tool-left {
     display flex
+    flex 4 1 0
     flex-direction column
     box-sizing border-box
-    width $editor-width
+    width auto
+    min-width 0
     height 100%
     padding-right 14rem
 
@@ -71,9 +73,10 @@ $editor-width = 240rem
 
   .markdown-tool-preview {
     display flex
-    flex 1
+    flex 6 1 0
     flex-direction column
     box-sizing border-box
+    width auto
     min-width 0
     height 100%
     padding-right 14rem
@@ -150,6 +153,7 @@ $editor-width = 240rem
   }
 
   .markdown-tool-right {
+    flex-shrink 0
     box-sizing border-box
     width $side-width
     height 100%
