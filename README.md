@@ -68,6 +68,27 @@ docker run -d --name fulei-web -p 8080:80 fulei-image-hosting
 
 注意：Makers 原生支持 `pnpm-lock.yaml`（pnpm 6–11），本项目锁的是 7.33.7，能直接识别；`.env.production` 里的 `VITE_REDIRECT_URI` 要改成 Makers 给的域名，OAuth 回跳才对。
 
+### Cloudflare Pages
+
+仓库自带 `wrangler.toml`（`pages_build_output_dir = "dist"`）和 `public/_headers`（入口页与 `sw.js` 不缓存、`/assets/*` 长缓存）。
+
+- 控制台连 Git：框架预设选 Vite，构建命令 `pnpm build`，输出目录 `dist`，环境变量加 `HUSKY=0`（构建环境里执行 husky 的 git 钩子没必要）和 `NODE_VERSION=22`。
+- CLI：`npx wrangler pages deploy dist --project-name fulei-image-hosting`。
+
+hash 路由不需要 `_redirects`，静态产物直接可用。
+
+### 阿里云 OSS 静态网站托管
+
+仓库自带上传脚本，走 [ossutil](https://help.aliyun.com/zh/oss/developer-reference/ossutil)：
+
+```bash
+export OSS_BUCKET=your-bucket
+export OSS_ENDPOINT=oss-cn-beijing.aliyuncs.com
+bash scripts/deploy-oss.sh          # Windows 用 pwsh -File scripts/deploy-oss.ps1
+```
+
+脚本会构建、增量上传 `dist/`，再给 `index.html`、`sw.js` 打 `no-cache`，给 `assets/` 打一年期强缓存。控制台还需要两步：Bucket 里开启「静态页面」把默认首页设为 `index.html`，然后把自定义域名绑到该 Bucket（或前置阿里云 CDN，缓存规则同样按上面的来）。OSS 默认域名是 http，正式用建议绑自己已备案的域名并开 HTTPS。
+
 ## 目录结构
 
 ```
