@@ -128,7 +128,7 @@ export const uploadSourceRepoImages = async (imgs: any[], sourceRepo: string) =>
     repo,
     treeRes,
     branchRes,
-    `Copy \`${sourceRepo}\` image${imgs.length ? 's' : ''} via Fulei`
+    `Copy \`${sourceRepo}\` image${imgs.length ? 's' : ''} via Fulei (https://img.073877.xyz)`
   )
   if (!commitRes) {
     return Promise.resolve(false)
