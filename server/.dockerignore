@@ -1,0 +1,7 @@
+# 凭据文件不进镜像，改用环境变量注入
+app-credentials.json
+app-private-key.pem
+github-app-setup.html
+oauth.env
+*.log
+node_modules

@@ -51,3 +51,4 @@ Thumbs.db
 # GitHub App 凭据（本地生成，切勿提交）
 /server/app-credentials.json
 /server/app-private-key.pem
+/server/oauth.env

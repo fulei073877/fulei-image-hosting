@@ -32,26 +32,24 @@ corepack pnpm build    # 产物输出到 dist/
 
 ## 用 Docker 部署
 
-仓库自带 `Dockerfile`（Node 构建 → Nginx 托管）和 `docker-compose.yml`：
+仓库自带两个镜像：`fulei-web`（Nginx 托管静态站点）和 `fulei-oauth`（换 Token 后端），由 `docker-compose.yml` 一起拉起来，前端 OAuth 登录开箱即用。
 
 ```bash
-docker compose up -d --build     # 访问 http://服务器IP:8080
+cp server/oauth.env.example server/oauth.env   # 填 Client Secret
+docker compose up -d --build                   # 访问 http://服务器IP:8080
 ```
 
-或者不用 compose：
-
-```bash
-docker build -t fulei-image-hosting .
-docker run -d --name fulei-web -p 8080:80 fulei-image-hosting
-```
+`server/oauth.env` 里填 `GITHUB_CLIENT_ID`、`GITHUB_CLIENT_SECRET`，以及允许的来源/回调：把 `ALLOWED_ORIGINS`、`ALLOWED_REDIRECTS` 改成你实际访问的地址（例如 `https://img.example.com`）。凭据不会打进镜像。
 
 说明：
 
-- 打包产物是纯静态文件，镜像里只有 Nginx，没有后端；图片走 GitHub API，不经过这台服务器。
-- 路由是 hash 模式（`/#/upload`），所以 Nginx 不需要配置 history 回退，`nginx.conf` 里的 `try_files` 只是兜底。
-- 想换端口改 `docker-compose.yml` 的 `8080:80`；想绑域名就在前面再加一层 Nginx / Caddy 反代。
-- `public/CNAME` 是给 GitHub Pages 用的自定义域名文件，用 Docker 部署时它是多余的静态文件，不影响访问。
-- 若反向代理后要用 OAuth 登录，记得把 `.env.production` 的 `VITE_REDIRECT_URI` 改成对外域名并重新构建。
+- 打包产物是纯静态文件，`fulei-web` 镜像里只有 Nginx；图片直连 GitHub API，不经过这台服务器。
+- 容器内前端用相对路径 `/api/github-authorize`（Dockerfile 里的 `VITE_AUTHORIZE_API` 构建参数），Nginx 反代到 `fulei-oauth:4010`，所以不存在跨域问题。
+- 路由是 hash 模式（`/#/upload`），Nginx 的 `try_files` 只是兜底。
+- 想换端口改 `docker-compose.yml` 的 `8080:80`；想绑域名就在前面再加一层 Nginx / Caddy 反代，并把 `.env.production` 的 `VITE_REDIRECT_URI` 改成对外域名后重新构建。
+- 只想要静态站点、不用 OAuth 时，可以只起 `fulei-web`：`docker compose up -d --build fulei-web`（此时用「填写 Token」方式登录）。
+- `public/CNAME` 是给 GitHub Pages 用的自定义域名文件，Docker 部署时忽略即可。
+- 换 Token 后端也可以单独跑：`docker build -t fulei-oauth ./server`，再 `docker run -d -p 4010:4010 --env-file server/oauth.env fulei-oauth`。
 
 ## GitHub App 与换 Token 后端
 
@@ -80,6 +78,8 @@ OAuth 授权登录依赖一个 GitHub App 和一个换 Token 的小后端：`cli
 | Cloudflare Pages Functions | `functions/api/github-authorize.js` | 站点部署在 Cloudflare Pages，与前端同源，`VITE_AUTHORIZE_API = /api/github-authorize`，不用处理跨域 |
 | Cloudflare Worker | `server/worker.js` | 想独立一个域名/接口时用，需配 `ALLOWED_ORIGINS`、`ALLOWED_REDIRECTS` |
 | Node 服务 | `server/node.mjs` | 本机调试、NAS、Docker，零依赖，Node 18+ |
+
+最省事的是 `docker compose`（见上文「用 Docker 部署」），一条命令同时起前端和这个后端；下面分别说单独部署时怎么配。
 
 Cloudflare Pages 的配置步骤：
 
