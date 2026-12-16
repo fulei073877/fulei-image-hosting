@@ -33,6 +33,20 @@ $left-width = 260rem
 
     &.no-img {
       width 100%
+      padding 0 0 20rem
+
+      // 与上传页一致：选图区 / 输入框与下方操作区同宽（最大 880rem）并居中
+      .getting-images-container
+      .base64-input
+      .user-operate
+      .base64-operate
+      .base64-preview
+      .base64-error {
+        width 100%
+        max-width $content-max-width
+        margin-right auto
+        margin-left auto
+      }
     }
 
     .base64-inner {
@@ -40,10 +54,14 @@ $left-width = 260rem
       flex-direction column
       align-self center
       box-sizing border-box
-      // 与上传页一致：选图区 / Base64 输入框都贴到版面左右边缘
-      width 'calc(100% + %s)' % (2 * 20rem)
+      width 100%
       height 100%
-      margin 0 -20rem
+      margin 0 auto
+    }
+
+    // 选图区与上传页对齐：贴到版面左右边缘
+    &.no-img .getting-images-container {
+      width 100%
     }
 
     // 选图区与上传页对齐：贴到版面左右边缘

@@ -32,12 +32,16 @@ $left-width = 260rem
 
     &.no-img {
       width 100%
-      padding-top 0
+      padding 0 0 20rem
 
-      // 选图区与上传页对齐：贴到版面左右边缘
-      .getting-images-container {
-        width 'calc(100% + %s)' % (2 * 20rem)
-        margin 0 -20rem
+      // 与上传页一致：选图区与下方设置卡片同宽（最大 880rem）并居中
+      .getting-images-container
+      .option-box
+      .user-operate {
+        width 100%
+        max-width $content-max-width
+        margin-right auto
+        margin-left auto
       }
     }
 
