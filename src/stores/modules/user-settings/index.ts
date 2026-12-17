@@ -51,6 +51,12 @@ const initSettings: UserSettingsModel = {
         name: ImageLinkTypeEnum.GitHub,
         rule: 'https://github.com/{{owner}}/{{repo}}/raw/{{branch}}/{{path}}'
       },
+      // 拾光 CDN（自建加速域，规则可自行修改）
+      [`${ImageLinkTypeEnum.ShiguangCdn}`]: {
+        id: getUuid(),
+        name: ImageLinkTypeEnum.ShiguangCdn,
+        rule: 'https://cdn.073877.xyz/{{owner}}/{{repo}}@{{branch}}/{{path}}'
+      },
       // jsDelivr
       [`${ImageLinkTypeEnum.jsDelivr}`]: {
         id: getUuid(),
