@@ -2,5 +2,7 @@
 // 内边距与上传页（.page-container 22rem）一致，选图区宽度才能和上传页对齐
 .tool-page-container {
   padding 22rem
-  overflow hidden
+  // 纵向内容超出容器时必须可以滚动，否则手机上内容会被直接裁掉且无法滑动
+  overflow-x hidden
+  overflow-y auto
 }

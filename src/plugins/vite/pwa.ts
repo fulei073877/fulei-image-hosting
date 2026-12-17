@@ -28,7 +28,13 @@ export default function configPWAPlugin() {
       ]
     },
     workbox: {
-      skipWaiting: true
+      skipWaiting: true,
+      clientsClaim: true,
+      cleanupOutdatedCaches: true,
+      // 不预缓存 index.html、也不做导航回退：
+      // 页面入口永远走网络，改样式后用户下次打开就是新版本，不会被旧 SW 长期钉住
+      navigateFallback: null,
+      globPatterns: ['**/*.{js,css,woff,woff2,ttf,svg,png,jpg,jpeg,webp,ico}']
     }
   })
 }

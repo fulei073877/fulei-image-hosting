@@ -8,9 +8,14 @@
 
 @media (max-width 700px) {
   // 页面留白收紧，且禁止整页左右滚动（内容放宽时改为纵向滚动）
+  // 注意：工具页外壳原本是 overflow: hidden，会把超出屏幕的内容直接裁掉，
+  // 手机上表现为「图片显示不全、页面还不能滑动」，这里必须显式放开纵向滚动。
   .tool-page-container {
-    padding: 14rem;
-    overflow-x: hidden;
+    padding: 14rem 14rem 28rem;
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior-y: contain;
   }
 
   // ---------- 1. 容器：左右两栏 → 上下单栏 ----------
@@ -20,7 +25,7 @@
     box-sizing: border-box;
     width: 100% !important;
     height: auto !important;
-    min-height: 100% !important;
+    min-height: 0 !important;
     // 桌面端的 space-between 在竖向排列时会把设置区顶到页面底部，中间空出一大块
     justify-content: flex-start !important;
     align-items: stretch !important;
