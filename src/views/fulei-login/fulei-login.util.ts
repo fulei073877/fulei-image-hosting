@@ -244,6 +244,16 @@ export const githubAppAuthorizeCallback = async () => {
 
       if (detail === 'server not configured') {
         msg = i18n.global.t('authorization.msg_9')
+      } else if (detail === 'login not allowed') {
+        // 白名单之外：清掉本地授权，引导改用 Token 登录
+        await store.dispatch('SET_GITHUB_AUTHORIZATION_INFO', {
+          token: '',
+          tokenCreateTime: 0,
+          authorized: false,
+          code: ''
+        })
+        await store.dispatch('SET_USER_CONFIG_INFO', { token: '' })
+        msg = i18n.global.t('authorization.msg_10')
       } else if (offline) {
         msg = i18n.global.t('authorization.msg_7')
       } else if (detail) {
@@ -256,51 +266,20 @@ export const githubAppAuthorizeCallback = async () => {
 }
 
 /**
- * GitHub APP 授权的初始处理流程
+ * 启动时的授权状态处理
+ * 本站已改为纯 Token 登录（不再提供 GitHub OAuth 一键登录），
+ * 这里只负责把旧版本遗留的自动授权标记清掉，避免误弹「授权已过期」提示。
  */
 export const initGithubAuthorize = async () => {
-  const { authorized, installed, token, isAutoAuthorize } = computed(
+  const { isAutoAuthorize, authorizing, pendingInstall } = computed(
     () => store.getters.getGitHubAuthorizationInfo
   ).value
 
-  const goLoginPage = async (cb?: any) => {
-    const router = await getRouter()
-    router.push({ path: '/', query: { jump: '0' } }).then(() => {
-      // eslint-disable-next-line no-unused-expressions
-      cb && cb()
+  if (isAutoAuthorize || authorizing || pendingInstall) {
+    await store.dispatch('SET_GITHUB_AUTHORIZATION_INFO', {
+      isAutoAuthorize: false,
+      authorizing: false,
+      pendingInstall: false
     })
-  }
-
-  if (isAutoAuthorize && authorized && installed) {
-    if (token && isAuthorizeExpire()) {
-      const msgInstance = ElMessage.error({
-        customClass: 'custom-message-container',
-        duration: 0,
-        showClose: true,
-        message: `<div class="content-box authorization">
-                    <span class="msg">${i18n.global.t('authorization.msg_1')}</span>
-                    <spna class="btn-box">
-                      <span class="confirm btn">${i18n.global.t('authorization.text_13')}</span>
-                    </spna>
-                  </div>`,
-        dangerouslyUseHTMLString: true,
-        onClose: () => {
-          goLoginPage()
-        }
-      })
-
-      document
-        .querySelector('.custom-message-container .authorization .confirm')
-        ?.addEventListener('click', () => {
-          msgInstance.close()
-          goLoginPage(() => {
-            store.dispatch('SET_GITHUB_AUTHORIZATION_INFO', {
-              authorizing: true
-            })
-          })
-        })
-
-      await goLoginPage()
-    }
   }
 }

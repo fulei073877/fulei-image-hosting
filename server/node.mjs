@@ -364,6 +364,44 @@ const server = http.createServer(async (req, res) => {
       return
     }
 
+    // 只有白名单账号可以走一键授权登录（默认只放行站长自己）
+    const allowedLogins = (process.env.ALLOWED_LOGINS || 'fulei073877')
+      .split(',')
+      .map((s) => s.trim().toLowerCase())
+      .filter(Boolean)
+
+    if (allowedLogins.length) {
+      const meRes = await fetch('https://api.github.com/user', {
+        headers: {
+          authorization: `Bearer ${payload.access_token}`,
+          accept: 'application/vnd.github+json',
+          'user-agent': 'fulei-image-hosting'
+        }
+      })
+      const me = meRes.ok ? await meRes.json() : {}
+      const login = String(me.login || '').toLowerCase()
+
+      if (!login || !allowedLogins.includes(login)) {
+        // 立即吊销，别把凭据留在服务端
+        try {
+          const basic = Buffer.from(`${CLIENT_ID}:${CLIENT_SECRET}`).toString('base64')
+          await fetch(`https://api.github.com/applications/${CLIENT_ID}/token`, {
+            method: 'DELETE',
+            headers: {
+              authorization: `Basic ${basic}`,
+              accept: 'application/vnd.github+json',
+              'user-agent': 'fulei-image-hosting'
+            },
+            body: JSON.stringify({ access_token: payload.access_token })
+          })
+        } catch {
+          //
+        }
+        send(res, 403, { code: 403, msg: 'login not allowed' }, cors)
+        return
+      }
+    }
+
     // 前端读取的是 res.data.data
     send(res, 200, { code: 0, data: payload.access_token, token_type: payload.token_type }, cors)
   } catch (e) {

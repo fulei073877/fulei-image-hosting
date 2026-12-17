@@ -27,6 +27,34 @@ const listFrom = (value = '') =>
     .map((item) => item.trim().replace(/\/$/, ''))
     .filter(Boolean)
 
+/**
+ * 登录白名单：只有列表里的 GitHub 账号可以用「一键授权登录」。
+ * 站长的 App 一旦公开给所有访客使用，站长就相当于所有授权者仓库的代理方，
+ * 所以默认只放行站长自己，其余访客请走 PAT（Personal Access Token）方式。
+ */
+const allowedLogins = (env) => {
+  const list = listFrom(env.ALLOWED_LOGINS || 'fulei073877').map((item) => item.toLowerCase())
+  return list
+}
+
+/** 不在白名单里的 Token 立刻吊销，避免把凭据留在服务端 */
+const revokeToken = async (env, token) => {
+  try {
+    const basic = btoa(`${env.GITHUB_CLIENT_ID}:${env.GITHUB_CLIENT_SECRET}`)
+    await fetch(`https://api.github.com/applications/${env.GITHUB_CLIENT_ID}/token`, {
+      method: 'DELETE',
+      headers: {
+        authorization: `Basic ${basic}`,
+        accept: 'application/vnd.github+json',
+        'user-agent': 'fulei-image-hosting-oauth'
+      },
+      body: JSON.stringify({ access_token: token })
+    })
+  } catch {
+    // 吊销失败不影响拒绝登录，Token 8 小时后自然过期
+  }
+}
+
 export async function onRequestGet({ request, env }) {
   const url = new URL(request.url)
   const code = url.searchParams.get('code')
@@ -65,6 +93,31 @@ export async function onRequestGet({ request, env }) {
         { code: 401, msg: payload.error_description || payload.error || 'authorize failed' },
         401
       )
+    }
+
+    // 只有白名单账号可以走一键授权登录
+    const allow = allowedLogins(env)
+    if (allow.length) {
+      const me = await fetch('https://api.github.com/user', {
+        headers: {
+          authorization: `Bearer ${payload.access_token}`,
+          accept: 'application/vnd.github+json',
+          'user-agent': 'fulei-image-hosting-oauth'
+        }
+      })
+
+      if (!me.ok) {
+        await revokeToken(env, payload.access_token)
+        return json({ code: 403, msg: 'login not allowed' }, 403)
+      }
+
+      const meInfo = await me.json()
+      const login = String(meInfo && meInfo.login ? meInfo.login : '').toLowerCase()
+
+      if (!login || !allow.includes(login)) {
+        await revokeToken(env, payload.access_token)
+        return json({ code: 403, msg: 'login not allowed' }, 403)
+      }
     }
 
     // 前端读取的是 res.data.data

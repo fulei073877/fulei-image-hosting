@@ -9,7 +9,6 @@ import {
   initRepoREADME
 } from '@/common/api'
 import { INIT_REPO_BARNCH, INIT_REPO_NAME } from '@/common/constant'
-import { githubAppAuthorize } from '@/views/fulei-login/fulei-login.util'
 import router from '@/router'
 import i18n from '@/plugins/vue/i18n'
 
@@ -62,43 +61,17 @@ export const goUploadPage = async (inputRef: any) => {
 }
 
 /**
- * Fulei GitHub APP 安装状态处理
- * @param repoInfo
- * @param authorized
- * @param token
+ * 授权状态处理
+ * 本站已取消「必须安装 GitHub App」的前置要求（改用 Token 登录），
+ * 这里只保留一个空实现，避免旧版本用 App 授权过的用户再被弹安装提示。
  */
-export const installedStatusHandle = async (repoInfo: any, authorized: boolean, token: string) => {
-  if (authorized && token) {
-    if (repoInfo) {
-      await store.dispatch('SET_GITHUB_AUTHORIZATION_INFO', {
-        installed: true
-      })
-    } else {
-      const msgInstance = ElMessage({
-        customClass: 'custom-message-container',
-        duration: 0,
-        offset: 20,
-        type: 'warning',
-        message: `<div class="content-box authorization">
-                    <span class="msg">${i18n.global.t('authorization.msg_2')}</span>
-                    <spna class="btn-box">
-                      <span class="confirm btn">${i18n.global.t('authorization.btn_1')}</span>
-                    </spna>
-                  </div>`,
-        dangerouslyUseHTMLString: true
-      })
+export const installedStatusHandle = async () => {
+  const authorizationInfo = store.getters.getGitHubAuthorizationInfo
 
-      document
-        .querySelector('.custom-message-container .authorization .confirm')
-        ?.addEventListener('click', () => {
-          msgInstance.close()
-          let url = import.meta.env.VITE_INSTALL_URL as string
-          if (userConfigInfo.id) {
-            url = import.meta.env.VITE_INSTALL_URL_USER + userConfigInfo.id
-          }
-          window.location.href = url
-        })
-    }
+  if (authorizationInfo.installed !== true) {
+    await store.dispatch('SET_GITHUB_AUTHORIZATION_INFO', {
+      installed: true
+    })
   }
 }
 
@@ -136,8 +109,9 @@ export const oneClickAutoConfig = async (tokenInput: any) => {
       })
       await store.dispatch('SET_USER_CONFIG_INFO', { token: '' })
       ElMessage.error({ message: i18n.global.t('config_page.message_2'), duration: 6000 })
+      // 本站只支持 Token 登录：清掉失效凭据后回到登录页，让用户重新粘贴 Token
       window.setTimeout(() => {
-        githubAppAuthorize()
+        router.push('/')
       }, 1500)
       return
     }
@@ -169,7 +143,7 @@ export const oneClickAutoConfig = async (tokenInput: any) => {
     // ---- Fulei GitHub APP 安装状态处理
     const authorizationInfo = computed(() => store.getters.getGitHubAuthorizationInfo).value
     const { token, authorized } = authorizationInfo
-    await installedStatusHandle(repoInfo, authorized, token)
+    await installedStatusHandle()
     if (!repoInfo) {
       loading.close()
       if (!(authorized && token)) {

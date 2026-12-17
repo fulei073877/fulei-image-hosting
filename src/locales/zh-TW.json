@@ -277,7 +277,7 @@
     "text_5": "正在使用填入 GitHub Token 登入",
     "text_7": "切換",
     "text_8": "無需設定 Token，安裝 拾光 GitHub App 即可一鍵授權登入。",
-    "text_9": "已有存取權杖，填入具備倉庫讀寫權限的 Token 即可連線。",
+    "text_9": "本站不提供 GitHub 一鍵登入，請貼上你自己的 GitHub Token（勾選 repo 權限）後連線，Token 只保存在你的瀏覽器本機，不會上傳到任何伺服器。",
     "text_11": "安裝 拾光 GitHub APP",
     "text_12": "建立 GitHub Token",
     "text_13": "立即授權",

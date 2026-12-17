@@ -277,7 +277,7 @@
     "text_5": "Logging in using GitHub Token",
     "text_7": "Switch",
     "text_8": "No token needed — install the Shiguang GitHub App and sign in with one click.",
-    "text_9": "Already have an access token? Paste a token with repo read/write scope to connect.",
+    "text_9": "This site does not offer GitHub one-click sign-in. Paste your own GitHub Token (with the repo scope) to connect. The Token is stored only in your browser and never sent to any server.",
     "text_11": "Install Shiguang GitHub APP",
     "text_12": "Create GitHub Token",
     "text_13": "Authorize now",
