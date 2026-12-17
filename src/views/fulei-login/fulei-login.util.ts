@@ -178,11 +178,12 @@ export const githubAppAuthorizeCallback = async () => {
         isAutoAuthorize: true
       })
 
-      const { token } = computed(() => store.getters.getGitHubAuthorizationInfo).value
-
       let newToken: string = ''
 
-      if (!token || (token && isAuthorizeExpire())) {
+      // 能拿到 code 就说明刚走完一次授权，必须换新 Token。
+      // 旧逻辑会复用"本地时间戳未过期"的 Token，但 GitHub 可能已把它吊销（改 secret、撤销授权、
+      // 超过有效期），继续复用就会一直 401，表现为一键配置时「用户信息获取失败」。
+      {
         // 在服务端获取 Token
         const res = await axios.get(
           `${authorize_api}?code=${encodeURIComponent(code)}&redirect_uri=${encodeURIComponent(
@@ -203,8 +204,6 @@ export const githubAppAuthorizeCallback = async () => {
 
           ElMessage.error({ message: msg, duration: 8000 })
         }
-      } else {
-        newToken = token
       }
 
       if (newToken) {

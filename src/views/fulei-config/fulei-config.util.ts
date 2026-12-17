@@ -9,6 +9,7 @@ import {
   initRepoREADME
 } from '@/common/api'
 import { INIT_REPO_BARNCH, INIT_REPO_NAME } from '@/common/constant'
+import { githubAppAuthorize } from '@/views/fulei-login/fulei-login.util'
 import router from '@/router'
 import i18n from '@/plugins/vue/i18n'
 
@@ -125,7 +126,19 @@ export const oneClickAutoConfig = async (tokenInput: any) => {
 
     if (!userInfo) {
       loading.close()
-      ElMessage.error({ message: i18n.global.t('config_page.message_2') })
+      // 走到这里基本是 Token 失效（GitHub 返回 401 Bad credentials），
+      // 先把本地失效凭据清掉，再引导重新授权，避免用户反复点一键配置都失败
+      await store.dispatch('SET_GITHUB_AUTHORIZATION_INFO', {
+        token: '',
+        tokenCreateTime: 0,
+        authorized: false,
+        code: ''
+      })
+      await store.dispatch('SET_USER_CONFIG_INFO', { token: '' })
+      ElMessage.error({ message: i18n.global.t('config_page.message_2'), duration: 6000 })
+      window.setTimeout(() => {
+        githubAppAuthorize()
+      }, 1500)
       return
     }
 
