@@ -1,0 +1,193 @@
+// ============================================================
+// 工具页移动端适配（视口宽度 ≤ 700px）
+// 桌面端的「左侧预览 + 右侧设置」两栏结构在手机上会把两栏同时挤成
+// 窄条（预览只剩一条细缝、设置区文字竖向排列、单选项被裁到屏幕外），
+// 这里统一改成上下单栏：预览在上、设置在下的整宽布局。
+// 说明：工具组件的样式是 scoped 的，这里用 !important 保证覆盖顺序无关。
+// ============================================================
+
+@media (max-width 700px) {
+  // 页面留白收紧，且禁止整页左右滚动（内容放宽时改为纵向滚动）
+  .tool-page-container {
+    padding: 14rem;
+    overflow-x: hidden;
+  }
+
+  // ---------- 1. 容器：左右两栏 → 上下单栏 ----------
+  [class*='-tool-container'] {
+    display: flex !important;
+    flex-direction: column !important;
+    box-sizing: border-box;
+    width: 100% !important;
+    height: auto !important;
+    min-height: 100% !important;
+    // 桌面端的 space-between 在竖向排列时会把设置区顶到页面底部，中间空出一大块
+    justify-content: flex-start !important;
+    align-items: stretch !important;
+  }
+
+  // 左栏（预览 / 状态卡片）整宽，去掉右侧留白与分隔线
+  [class*='-tool-left'] {
+    box-sizing: border-box;
+    width: 100% !important;
+    height: auto !important;
+    min-height: 0 !important;
+    padding: 0 !important;
+    overflow: visible !important;
+    border-right: none !important;
+  }
+
+  // 右栏（设置 / 操作）整宽，改为接在预览下方
+  [class*='-tool-right'] {
+    box-sizing: border-box;
+    width: 100% !important;
+    height: auto !important;
+    min-height: 0 !important;
+    margin-top: 16rem !important;
+    padding: 0 !important;
+    overflow: visible !important;
+    border-left: none !important;
+  }
+
+  .base64-tool-container .base64-inner {
+    height: auto !important;
+  }
+
+  // ---------- 2. 画布区：给定可视高度，图片等比缩放 ----------
+  .tool-page-container .stage,
+  .tool-page-container .crop-stage {
+    flex: none !important;
+    min-height: 180rem;
+    max-height: 46vh;
+  }
+
+  .tool-page-container .stage-img,
+  .tool-page-container .edit-canvas,
+  .tool-page-container .crop-img,
+  .tool-page-container .preview-img {
+    max-height: 42vh !important;
+  }
+
+  .tool-page-container .stage-wrap,
+  .tool-page-container .canvas-wrap,
+  .tool-page-container .crop-wrap,
+  .tool-page-container .preview-inner {
+    max-width: 100% !important;
+  }
+
+  // ---------- 3. 图片状态卡片：预览高度按屏宽走 ----------
+  .tool-page-container .img-process-state-card-container .img-container {
+    height: 40vw;
+  }
+
+  // ---------- 4. 操作按钮不再吸底（吸底会盖住下面的设置项）----------
+  .tool-page-container .side-actions {
+    position: static;
+    margin-top: 16rem;
+  }
+
+  // ---------- 5. 表单行：允许换行，标签不被压扁 ----------
+  .tool-page-container .option-row {
+    flex-wrap: wrap;
+    row-gap: 6rem;
+  }
+
+  .tool-page-container .option-label {
+    flex-shrink: 0;
+  }
+
+  .tool-page-container .option-hint {
+    flex-basis: 100%;
+    margin-left: 0;
+  }
+
+  .tool-page-container .option-number {
+    width: 96rem;
+  }
+
+  // ---------- 6. 压缩算法单选项：长文案换行，不再横向溢出 ----------
+  .tool-page-container .img-encoder-group {
+    .el-radio {
+      display: flex;
+      align-items: flex-start;
+      height: auto;
+      min-height: 22rem;
+      margin-bottom: 10rem;
+      white-space: normal;
+    }
+
+    .el-radio__label {
+      white-space: normal;
+      line-height: 1.55;
+    }
+
+    .el-radio__input {
+      align-self: flex-start;
+      margin-top: 2rem;
+    }
+
+    .desc {
+      margin-top: 2rem;
+    }
+  }
+
+  // ---------- 7. Base64 / 格式转换的输入与预览 ----------
+  .tool-page-container .base64-input {
+    flex: 0 0 auto;
+    height: 130rem;
+  }
+
+  .tool-page-container .base64-preview {
+    flex: none;
+    height: 46vh;
+  }
+
+  // ---------- 8. 分段按钮组：宽度不够时换行而不是溢出 ----------
+  .tool-page-container .el-radio-group {
+    flex-wrap: wrap;
+    row-gap: 6rem;
+  }
+
+  .tool-page-container .tab-group {
+    margin-bottom: 12rem;
+  }
+
+  // ---------- 9. 已选图时选图区收成紧凑条，避免整块占满屏 ----------
+  [class*='-tool-right']:not(.no-img) .getting-images-container {
+    height: 130rem;
+  }
+
+  [class*='-tool-right']:not(.no-img) .getting-images-container .icon {
+    width: 44rem;
+    height: 44rem;
+    padding: 9rem;
+    margin-bottom: 6rem;
+  }
+
+  .tool-page-container .tool-image-picker.compact {
+    height: 110rem;
+    padding: 12rem;
+  }
+
+  // ---------- 10. 九宫格切图：预览 → 设置 → 切片结果 ----------
+  // 切完图会生成 9 张缩略图，设置区若排在结果之后要滚很久才能改行列
+  .grid-tool-container {
+    .grid-tool-left {
+      // 拆掉左栏这一层，让「预览 / 设置 / 结果」三者可以重新排序
+      display: contents !important;
+    }
+
+    .preview-box {
+      order: 1;
+    }
+
+    .grid-tool-right {
+      order: 2;
+    }
+
+    .slice-box {
+      order: 3;
+      margin-top: 16rem;
+    }
+  }
+}
