@@ -55,7 +55,7 @@ const initSettings: UserSettingsModel = {
       [`${ImageLinkTypeEnum.ShiguangCdn}`]: {
         id: getUuid(),
         name: ImageLinkTypeEnum.ShiguangCdn,
-        rule: 'https://cdn.073877.xyz/{{owner}}/{{repo}}@{{branch}}/{{path}}'
+        rule: 'https://cdn.073877.xyz/{{owner}}/{{repo}}/{{branch}}/{{path}}'
       },
       // jsDelivr
       [`${ImageLinkTypeEnum.jsDelivr}`]: {
