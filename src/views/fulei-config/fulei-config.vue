@@ -1,7 +1,5 @@
 <template>
   <div class="page-container config-page-container">
-    <authorization-status-bar class="row-item" />
-
     <!-- GitHub Token -->
     <div class="row-item token">
       <el-input
@@ -136,7 +134,6 @@ import {
   persistUserConfigInfo
 } from '@/views/fulei-config/fulei-config.util'
 import router from '@/router'
-import { isAuthorizeExpire } from '@/views/fulei-login/fulei-login.util'
 import { getDirInfoList } from '@/common/api'
 import i18n from '@/plugins/vue/i18n'
 
@@ -188,14 +185,6 @@ const dirModeChange = (dirMode: DirModeEnum) => {
   persistUserConfigInfo()
 }
 
-const authorizeAutoConfig = () => {
-  const { token, isAutoAuthorize } = computed(() => store.getters.getGitHubAuthorizationInfo).value
-
-  if (isAutoAuthorize && token && !isAuthorizeExpire() && router.currentRoute.value.query.auto) {
-    oneClickAutoConfig(tokenInputRef.value)
-  }
-}
-
 const refreshDirData = async () => {
   const loading = ElLoading.service({
     lock: true,
@@ -211,7 +200,6 @@ onMounted(() => {
     if (!userConfigInfo.token || router.currentRoute.value.query.focus === '1') {
       tokenInputRef.value?.focus()
     }
-    authorizeAutoConfig()
   }, 100)
 })
 </script>

@@ -67,12 +67,11 @@ import logoUrl from '@/assets/logo.png'
 
 const router = useRouter()
 
-const authorizationInfo = computed(() => store.getters.getGitHubAuthorizationInfo).value
 const userConfigInfo = computed(() => store.getters.getUserConfigInfo).value
 
 const verifyLoading = ref(false)
 const tokenVisible = ref(false)
-const tokenInput = ref(authorizationInfo.manualToken || userConfigInfo.token || '')
+const tokenInput = ref(userConfigInfo.token || '')
 
 /**
  * 验证 Token 并进入图床配置
@@ -94,11 +93,6 @@ const onVerifyToken = async () => {
       ElMessage.error({ message: i18n.global.t('authorization.text_22'), duration: 6000 })
       return
     }
-
-    await store.dispatch('SET_GITHUB_AUTHORIZATION_INFO', {
-      isAutoAuthorize: false,
-      manualToken: token
-    })
 
     await store.dispatch('SET_USER_CONFIG_INFO', {
       token

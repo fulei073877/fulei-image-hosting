@@ -61,21 +61,6 @@ export const goUploadPage = async (inputRef: any) => {
 }
 
 /**
- * 授权状态处理
- * 本站已取消「必须安装 GitHub App」的前置要求（改用 Token 登录），
- * 这里只保留一个空实现，避免旧版本用 App 授权过的用户再被弹安装提示。
- */
-export const installedStatusHandle = async () => {
-  const authorizationInfo = store.getters.getGitHubAuthorizationInfo
-
-  if (authorizationInfo.installed !== true) {
-    await store.dispatch('SET_GITHUB_AUTHORIZATION_INFO', {
-      installed: true
-    })
-  }
-}
-
-/**
  * 一键自动配置图床
  */
 export const oneClickAutoConfig = async (tokenInput: any) => {
@@ -100,13 +85,7 @@ export const oneClickAutoConfig = async (tokenInput: any) => {
     if (!userInfo) {
       loading.close()
       // 走到这里基本是 Token 失效（GitHub 返回 401 Bad credentials），
-      // 先把本地失效凭据清掉，再引导重新授权，避免用户反复点一键配置都失败
-      await store.dispatch('SET_GITHUB_AUTHORIZATION_INFO', {
-        token: '',
-        tokenCreateTime: 0,
-        authorized: false,
-        code: ''
-      })
+      // 先把本地失效凭据清掉，再引导重新登录，避免用户反复点一键配置都失败
       await store.dispatch('SET_USER_CONFIG_INFO', { token: '' })
       ElMessage.error({ message: i18n.global.t('config_page.message_2'), duration: 6000 })
       // 本站只支持 Token 登录：清掉失效凭据后回到登录页，让用户重新粘贴 Token
@@ -114,13 +93,6 @@ export const oneClickAutoConfig = async (tokenInput: any) => {
         router.push('/')
       }, 1500)
       return
-    }
-
-    // 保存 Token 到授权信息 store
-    if (!store.getters.getGitHubAuthorizationInfo.isAutoAuthorize) {
-      await store.dispatch('SET_GITHUB_AUTHORIZATION_INFO', {
-        manualToken: userConfigInfo.token
-      })
     }
 
     // 保存用户信息
@@ -140,18 +112,11 @@ export const oneClickAutoConfig = async (tokenInput: any) => {
     const repoInfo = await createRepo(userConfigInfo.token)
     console.log('createRepo >> ', repoInfo)
 
-    // ---- Fulei GitHub APP 安装状态处理
-    const authorizationInfo = computed(() => store.getters.getGitHubAuthorizationInfo).value
-    const { token, authorized } = authorizationInfo
-    await installedStatusHandle()
     if (!repoInfo) {
       loading.close()
-      if (!(authorized && token)) {
-        ElMessage.error({ message: i18n.global.t('config_page.message_3') })
-      }
+      ElMessage.error({ message: i18n.global.t('config_page.message_3') })
       return
     }
-    // --------------------------------
 
     // 仓库名、分支固定使用内置配置；目录默认回到根目录
     const dirModePatch: any = {

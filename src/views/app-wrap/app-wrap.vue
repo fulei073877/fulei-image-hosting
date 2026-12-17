@@ -18,7 +18,6 @@ import { ElementPlusSizeEnum, LanguageEnum } from '@/common/model'
 import MainContainer from '@/views/main-container/main-container.vue'
 import SetupGuide from '@/components/setup-guide/setup-guide.vue'
 import router from '@/router'
-import { initGithubAuthorize } from '@/views/fulei-login/fulei-login.util'
 
 const instance = getCurrentInstance()
 const store = useStore()
@@ -143,7 +142,6 @@ const init = () => {
 
   setThemeMode()
   initSetLanguage()
-  initGithubAuthorize()
 }
 
 watch(

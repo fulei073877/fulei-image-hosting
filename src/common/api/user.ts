@@ -21,17 +21,3 @@ export const starredRepo = (repo: string = PROJECT_REPO) => {
     noShowErrMsg: true
   })
 }
-
-/**
- * 获取当前用户已安装的 GitHub App 列表
- * @param token
- */
-export const getUserInstallations = (token: string) => {
-  return request({
-    url: '/user/installations',
-    method: 'GET',
-    headers: { Authorization: `Bearer ${token}` },
-    noShowErrMsg: true,
-    noCache: true
-  })
-}

@@ -45,7 +45,7 @@ const zhCN: GuideContent = {
       key: 'login',
       icon: '🔑',
       title: '一、登录：粘贴自己的 GitHub Token',
-      desc: '本站只提供 Token 登录，没有 GitHub 一键授权。这样你的 Token 只留在自己的浏览器里，站点背后没有任何第三方能替你读写仓库。',
+      desc: '本站只提供 Token 登录。这样你的 Token 只留在自己的浏览器里，站点背后没有任何第三方能替你读写仓库。',
       steps: [
         '点登录页下方的「创建 GitHub Token」，跳到 GitHub 的 Token 生成页（scope 已预选 repo）。',
         'Note 填个好认的名字，例如 shiguang-image-hosting；Expiration 建议 90 天，到期重新生成一次。',
@@ -261,10 +261,6 @@ const zhCN: GuideContent = {
           a: '不会。八个小工具全部在浏览器本地用 Canvas 处理，图片不会发到任何服务器，也不占用 GitHub 仓库和 jsDelivr 流量。只有你主动去「上传图片」页才会写进仓库。'
         },
         {
-          q: 'OAuth 授权完，页面还提示没装 GitHub APP',
-          a: '多半是 App 装到了另一个 GitHub 账号，或者装在组织上但没勾到目标仓库。重新点「安装拾光 GitHub APP」，在仓库选择里勾上 shiguang-images-hosting 再回来授权。'
-        },
-        {
           q: 'Token 明明勾了 repo，还是 403',
           a: '三种常见原因：仓库属于组织但没做 SSO 授权；Token 已过期；用了 fine-grained token 却没给 Contents 读写权限。换一个 classic token、整块勾 repo 最省事。'
         },
@@ -278,7 +274,7 @@ const zhCN: GuideContent = {
         },
         {
           q: '换了域名要重新登录',
-          a: '配置、Token 和 OAuth 授权结果都存在浏览器本地存储里，按域名隔离。从 IP:端口 换成正式域名，需要重新授权或重新粘一次 Token。'
+          a: '配置和 Token 都存在浏览器本地存储里，按域名隔离。从 IP:端口 换成正式域名，需要重新粘一次 Token。'
         },
         {
           q: '能不能当相册用',
@@ -309,7 +305,7 @@ const zhTW: GuideContent = {
       key: 'login',
       icon: '🔑',
       title: '一、登入：貼上自己的 GitHub Token',
-      desc: '本站只提供 Token 登入，沒有 GitHub 一鍵授權。這樣你的 Token 只留在自己的瀏覽器裡，站點背後沒有任何第三方能替你讀寫倉庫。',
+      desc: '本站只提供 Token 登入。這樣你的 Token 只留在自己的瀏覽器裡，站點背後沒有任何第三方能替你讀寫倉庫。',
       steps: [
         '點登入頁下方的「建立 GitHub Token」，跳到 GitHub 的 Token 產生頁（scope 已預選 repo）。',
         'Note 填個好認的名字，例如 shiguang-image-hosting；Expiration 建議 90 天，到期重新產生一次。',
@@ -525,10 +521,6 @@ const zhTW: GuideContent = {
           a: '不會。八個小工具全部在瀏覽器本機用 Canvas 處理，圖片不會送到任何伺服器，也不佔用 GitHub 倉庫和 jsDelivr 流量。只有你主動去「上傳圖片」頁才會寫進倉庫。'
         },
         {
-          q: 'OAuth 授權完，頁面還提示沒裝 GitHub APP',
-          a: '多半是 App 裝到了另一個 GitHub 帳號，或者裝在組織上但沒勾到目標倉庫。重新點「安裝 拾光 GitHub APP」，在倉庫選擇裡勾上 shiguang-images-hosting 再回來授權。'
-        },
-        {
           q: 'Token 明明勾了 repo，還是 403',
           a: '三種常見原因：倉庫屬於組織但沒做 SSO 授權；Token 已過期；用了 fine-grained token 卻沒給 Contents 讀寫權限。換一個 classic token、整塊勾 repo 最省事。'
         },
@@ -542,7 +534,7 @@ const zhTW: GuideContent = {
         },
         {
           q: '換了網域要重新登入',
-          a: '設定、Token 和 OAuth 授權結果都存在瀏覽器本機儲存裡，按網域隔離。從 IP:連接埠 換成正式網域，需要重新授權或重新貼一次 Token。'
+          a: '設定和 Token 都存在瀏覽器本機儲存裡，按網域隔離。從 IP:連接埠 換成正式網域，需要重新貼一次 Token。'
         },
         {
           q: '能不能當相簿用',
@@ -573,7 +565,7 @@ const en: GuideContent = {
       key: 'login',
       icon: '🔑',
       title: '1. Sign in with your own GitHub Token',
-      desc: 'This site offers token sign-in only, with no GitHub one-click authorization. Your token stays in your own browser, and nobody behind this site can read or write your repositories.',
+      desc: 'This site offers token sign-in only. Your token stays in your own browser, and nobody behind this site can read or write your repositories.',
       steps: [
         'Click “Create a GitHub Token” at the bottom of the login page. The link preselects the repo scope.',
         'Give it a recognizable note such as shiguang-image-hosting, and pick an expiration. 90 days is a good default.',
@@ -792,10 +784,6 @@ const en: GuideContent = {
           a: 'No. All eight tools run locally with Canvas; images never reach a server and never consume repository or jsDelivr traffic. Only the Upload page writes into your repository.'
         },
         {
-          q: 'After authorizing, the page still says the GitHub App is missing',
-          a: 'Usually the App was installed on a different account, or on an organization without the target repository ticked. Click “Install Shiguang GitHub APP” again, tick shiguang-images-hosting and authorize once more.'
-        },
-        {
           q: 'The token has repo scope but uploads still return 403',
           a: 'Three common causes: the repository belongs to an organization without SSO authorization, the token expired, or a fine-grained token lacks Contents read and write. A classic token with the whole repo block ticked is the simplest fix.'
         },
@@ -809,7 +797,7 @@ const en: GuideContent = {
         },
         {
           q: 'Signing in again after changing the domain',
-          a: 'Settings, token and OAuth results are stored in browser local storage per domain. Moving from IP:port to a real domain means authorizing or pasting the token again.'
+          a: 'Settings and token are stored in browser local storage per domain. Moving from IP:port to a real domain means pasting the token again.'
         },
         {
           q: 'Can I use it as a photo album',

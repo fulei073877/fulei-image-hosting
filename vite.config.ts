@@ -3,7 +3,6 @@ import type { UserConfig, ConfigEnv } from 'vite'
 import * as path from 'path'
 import createVitePlugins from './src/plugins/vite'
 import wrapperEnv from './src/utils/env'
-import fuleiOAuthPlugin from './server/vite-plugin-oauth.mjs'
 
 // https://vitejs.dev/config/
 export default ({ command, mode }: ConfigEnv): UserConfig => {
@@ -15,7 +14,7 @@ export default ({ command, mode }: ConfigEnv): UserConfig => {
   const viteEnv = wrapperEnv(env)
 
   return {
-    plugins: [...createVitePlugins(viteEnv, isBuild), fuleiOAuthPlugin()],
+    plugins: [...createVitePlugins(viteEnv, isBuild)],
     resolve: {
       alias: [
         {

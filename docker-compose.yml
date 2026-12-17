@@ -1,5 +1,5 @@
 services:
-  # 前端静态站点（Nginx）
+  # 前端静态站点（Nginx）；图片直连 GitHub API，不经过服务器
   fulei-web:
     build:
       context: .
@@ -8,19 +8,4 @@ services:
     container_name: fulei-web
     ports:
       - "8080:80"
-    depends_on:
-      - fulei-oauth
-    restart: unless-stopped
-
-  # OAuth 换 Token 后端（把 code 换成 access_token）
-  fulei-oauth:
-    build:
-      context: ./server
-      dockerfile: Dockerfile
-    image: fulei-oauth:latest
-    container_name: fulei-oauth
-    env_file:
-      - ./server/oauth.env
-    expose:
-      - "4010"
     restart: unless-stopped
