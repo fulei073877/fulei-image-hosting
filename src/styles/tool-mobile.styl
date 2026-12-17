@@ -29,6 +29,7 @@
   // 左栏（预览 / 状态卡片）整宽，去掉右侧留白与分隔线
   [class*='-tool-left'] {
     box-sizing: border-box;
+    flex: none !important;
     width: 100% !important;
     height: auto !important;
     min-height: 0 !important;
@@ -40,6 +41,7 @@
   // 右栏（设置 / 操作）整宽，改为接在预览下方
   [class*='-tool-right'] {
     box-sizing: border-box;
+    flex: none !important;
     width: 100% !important;
     height: auto !important;
     min-height: 0 !important;
@@ -169,7 +171,13 @@
     padding: 12rem;
   }
 
-  // ---------- 10. 九宫格切图：预览 → 设置 → 切片结果 ----------
+  // ---------- 10. Markdown 编辑器：单栏下 flex:1 会塌成一条缝 ----------
+  .tool-page-container .markdown-tool-container .md-input {
+    flex: 0 0 auto !important;
+    height: 200rem !important;
+  }
+
+  // ---------- 11. 九宫格切图：预览 → 设置 → 切片结果 ----------
   // 切完图会生成 9 张缩略图，设置区若排在结果之后要滚很久才能改行列
   .grid-tool-container {
     .grid-tool-left {
