@@ -321,6 +321,86 @@ const server = http.createServer(async (req, res) => {
     return
   }
 
+  // GitHub Device Flow 中转（本地开发用，接口与 Pages Functions 版本一致）
+  if (url.pathname.endsWith('/api/github-device')) {
+    if (req.method !== 'POST') {
+      send(res, 405, { code: 405, msg: 'use POST' }, cors)
+      return
+    }
+
+    let body = ''
+
+    req.on('data', (chunk) => {
+      body += chunk
+    })
+
+    req.on('end', async () => {
+      let payload = {}
+
+      try {
+        payload = JSON.parse(body || '{}')
+      } catch {
+        send(res, 400, { code: 400, msg: 'invalid body' }, cors)
+        return
+      }
+
+      const clientId = CLIENT_ID || 'Iv23licbxF28SkqY28o2'
+
+      try {
+        if (payload.step === 'code') {
+          const r = await postToGithub('/login/device/code', {
+            client_id: clientId,
+            scope: 'repo'
+          })
+
+          if (r.error) {
+            send(res, 400, { code: 400, msg: r.error, detail: r.error_description }, cors)
+            return
+          }
+
+          send(
+            res,
+            200,
+            {
+              code: 0,
+              data: {
+                device_code: r.device_code,
+                user_code: r.user_code,
+                verification_uri: r.verification_uri,
+                expires_in: r.expires_in,
+                interval: r.interval
+              }
+            },
+            cors
+          )
+          return
+        }
+
+        if (payload.step === 'token') {
+          const r = await postToGithub('/login/oauth/access_token', {
+            client_id: clientId,
+            device_code: payload.device_code,
+            grant_type: 'urn:ietf:params:oauth:grant-type:device_code'
+          })
+
+          if (r.access_token) {
+            send(res, 200, { code: 0, data: { access_token: r.access_token, token_type: r.token_type } }, cors)
+            return
+          }
+
+          send(res, 200, { code: 0, data: { error: r.error || 'authorization_pending' } }, cors)
+          return
+        }
+
+        send(res, 400, { code: 400, msg: 'unknown step' }, cors)
+      } catch (e) {
+        send(res, 502, { code: 502, msg: e.message || 'upstream error' }, cors)
+      }
+    })
+
+    return
+  }
+
   if (!url.pathname.endsWith('/api/github-authorize')) {
     send(res, 404, { code: 404, msg: 'Not Found' }, cors)
     return

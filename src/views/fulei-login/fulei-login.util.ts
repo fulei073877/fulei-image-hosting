@@ -21,6 +21,75 @@ export const isAuthorizeExpire = () => {
 }
 
 /**
+ * GitHub Device Flow：申请设备码
+ * 走同源的 /api/github-device 中转（GitHub 的接口没有 CORS 头，浏览器直连读不到响应），
+ * 整个流程不需要 Client Secret，Token 由 GitHub 直接发给浏览器。
+ */
+export interface DeviceCodeInfo {
+  device_code: string
+  user_code: string
+  verification_uri: string
+  expires_in: number
+  interval: number
+}
+
+export const requestDeviceCode = async (): Promise<DeviceCodeInfo | null> => {
+  try {
+    const res = await fetch('/api/github-device', {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ step: 'code' })
+    })
+
+    const data = await res.json()
+
+    if (data && data.code === 0 && data.data) {
+      return data.data as DeviceCodeInfo
+    }
+
+    if (data && data.msg === 'device_flow_disabled') {
+      ElMessage.error({
+        message: i18n.global.t('authorization.device_disabled'),
+        duration: 9000
+      })
+      return null
+    }
+
+    ElMessage.error({ message: i18n.global.t('authorization.device_error'), duration: 6000 })
+    return null
+  } catch {
+    ElMessage.error({ message: i18n.global.t('authorization.device_error'), duration: 6000 })
+    return null
+  }
+}
+
+/**
+ * GitHub Device Flow：查询一次授权结果
+ * 返回 access_token 表示授权完成；返回 error 表示仍在等待（authorization_pending / slow_down）或已失败
+ */
+export const fetchDeviceToken = async (
+  deviceCode: string
+): Promise<{ access_token?: string; error?: string } | null> => {
+  try {
+    const res = await fetch('/api/github-device', {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ step: 'token', device_code: deviceCode })
+    })
+
+    const data = await res.json()
+
+    if (data && data.code === 0 && data.data) {
+      return data.data as { access_token?: string; error?: string }
+    }
+
+    return null
+  } catch {
+    return null
+  }
+}
+
+/**
  * 跳转到 Fulei GitHub APP 安装页
  * 安装完成后 GitHub 会带 installation_id & setup_action 回到本站
  */

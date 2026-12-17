@@ -56,6 +56,8 @@
       display flex
       gap 14rem
       align-items center
+      // 登录方式切换已取消，这里补回标题与表单之间的呼吸感
+      margin-bottom 22rem
       padding-right 26rem
 
       .dialog-logo {
@@ -98,6 +100,56 @@
       padding 5rem
       background var(--background-color-2)
       border-radius 13rem
+
+      // 设备码卡片
+      .device-code {
+        display flex
+        gap 10rem
+        align-items center
+        justify-content space-between
+        margin 14rem 0 0
+        padding 12rem 16rem
+        background var(--background-color-2)
+        border 1px dashed var(--el-color-primary-light-5)
+        border-radius 12rem
+
+        .device-code-text {
+          color var(--text-color-2)
+          font-weight 700
+          font-size 26rem
+          letter-spacing 6rem
+          font-variant-numeric tabular-nums
+        }
+      }
+
+      .device-status {
+        margin 12rem 0 0
+        color var(--text-color-4)
+        font-size 13rem
+        line-height 20rem
+
+        &.error {
+          color var(--el-color-danger)
+        }
+      }
+
+      // 两种登录方式之间的分隔
+      .or-sep {
+        display flex
+        gap 10rem
+        align-items center
+        margin 18rem 0 14rem
+        color var(--text-color-4)
+        font-size 12.5rem
+
+        &::before
+        &::after {
+          flex 1
+          height 1px
+          background var(--border-color)
+          content ''
+        }
+      }
 
       .method-item {
         display flex
