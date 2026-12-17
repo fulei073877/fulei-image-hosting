@@ -44,35 +44,37 @@ const zhCN: GuideContent = {
     {
       key: 'login',
       icon: '🔑',
-      title: '一、登录：粘贴自己的 GitHub Token',
-      desc: '本站只提供 Token 登录，没有 GitHub 一键授权。这样你的 Token 只留在自己的浏览器里，站点背后没有任何第三方能替你读写仓库。',
+      title: '一、登录：GitHub 授权登录（推荐）',
+      desc: '点登录框里的「GitHub 授权登录」，按提示在 GitHub 页面上输入 8 位代码并确认，Token 会自动回到浏览器完成登录——不用自己去申请 Token。这个流程不需要站长保管任何密钥，Token 也不会经过本站服务器。',
       steps: [
-        '点登录页下方的「创建 GitHub Token」，跳到 GitHub 的 Token 生成页（scope 已预选 repo）。',
-        'Note 填个好认的名字，例如 shiguang-image-hosting；Expiration 建议 90 天，到期重新生成一次。',
-        '权限只勾 repo 这一整块，admin:org、delete_repo 都不用勾。',
-        '点 Generate token，把那串只显示一次的 Token 复制下来，关掉页面就再也看不到了。',
-        '回到登录页把 Token 粘进输入框回车，验证通过后直接进入「图床配置」。'
+        '点「GitHub 授权登录」，浏览器会弹出 GitHub 的授权页，同时登录框里出现一串 8 位代码。',
+        '如果弹窗被拦截，点登录框里的「重新打开 GitHub 页面」，或手动打开 github.com/login/device。',
+        '在 GitHub 页面粘贴这串代码，点 Continue，再点 Authorize 确认授权。',
+        '回到本站，登录框会自动完成登录并进入「图床配置」，不需要再粘贴任何东西。',
+        '想用自己已经有的 Token，也可以走下面的「或手动填写 Token」。'
       ],
       tips: [
-        'Token 只保存在当前浏览器本地（按域名隔离），不会上传到任何服务器，站点管理员也拿不到。',
-        '公用电脑用完请点「退出登录」，并去 GitHub 吊销这串 Token。',
-        '同一个浏览器换访问域名（localhost → 正式域名）需要重新粘贴一次 Token。'
+        '授权拿到的 Token 只保存在当前浏览器本地（按域名隔离），不会上传到任何服务器。',
+        '公用电脑用完请点「退出登录」，并去 GitHub 的 Applications 里撤销拾光图床的授权。',
+        '同一个浏览器换访问域名（localhost → 正式域名）需要重新授权一次。'
       ],
       links: [{ text: '创建 GitHub Token（已预选 repo 权限）', url: TOKEN_CREATE_URL }]
     },
     {
       key: 'login-token',
       icon: '🛡️',
-      title: '二、Token 的权限与安全',
-      desc: 'Token 在 repo 权限范围内等价于你的账号钥匙，谁拿到谁就能读写你的仓库，所以只填给自己用。',
+      title: '二、手动填写 Token：权限与安全',
+      desc: '不想走授权、或者授权失败时，可以自己生成一个 Token 粘贴进来。Token 在 repo 权限范围内等价于你的账号钥匙，只填给自己用。',
       steps: [
-        '权限最小化：classic token 勾 repo 即可；fine-grained token 需要 Contents 读写 + Administration 读写（建仓库要用）。',
-        '仓库属于组织时，还要去组织的 Settings → Third-party access 给这个 Token 做一次 SSO 授权，否则照样 403。',
-        '提示「Token 校验失败」基本是权限不够或已过期，回 GitHub 重新生成一串即可。',
-        '想彻底断开：在 GitHub 的 Personal access tokens 里删掉该 Token，本站点退出登录。'
+        '点登录框下方的「创建 GitHub Token」，跳到 GitHub 的 Token 生成页（scope 已预选 repo）。',
+        'Note 填个好认的名字，例如 shiguang-image-hosting；Expiration 建议 90 天，到期重新生成一次。',
+        '权限只勾 repo 这一整块，admin:org、delete_repo 都不用勾。',
+        '点 Generate token，把那串只显示一次的 Token 复制下来，粘进登录框回车。',
+        '仓库属于组织时，还要去组织的 Settings → Third-party access 给这个 Token 做一次 SSO 授权，否则照样 403。'
       ],
       tips: [
         '图片写进你自己的仓库；别人用本站只会写进他们自己的仓库，互不影响。',
+        '提示「Token 校验失败」基本是权限不够或已过期，重新生成一串即可。',
         '不要把自己的 Token 粘到别人部署的站点上，除非你信任那个站点的所有者。'
       ],
       links: [{ text: '管理我的 Token', url: 'https://github.com/settings/tokens' }]
@@ -308,35 +310,37 @@ const zhTW: GuideContent = {
     {
       key: 'login',
       icon: '🔑',
-      title: '一、登入：貼上自己的 GitHub Token',
-      desc: '本站只提供 Token 登入，沒有 GitHub 一鍵授權。這樣你的 Token 只留在自己的瀏覽器裡，站點背後沒有任何第三方能替你讀寫倉庫。',
+      title: '一、登入：GitHub 授權登入（推薦）',
+      desc: '點登入框裡的「GitHub 授權登入」，按提示在 GitHub 頁面輸入 8 位代碼並確認，Token 會自動回到瀏覽器完成登入——不用自己去申請 Token。這個流程不需要站長保管任何密鑰，Token 也不會經過本站伺服器。',
       steps: [
-        '點登入頁下方的「建立 GitHub Token」，跳到 GitHub 的 Token 產生頁（scope 已預選 repo）。',
-        'Note 填個好認的名字，例如 shiguang-image-hosting；Expiration 建議 90 天，到期重新產生一次。',
-        '權限只勾 repo 這一整塊，admin:org、delete_repo 都不用勾。',
-        '點 Generate token，把那串只顯示一次的 Token 複製下來，關掉頁面就再也看不到了。',
-        '回到登入頁把 Token 貼進輸入框按 Enter，驗證通過後直接進入「圖床設定」。'
+        '點「GitHub 授權登入」，瀏覽器會彈出 GitHub 的授權頁，同時登入框裡出現一串 8 位代碼。',
+        '如果彈窗被攔截，點登入框裡的「重新開啟 GitHub 頁面」，或手動開啟 github.com/login/device。',
+        '在 GitHub 頁面貼上這串代碼，點 Continue，再點 Authorize 確認授權。',
+        '回到本站，登入框會自動完成登入並進入「圖床設定」，不需要再貼任何東西。',
+        '想用自己已經有的 Token，也可以走下面的「或手動填寫 Token」。'
       ],
       tips: [
-        'Token 只存在目前瀏覽器本機（按網域隔離），不會上傳到任何伺服器，站點管理員也拿不到。',
-        '公用電腦用完請登出，並去 GitHub 撤銷這串 Token。',
-        '同一個瀏覽器換存取網域（localhost → 正式網域）需要重新貼一次 Token。'
+        '授權拿到的 Token 只存在目前瀏覽器本機（按網域隔離），不會上傳到任何伺服器。',
+        '公用電腦用完請登出，並去 GitHub 的 Applications 裡撤銷拾光圖床的授權。',
+        '同一個瀏覽器換存取網域（localhost → 正式網域）需要重新授權一次。'
       ],
       links: [{ text: '建立 GitHub Token（已預選 repo 權限）', url: TOKEN_CREATE_URL }]
     },
     {
       key: 'login-token',
       icon: '🛡️',
-      title: '二、Token 的權限與安全',
-      desc: 'Token 在 repo 權限範圍內等於你的帳號鑰匙，誰拿到誰就能讀寫你的倉庫，所以只填給自己用。',
+      title: '二、手動填寫 Token：權限與安全',
+      desc: '不想走授權、或授權失敗時，可以自己產生一個 Token 貼進來。Token 在 repo 權限範圍內等於你的帳號鑰匙，只填給自己用。',
       steps: [
-        '權限最小化：classic token 勾 repo 即可；fine-grained token 需要 Contents 讀寫 + Administration 讀寫（建立倉庫要用）。',
-        '倉庫屬於組織時，還要去組織的 Settings → Third-party access 給這個 Token 做一次 SSO 授權，否則照樣 403。',
-        '提示「Token 校驗失敗」基本是權限不夠或已過期，回 GitHub 重新產生一串即可。',
-        '想徹底斷開：在 GitHub 的 Personal access tokens 裡刪掉該 Token，本站點登出。'
+        '點登入框下方的「建立 GitHub Token」，跳到 GitHub 的 Token 產生頁（scope 已預選 repo）。',
+        'Note 填個好認的名字，例如 shiguang-image-hosting；Expiration 建議 90 天，到期重新產生一次。',
+        '權限只勾 repo 這一整塊，admin:org、delete_repo 都不用勾。',
+        '點 Generate token，把那串只顯示一次的 Token 複製下來，貼進登入框按 Enter。',
+        '倉庫屬於組織時，還要去組織的 Settings → Third-party access 給這個 Token 做一次 SSO 授權，否則照樣 403。'
       ],
       tips: [
         '圖片寫進你自己的倉庫；別人用本站只會寫進他們自己的倉庫，互不影響。',
+        '提示「Token 校驗失敗」基本是權限不夠或已過期，重新產生一串即可。',
         '不要把自己的 Token 貼到別人部署的站點上，除非你信任那個站點的所有者。'
       ],
       links: [{ text: '管理我的 Token', url: 'https://github.com/settings/tokens' }]
@@ -572,35 +576,37 @@ const en: GuideContent = {
     {
       key: 'login',
       icon: '🔑',
-      title: '1. Sign in with your own GitHub Token',
-      desc: 'This site offers token sign-in only, with no GitHub one-click authorization. Your token stays in your own browser, and nobody behind this site can read or write your repositories.',
+      title: '1. Sign in with GitHub (recommended)',
+      desc: 'Click “Sign in with GitHub”, enter the 8-character code on the GitHub page and confirm. The token returns to your browser and signs you in — no token application needed. This flow needs no secret on the server, and the token never passes through it.',
       steps: [
-        'Click “Create a GitHub Token” at the bottom of the login page. The link preselects the repo scope.',
-        'Give it a recognizable note such as shiguang-image-hosting, and pick an expiration. 90 days is a good default.',
-        'Tick only repo (the whole block). Leave admin:org and delete_repo unchecked.',
-        'Click Generate token and copy the value. It is shown only once.',
-        'Back on the login page, paste it into the input and press Enter, then continue to repository setup.'
+        'Click “Sign in with GitHub”. A GitHub page opens and the dialog shows an 8-character code.',
+        'If the popup is blocked, click “Reopen GitHub page” in the dialog, or open github.com/login/device manually.',
+        'Paste the code on GitHub, click Continue, then Authorize.',
+        'Back on this site the dialog signs you in automatically and moves on to repository setup.',
+        'If you already have a token, use “Or paste a token manually” below instead.'
       ],
       tips: [
-        'The token lives only in this browser local storage (isolated per domain) and is never uploaded anywhere, not even to the site owner.',
-        'On a shared machine, sign out when done and revoke the token on GitHub.',
-        'Changing the site domain in the same browser (localhost to a real domain) requires pasting the token again.'
+        'The token lives only in this browser local storage (isolated per domain) and is never uploaded anywhere.',
+        'On a shared machine, sign out when done and revoke the authorization under GitHub Applications.',
+        'Changing the site domain in the same browser (localhost to a real domain) requires authorizing again.'
       ],
       links: [{ text: 'Create a GitHub Token (repo preselected)', url: TOKEN_CREATE_URL }]
     },
     {
       key: 'login-token',
       icon: '🛡️',
-      title: '2. Token scope and safety',
-      desc: 'Within the repo scope a token is the key to your account: whoever holds it can read and write your repositories. Only paste it where you trust the operator.',
+      title: '2. Manual token: scope and safety',
+      desc: 'If you prefer not to authorize, or authorization fails, generate a token yourself and paste it. Within the repo scope a token is the key to your account, so only use it for yourself.',
       steps: [
-        'Keep it minimal: a classic token needs only repo. A fine-grained token needs Contents read/write plus Administration read/write if a repository must be created.',
-        'If the repository belongs to an organization, authorize the token for SSO under the organization Settings → Third-party access, or you still get 403.',
-        'A “token verification failed” message usually means the scope is insufficient or the token expired. Generate a new one on GitHub.',
-        'To cut it off completely: delete the token under GitHub Personal access tokens and sign out of this site.'
+        'Click “Create a GitHub Token” under the dialog. The link preselects the repo scope.',
+        'Give it a recognizable note such as shiguang-image-hosting, and pick an expiration. 90 days is a good default.',
+        'Tick only repo (the whole block). Leave admin:org and delete_repo unchecked.',
+        'Click Generate token, copy the value (shown once) and paste it into the dialog.',
+        'If the repository belongs to an organization, authorize the token for SSO under the organization Settings → Third-party access, or you still get 403.'
       ],
       tips: [
         'Your images go into your own repository. Other visitors using this site only write into theirs.',
+        'A “token verification failed” message usually means the scope is insufficient or the token expired. Generate a new one.',
         'Never paste your token into a site somebody else deployed unless you trust that owner.'
       ],
       links: [{ text: 'Manage my tokens', url: 'https://github.com/settings/tokens' }]
