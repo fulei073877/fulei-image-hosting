@@ -1,6 +1,7 @@
 import { computed } from 'vue'
 import { DeployServerEnum } from '@/components/deploy-status-bar/deploy-status-bar.model'
 import request from '@/utils/request'
+import { decodeBase64Utf8, encodeBase64Utf8 } from '@/utils'
 import { INIT_DEPLOY_MSG, UPDATE_DEPLOY_MSG } from '@/common/constant'
 import { store } from '@/stores'
 
@@ -42,7 +43,7 @@ export const saveCloudDeployInfo = async () => {
 
   const data: any = {
     message: res ? UPDATE_DEPLOY_MSG : INIT_DEPLOY_MSG,
-    content: window.btoa(JSON.stringify(deployStatusInfo))
+    content: encodeBase64Utf8(JSON.stringify(deployStatusInfo))
   }
 
   if (res) {
@@ -66,7 +67,7 @@ export const saveCloudDeployInfo = async () => {
  * @param content
  */
 export const setCloudDeployInfo = async (content: string) => {
-  await store.dispatch('SET_DEPLOY_STATUS_INFO', JSON.parse(window.atob(content)))
+  await store.dispatch('SET_DEPLOY_STATUS_INFO', JSON.parse(decodeBase64Utf8(content)))
 }
 
 export const getDeployServerName = (server: DeployServerEnum) => {

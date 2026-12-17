@@ -1,6 +1,7 @@
 <template>
   <el-config-provider :size="elementPlusSize" :z-index="3000" :locale="elementPlusLocale">
     <main-container />
+    <setup-guide />
   </el-config-provider>
 </template>
 
@@ -15,6 +16,7 @@ import { useStore } from '@/stores'
 import { getLanguageByRegion, getRegionByIP, setWindowTitle, throttle } from '@/utils'
 import { ElementPlusSizeEnum, LanguageEnum } from '@/common/model'
 import MainContainer from '@/views/main-container/main-container.vue'
+import SetupGuide from '@/components/setup-guide/setup-guide.vue'
 import router from '@/router'
 import { initGithubAuthorize } from '@/views/fulei-login/fulei-login.util'
 

@@ -135,6 +135,13 @@ https://<你的域名>/api/github-authorize?code=fake&redirect_uri=https://<你�
 
 ![工具箱：图片水印等工具全部本地处理](assets/edgeone-makers-deploy-illustrations/shot-04-toolbox.png)
 
+顺手说一句图片链接规则，这处最容易误会：「图床设置 → 图片链接规则」管的是**图片地址**走哪条线，和你把站点部署到 EdgeOne 没有关系。程序不再替你预设规则，登录后会逐条引导你选一条：
+
+- 拾光 CDN、jsDelivr、GitHub raw 都是复制链接即用，不需要部署，上传页也不会出现部署条；
+- 只有选中 GitHub Pages 这类需要先建分支的规则，上传页才会出现「图床部署」那一行，点「一键部署」成功后才算生效。
+
+这样一来页面干净了不少，也不会出现「明明选了 CDN 还催你部署」的困惑。
+
 图能显示、链接能打开，部署就算成了。
 
 ## 六、换成自己的域名：三处必须同步

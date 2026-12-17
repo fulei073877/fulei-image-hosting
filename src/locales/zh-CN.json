@@ -24,6 +24,7 @@
   "copy_success_1": "图片链接已自动复制到系统剪贴板",
   "copy_success_2": "图片链接复制成功",
   "copy_fail_1": "复制失败",
+  "copy_fail_2": "请先在「图床设置 - 图片链接规则」里选择一条规则",
   "header": {
     "theme": "主题"
   },
@@ -112,6 +113,7 @@
     "link_rule": {
       "title": "图片链接规则配置",
       "select_title": "选择图片链接规则",
+      "select_placeholder": "请选择图片链接规则",
       "card_title": "配置自定义图片链接规则",
       "card_table_col_title_1": "类型",
       "card_table_col_title_2": "图片链接规则",
@@ -156,7 +158,9 @@
       "tip_3": "检测到你的设置数据有变化，是否同步到云端仓库？",
       "tip_4": "本地设置数据和云端仓库设置数据一致",
       "success_msg_1": "保存成功",
-      "success_msg_2": "更新成功"
+      "success_msg_2": "更新成功",
+      "error_msg_1": "同步到云端仓库失败，请检查 Token 权限和网络后重试",
+      "error_msg_2": "云端设置文件解析失败，可重新保存一次覆盖"
     }
   },
   "upload_page": {
@@ -216,7 +220,25 @@
     "copy_done": "已复制 {total} 张图片",
     "op_partial": "{total} 张处理失败",
     "target_same": "目标目录与当前目录相同",
-    "target_empty": "请选择目标目录"
+    "target_empty": "请选择目标目录",
+    "newFolder": "新建文件夹",
+    "folderCreateDone": "文件夹已创建",
+    "copyDirPath": "复制目录路径",
+    "copyDirPathDone": "目录路径已复制，可直接粘贴使用",
+    "folderRenameTitle": "重命名文件夹",
+    "folderRenameTip": "请输入新的文件夹名称；文件夹里的图片会一起改名，图片原链接将失效",
+    "folderNameEmpty": "文件夹名称不能为空",
+    "folderNameInvalid": "文件夹名称不能包含空格、/ \\ # ? % * \" < > | 等符号",
+    "folderNameUnchanged": "文件夹名称没有改变",
+    "folderRenameDone": "文件夹已重命名",
+    "folderRenameFail": "文件夹重命名失败，请稍后重试",
+    "folderDeleteTitle": "删除文件夹",
+    "folderDeleteTip": "即将永久删除文件夹「{dir}」及其中的 {total} 个文件，删除后这些图片的链接会全部失效，且无法恢复",
+    "folderDeleteDone": "文件夹已删除",
+    "folderDeleteFail": "文件夹删除失败，请稍后重试",
+    "folderExists": "同级已存在同名文件夹或文件",
+    "folderNotFound": "文件夹里没有文件，可能已经被删除",
+    "folderTooLarge": "仓库文件太多，暂时无法在这里处理，请到 GitHub 网页端操作"
   },
   "toolbox": {
     "tool_1": "图片压缩",
@@ -264,6 +286,22 @@
     "en": "英文"
   },
   "toggle_language_msg": "检测到你的 IP 所属地为{region}，是否切换{language}？",
+  "setup_guide": {
+    "title": "登录成功，先把这三项配好",
+    "step1_title": "第 1 步 · 选一条图片链接规则",
+    "step1_desc": "图片存进你的仓库后，靠这条规则生成访问链接。拾光 CDN、GitHub raw、jsDelivr 任选一条即可；GitHub Pages 要先一键部署过才能用。",
+    "step2_title": "第 2 步 · 确认图床仓库",
+    "step2_desc": "仓库和分支决定图片存在哪里。还没配置就先去图床配置，填好 Token 会自动建库建分支。",
+    "step3_title": "第 3 步 · 开始上传",
+    "step3_desc": "前两步都完成了，拖一张图进来试试，链接会自动复制到剪贴板。",
+    "unset": "未配置",
+    "goto_config": "去图床配置",
+    "next": "下一步",
+    "prev": "上一步",
+    "finish": "开始上传",
+    "later": "稍后再说",
+    "rule_required": "先选一条图片链接规则再继续"
+  },
   "authorization": {
     "msg_1": "GitHub OAuth 授权登录已过期，请重新授权",
     "msg_2": "未在 GitHub 安装拾光 APP，暂无操作权限",

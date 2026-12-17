@@ -157,6 +157,40 @@ export const setWindowTitle = (title: string) => {
 }
 
 /**
+ * 字符串转 Base64（UTF-8 安全）
+ * window.btoa 只接受 Latin-1，遇到中文会直接抛 InvalidCharacterError，
+ * 所以先把字符串编码成 UTF-8 字节再转 base64
+ * @param text 任意字符串（含中文、emoji）
+ * @return {string} base64 字符串
+ */
+export const encodeBase64Utf8 = (text: string): string => {
+  const bytes = new TextEncoder().encode(text || '')
+  let binary = ''
+  bytes.forEach((byte) => {
+    binary += String.fromCharCode(byte)
+  })
+  return window.btoa(binary)
+}
+
+/**
+ * Base64 转字符串（UTF-8 安全）
+ * 兼容 GitHub contents 接口返回的带换行 base64，以及历史保存的纯 ASCII 内容
+ * @param base64 base64 字符串
+ * @return {string} 原始字符串
+ */
+export const decodeBase64Utf8 = (base64: string): string => {
+  const binary = window.atob((base64 || '').replace(/\s/g, ''))
+  const bytes = new Uint8Array(binary.length)
+
+  // eslint-disable-next-line no-plusplus
+  for (let i = 0; i < binary.length; i++) {
+    bytes[i] = binary.charCodeAt(i)
+  }
+
+  return new TextDecoder().decode(bytes)
+}
+
+/**
  * 深度判断两个对象是否相等
  * @param obj1 对象 1
  * @param obj2 对象 2

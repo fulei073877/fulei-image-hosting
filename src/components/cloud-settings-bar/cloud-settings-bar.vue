@@ -24,7 +24,7 @@
 <script setup lang="ts">
 import { computed, onMounted, ref, shallowRef, watch } from 'vue'
 import { store } from '@/stores'
-import { deepAssignObject, deepObjectEqual } from '@/utils'
+import { decodeBase64Utf8, deepAssignObject, deepObjectEqual } from '@/utils'
 import { CloudSettingsActions } from './cloud-settings-bar.model'
 import { getCloudSettings, saveCloudSettings } from './cloud-settings-bar.util'
 import i18n from '@/plugins/vue/i18n'
@@ -61,14 +61,33 @@ const isShowBar = ref(false)
 // 保存（更新）到云端
 const saveToCloud = async () => {
   saveLoading.value = true
-  await saveCloudSettings(userSettings, userConfigInfo)
-  saveLoading.value = false
-  ElMessage.success(
-    store.getters.getCloudSettings === null
-      ? i18n.global.t('settings_page.cloud_settings.success_msg_1')
-      : i18n.global.t('settings_page.cloud_settings.success_msg_2')
-  )
-  await store.dispatch('SET_CLOUD_SETTINGS', JSON.parse(JSON.stringify(userSettings)))
+
+  try {
+    const cloudSettings = JSON.parse(JSON.stringify(userSettings))
+    const isFirstSave = !store.getters.getCloudSettings
+
+    const res = await saveCloudSettings(cloudSettings, userConfigInfo)
+
+    // 请求失败（无权限、sha 冲突等）时给出提示，不要把失败当成成功
+    if (!res) {
+      ElMessage.error(i18n.global.t('settings_page.cloud_settings.error_msg_1'))
+      return
+    }
+
+    ElMessage.success(
+      isFirstSave
+        ? i18n.global.t('settings_page.cloud_settings.success_msg_1')
+        : i18n.global.t('settings_page.cloud_settings.success_msg_2')
+    )
+
+    await store.dispatch('SET_CLOUD_SETTINGS', cloudSettings)
+  } catch (error) {
+    // 编码或解析异常也要兜住，避免确定按钮一直处于 loading 状态
+    console.error('save cloud settings failed >> ', error)
+    ElMessage.error(i18n.global.t('settings_page.cloud_settings.error_msg_1'))
+  } finally {
+    saveLoading.value = false
+  }
 }
 
 // 使用云端设置数据
@@ -85,8 +104,22 @@ const useCloudSettings = () => {
 // 初始化云端设置数据
 const initCloudSettings = async () => {
   const res = await getCloudSettings(userConfigInfo)
+
+  let cloudSettings = null
+
+  if (res && res.content) {
+    try {
+      // 用 UTF-8 安全的方式解码，中文设置才不会变成乱码
+      cloudSettings = JSON.parse(decodeBase64Utf8(res.content))
+    } catch (error) {
+      // 设置文件损坏或不是 JSON 时按"没有云端设置"处理，至少让页面可用
+      console.error('parse cloud settings failed >> ', error)
+      ElMessage.warning(i18n.global.t('settings_page.cloud_settings.error_msg_2'))
+    }
+  }
+
   isShowBar.value = true
-  await store.dispatch('SET_CLOUD_SETTINGS', res ? JSON.parse(window.atob(res.content)) : null)
+  await store.dispatch('SET_CLOUD_SETTINGS', cloudSettings)
 }
 
 // 确定操作

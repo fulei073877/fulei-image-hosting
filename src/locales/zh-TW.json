@@ -24,6 +24,7 @@
   "copy_success_1": "圖片連結已自動複製到系統剪貼簿",
   "copy_success_2": "圖片連結複製成功",
   "copy_fail_1": "複製失敗",
+  "copy_fail_2": "請先在「圖床設定 - 圖片連結規則」裡選擇一條規則",
   "header": {
     "theme": "主題"
   },
@@ -112,6 +113,7 @@
     "link_rule": {
       "title": "圖片連結規則配置",
       "select_title": "選擇圖片連結規則",
+      "select_placeholder": "請選擇圖片連結規則",
       "card_title": "配置自訂圖片連結規則",
       "card_table_col_title_1": "型別",
       "card_table_col_title_2": "圖片連結規則",
@@ -156,7 +158,9 @@
       "tip_3": "偵測到你的設定資料有變化，是否同步到雲端倉庫？",
       "tip_4": "本地設定資料與雲端倉庫設定資料一致",
       "success_msg_1": "保存成功",
-      "success_msg_2": "更新成功"
+      "success_msg_2": "更新成功",
+      "error_msg_1": "同步到雲端倉庫失敗，請檢查 Token 權限與網路後重試",
+      "error_msg_2": "雲端設定檔案解析失敗，可重新儲存一次覆蓋"
     }
   },
   "upload_page": {
@@ -216,7 +220,25 @@
     "copy_done": "已複製 {total} 張圖片",
     "op_partial": "{total} 張處理失敗",
     "target_same": "目標目錄與目前目錄相同",
-    "target_empty": "請選擇目標目錄"
+    "target_empty": "請選擇目標目錄",
+    "newFolder": "新建資料夾",
+    "folderCreateDone": "資料夾已建立",
+    "copyDirPath": "複製目錄路徑",
+    "copyDirPathDone": "目錄路徑已複製，可直接貼上使用",
+    "folderRenameTitle": "重新命名資料夾",
+    "folderRenameTip": "請輸入新的資料夾名稱；資料夾裡的圖片會一起改名，圖片原連結將失效",
+    "folderNameEmpty": "資料夾名稱不能為空",
+    "folderNameInvalid": "資料夾名稱不能包含空格、/ \\ # ? % * \" < > | 等符號",
+    "folderNameUnchanged": "資料夾名稱沒有改變",
+    "folderRenameDone": "資料夾已重新命名",
+    "folderRenameFail": "資料夾重新命名失敗，請稍後重試",
+    "folderDeleteTitle": "刪除資料夾",
+    "folderDeleteTip": "即將永久刪除資料夾「{dir}」及其中的 {total} 個檔案，刪除後這些圖片的連結會全部失效，且無法復原",
+    "folderDeleteDone": "資料夾已刪除",
+    "folderDeleteFail": "資料夾刪除失敗，請稍後重試",
+    "folderExists": "同層已存在同名資料夾或檔案",
+    "folderNotFound": "資料夾裡沒有檔案，可能已經被刪除",
+    "folderTooLarge": "倉庫檔案太多，暫時無法在這裡處理，請到 GitHub 網頁端操作"
   },
   "toolbox": {
     "tool_1": "圖片壓縮",
@@ -264,6 +286,22 @@
     "en": "英文"
   },
   "toggle_language_msg": "偵測到你的 IP 所屬地為{region}，是否切換{language}？",
+  "setup_guide": {
+    "title": "登入成功，先把這三項設定好",
+    "step1_title": "第 1 步 · 選一條圖片連結規則",
+    "step1_desc": "圖片存進你的倉庫後，靠這條規則產生存取連結。拾光 CDN、GitHub raw、jsDelivr 任選一條即可；GitHub Pages 要先一鍵部署過才能用。",
+    "step2_title": "第 2 步 · 確認圖床倉庫",
+    "step2_desc": "倉庫和分支決定圖片存在哪裡。還沒設定就先去圖床設定，填好 Token 會自動建立倉庫與分支。",
+    "step3_title": "第 3 步 · 開始上傳",
+    "step3_desc": "前兩步都完成了，拖一張圖進來試試，連結會自動複製到剪貼簿。",
+    "unset": "未設定",
+    "goto_config": "去圖床設定",
+    "next": "下一步",
+    "prev": "上一步",
+    "finish": "開始上傳",
+    "later": "稍後再說",
+    "rule_required": "先選一條圖片連結規則再繼續"
+  },
   "authorization": {
     "msg_1": "GitHub OAuth 授權登入已過期，請重新授權",
     "msg_2": "未在 GitHub 安裝 拾光 APP，暫無操作權限",

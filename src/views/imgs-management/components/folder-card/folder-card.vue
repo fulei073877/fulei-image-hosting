@@ -5,7 +5,7 @@
       active: folderObj.active
     }"
     @dblclick="onDblClick"
-    v-contextmenu="{ type: ContextmenuEnum.dir, dir: folderObj.dir }"
+    v-contextmenu="{ type: ContextmenuEnum.dir, dir: folderObj.dir, dirPath: folderObj.dirPath }"
   >
     <div class="icon">
       <svg

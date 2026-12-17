@@ -37,7 +37,8 @@ const initSettings: UserSettingsModel = {
     encoder: CompressEncoderEnum.webP
   },
   imageLinkType: {
-    selected: ImageLinkTypeEnum.GitHubPages,
+    // 不预设规则：首次登录由引导让用户自己选（拾光 CDN 的域名属于自建服务，不该替用户决定）
+    selected: '' as ImageLinkTypeEnum,
     presetList: {
       // GitHubPages
       [`${ImageLinkTypeEnum.GitHubPages}`]: {
@@ -62,18 +63,6 @@ const initSettings: UserSettingsModel = {
         id: getUuid(),
         name: ImageLinkTypeEnum.jsDelivr,
         rule: 'https://cdn.jsdelivr.net/gh/{{owner}}/{{repo}}@{{branch}}/{{path}}'
-      },
-      // Statically
-      [`${ImageLinkTypeEnum.Statically}`]: {
-        id: getUuid(),
-        name: ImageLinkTypeEnum.Statically,
-        rule: 'https://cdn.statically.io/gh/{{owner}}/{{repo}}@{{branch}}/{{path}}'
-      },
-      // ChinaJsDelivr
-      [`${ImageLinkTypeEnum.ChinaJsDelivr}`]: {
-        id: getUuid(),
-        name: ImageLinkTypeEnum.ChinaJsDelivr,
-        rule: 'https://jsd.cdn.zzko.cn/gh/{{owner}}/{{repo}}@{{branch}}/{{path}}'
       }
     }
   },
@@ -111,6 +100,19 @@ const initUserSettings = (): UserSettingsModel => {
   if (LSSettings) {
     deepAssignObject(initSettings, LSSettings)
   }
+
+  // 清掉已下线的规则（Statically / ChinaJsDelivr 实测不可用），避免旧缓存把它们带回来
+  const { presetList } = initSettings.imageLinkType
+  ;['Statically', 'ChinaJsDelivr'].forEach((name) => {
+    delete presetList[name]
+  })
+
+  // 选中的规则如果已经不存在，就回到「未选择」，交给登录引导重新选
+  const { selected } = initSettings.imageLinkType
+  if (selected && !Object.hasOwn(presetList, selected)) {
+    initSettings.imageLinkType.selected = '' as ImageLinkTypeEnum
+  }
+
   return initSettings
 }
 

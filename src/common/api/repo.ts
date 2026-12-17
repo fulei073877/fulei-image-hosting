@@ -1,5 +1,6 @@
 import { UserConfigInfoModel } from '@/common/model'
 import { INIT_REPO_DESC, INIT_REPO_NAME, INIT_REPO_MSG } from '@/common/constant'
+import { encodeBase64Utf8 } from '@/utils/common-utils'
 import request from '@/utils/request'
 
 /**
@@ -77,7 +78,8 @@ export const initRepoREADME = async (userConfigInfo: UserConfigInfoModel) => {
     data: {
       message: INIT_REPO_MSG,
       branch,
-      content: window.btoa(README)
+      // README 里有中文，必须用 UTF-8 安全的 base64，否则 btoa 会直接抛错
+      content: encodeBase64Utf8(README)
     },
     noShowErrMsg: true
   })

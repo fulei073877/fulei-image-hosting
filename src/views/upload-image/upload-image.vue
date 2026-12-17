@@ -33,8 +33,8 @@
         </div>
       </div>
 
-      <!-- 部署 -->
-      <div class="row-item" v-if="userConfigInfo.logined">
+      <!-- 部署：只有当前链接规则需要部署（GitHub Pages）时才显示这一块 -->
+      <div class="row-item" v-if="userConfigInfo.logined && needDeploy">
         <div class="content-box">
           <deploy-status-bar :disabled="!isCanDeploy" />
         </div>
@@ -61,6 +61,7 @@ import { store } from '@/stores'
 import router from '@/router'
 import {
   ElementPlusSizeEnum,
+  ImageLinkTypeEnum,
   UploadedImageModel,
   UploadImageModel,
   UploadStatusEnum
@@ -76,8 +77,14 @@ const instance = getCurrentInstance()
 const gettingImagesRef: Ref = ref<null | HTMLElement>(null)
 
 const userConfigInfo = computed(() => store.getters.getUserConfigInfo).value
+const userSettings = computed(() => store.getters.getUserSettings).value
 const globalSettings = computed(() => store.getters.getGlobalSettings).value
 const logoutStatus = computed(() => store.getters.getUserLoginStatus)
+
+// 只有 GitHub Pages 这类规则才需要部署，选 CDN 时不占版面
+const needDeploy = computed(
+  () => userSettings.imageLinkType.selected === ImageLinkTypeEnum.GitHubPages
+)
 
 const uploadImageList = ref<UploadImageModel[]>([])
 const uploading = ref(false)
@@ -149,6 +156,13 @@ const uploadImage = async () => {
   if (!selectedDir) {
     ElMessage.error({ message: instance?.proxy?.$t('upload_page.message3') })
     await router.push('/config')
+    return
+  }
+
+  // 没选链接规则就无法生成图片链接，先去设置里选一条
+  if (!userSettings.imageLinkType.selected) {
+    ElMessage.warning({ message: instance?.proxy?.$t('copy_fail_2'), duration: 5000 })
+    await router.push('/settings')
     return
   }
 

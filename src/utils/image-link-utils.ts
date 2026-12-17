@@ -13,7 +13,8 @@ export const generateImageLink = (imageObj: UploadedImageModel): string | null =
   const userSettings = computed(() => store.getters.getUserSettings).value
 
   const { selected } = userSettings.imageLinkType
-  const { rule } = userSettings.imageLinkType.presetList[selected]
+  const preset = userSettings.imageLinkType.presetList[selected]
+  const rule = preset?.rule
   if (rule) {
     const { owner, repo, branch } = userConfigInfo
     return rule
@@ -64,13 +65,19 @@ const copyMessage = (autoCopy = false) => {
  * @param autoCopy
  */
 export const copyImageLink = (imgObj: UploadedImageModel, autoCopy: boolean = false) => {
+  const userSettings = computed(() => store.getters.getUserSettings).value
+  const ruleSelected = Boolean(userSettings.imageLinkType.selected)
+
   const link = transformImageLink(generateImageLink(imgObj), imgObj.name)
   if (link) {
     copyText(link, () => {
       copyMessage(autoCopy)
     })
   } else {
-    ElMessage.error({ message: i18n.global.t('copy_fail_1') })
+    ElMessage.error({
+      message: i18n.global.t(ruleSelected ? 'copy_fail_1' : 'copy_fail_2'),
+      duration: 5000
+    })
   }
 }
 

@@ -86,13 +86,16 @@
         <ul class="setting-list">
           <li class="setting-item cdn">
             {{ $t('settings_page.link_rule.select_title') }}：
-            <el-select v-model="userSettings.imageLinkType.selected" @change="saveUserSettings">
+            <el-select
+              v-model="userSettings.imageLinkType.selected"
+              :placeholder="$t('settings_page.link_rule.select_placeholder')"
+              @change="saveUserSettings"
+            >
               <el-option
                 v-for="item in userSettings.imageLinkType.presetList"
                 :key="item.name + '-' + item.id"
                 :label="item.name"
                 :value="item.name"
-                :disabled="isGitHubPagesDeployed(item.name)"
                 class="image-link-type-rule-option"
               >
                 <span class="left">{{ item.name }}</span>
@@ -175,11 +178,10 @@
 <script lang="ts" setup>
 import { computed } from 'vue'
 import { store } from '@/stores'
-import { ImageLinkTypeEnum, ThemeModeEnum, UserSettingsModel } from '@/common/model'
+import { ThemeModeEnum, UserSettingsModel } from '@/common/model'
 
 const userSettings = computed(() => store.getters.getUserSettings).value
 const globalSettings = computed(() => store.getters.getGlobalSettings).value
-const deployStatusInfo = computed(() => store.getters.getDeployStatusInfo).value
 
 const persistUserSettings = () => {
   store.dispatch('USER_SETTINGS_PERSIST')
@@ -202,10 +204,6 @@ const setWatermarkConfig = (config: UserSettingsModel['watermark']) => {
   userSettings.watermark.position = config.position
   userSettings.watermark.fontSize = config.fontSize
   persistUserSettings()
-}
-
-const isGitHubPagesDeployed = (name: string) => {
-  return name === ImageLinkTypeEnum.GitHubPages && !deployStatusInfo.github.status
 }
 </script>
 

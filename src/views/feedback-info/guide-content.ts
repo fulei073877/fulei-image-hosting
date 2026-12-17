@@ -124,7 +124,7 @@ const zhCN: GuideContent = {
       desc: '拿到的链接长什么样、走哪条 CDN，都可以在「图床设置」里改。',
       steps: [
         '链接格式可切 Markdown / HTML / BBCode，写 Hexo 博客用 Markdown 最省事。',
-        '链接规则可选 GitHub raw、GitHub Pages、jsDelivr、Statically，也可以配置自定义规则。'
+        '链接规则可选 GitHub raw、GitHub Pages、拾光 CDN、jsDelivr，也可以配置自定义规则。'
       ],
       tips: [
         '国内访问首推 jsDelivr，和 GitHub raw 相比速度差别肉眼可见。',
@@ -388,7 +388,7 @@ const zhTW: GuideContent = {
       desc: '拿到的連結長什麼樣、走哪條 CDN，都可以在「圖床設定」裡改。',
       steps: [
         '連結格式可切換 Markdown / HTML / BBCode，寫 Hexo 部落格用 Markdown 最省事。',
-        '連結規則可選 GitHub raw、GitHub Pages、jsDelivr、Statically，也可以設定自訂規則。'
+        '連結規則可選 GitHub raw、GitHub Pages、拾光 CDN、jsDelivr，也可以設定自訂規則。'
       ],
       tips: [
         '台灣、香港與中國大陸存取首推 jsDelivr，和 GitHub raw 相比速度差別肉眼可見。',
@@ -655,7 +655,7 @@ const en: GuideContent = {
       desc: 'Both the link format and the CDN route are configurable on the settings page.',
       steps: [
         'Formats: Markdown, HTML and BBCode. Markdown is the easiest for a Hexo blog.',
-        'Routes: GitHub raw, GitHub Pages, jsDelivr, Statically, or a custom rule.'
+        'Routes: GitHub raw, GitHub Pages, Shiguang CDN, jsDelivr, or a custom rule.'
       ],
       tips: [
         'jsDelivr is the fastest of the built-in routes for readers in mainland China.',

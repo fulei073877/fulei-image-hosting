@@ -131,9 +131,5 @@ export enum ImageLinkTypeEnum {
   // eslint-disable-next-line no-unused-vars
   ShiguangCdn = '拾光 CDN',
   // eslint-disable-next-line no-unused-vars
-  jsDelivr = 'jsDelivr',
-  // eslint-disable-next-line no-unused-vars
-  ChinaJsDelivr = 'ChinaJsDelivr',
-  // eslint-disable-next-line no-unused-vars
-  Statically = 'Statically'
+  jsDelivr = 'jsDelivr'
 }

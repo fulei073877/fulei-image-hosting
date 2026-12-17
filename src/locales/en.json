@@ -24,6 +24,7 @@
   "copy_success_1": "Image link has been automatically copied to the system clipboard",
   "copy_success_2": "Image link copied successfully",
   "copy_fail_1": "Copy failed",
+  "copy_fail_2": "Pick an image link rule under Settings - Image Link Rules first",
   "header": {
     "theme": "Theme"
   },
@@ -112,6 +113,7 @@
     "link_rule": {
       "title": "Image Link Rules Configuration",
       "select_title": "Select Image Link Rule",
+      "select_placeholder": "Select an image link rule",
       "card_title": "Configure Custom Image Link Rules",
       "card_table_col_title_1": "Type",
       "card_table_col_title_2": "Image Link Rule",
@@ -156,7 +158,9 @@
       "tip_3": "Detected changes in your settings data. Synchronize with the cloud repository?",
       "tip_4": "Local and cloud repository settings data are consistent",
       "success_msg_1": "Save successful",
-      "success_msg_2": "Update successful"
+      "success_msg_2": "Update successful",
+      "error_msg_1": "Failed to sync settings to the cloud repository. Check the token permission and network, then retry",
+      "error_msg_2": "Failed to parse the cloud settings file. Save again to overwrite it"
     }
   },
   "upload_page": {
@@ -216,7 +220,25 @@
     "copy_done": "{total} images copied",
     "op_partial": "{total} operations failed",
     "target_same": "Target folder is the current folder",
-    "target_empty": "Pick a target folder"
+    "target_empty": "Pick a target folder",
+    "newFolder": "New folder",
+    "folderCreateDone": "Folder created",
+    "copyDirPath": "Copy folder path",
+    "copyDirPathDone": "Folder path copied, ready to paste",
+    "folderRenameTitle": "Rename folder",
+    "folderRenameTip": "Enter a new folder name. Images inside will be renamed together and their old links will stop working",
+    "folderNameEmpty": "Folder name cannot be empty",
+    "folderNameInvalid": "Folder name cannot contain spaces or / \\ # ? % * \" < > |",
+    "folderNameUnchanged": "The folder name is unchanged",
+    "folderRenameDone": "Folder renamed",
+    "folderRenameFail": "Failed to rename the folder, please try again",
+    "folderDeleteTitle": "Delete folder",
+    "folderDeleteTip": "Folder \"{dir}\" and its {total} files will be permanently deleted. All image links inside will stop working and cannot be recovered",
+    "folderDeleteDone": "Folder deleted",
+    "folderDeleteFail": "Failed to delete the folder, please try again",
+    "folderExists": "A folder or file with the same name already exists here",
+    "folderNotFound": "The folder has no files, it may have been deleted",
+    "folderTooLarge": "The repository has too many files to handle here, please use the GitHub web page instead"
   },
   "toolbox": {
     "tool_1": "Image Compression",
@@ -264,6 +286,22 @@
     "en": "English"
   },
   "toggle_language_msg": "Detected that your IP belongs to {region}. Do you want to switch to {language}?",
+  "setup_guide": {
+    "title": "You're in. Three quick settings first",
+    "step1_title": "Step 1 · Pick an image link rule",
+    "step1_desc": "Images live in your repo; this rule builds the public URL. Shiguang CDN, GitHub raw or jsDelivr all work; GitHub Pages needs a one-click deploy first.",
+    "step2_title": "Step 2 · Confirm the image repo",
+    "step2_desc": "Owner, repo and branch decide where images go. If nothing is set yet, open the config page — a token creates the repo and branch for you.",
+    "step3_title": "Step 3 · Start uploading",
+    "step3_desc": "Drag an image in and the link is copied automatically.",
+    "unset": "Not set",
+    "goto_config": "Open config",
+    "next": "Next",
+    "prev": "Back",
+    "finish": "Start uploading",
+    "later": "Later",
+    "rule_required": "Pick a rule to continue"
+  },
   "authorization": {
     "msg_1": "GitHub OAuth authorization has expired. Please reauthorize.",
     "msg_2": "Shiguang APP is not installed on GitHub, no operational permissions currently.",

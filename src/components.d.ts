@@ -88,6 +88,7 @@ declare module '@vue/runtime-core' {
     RepoDirPicker: typeof import('./components/repo-dir-picker/repo-dir-picker.vue')['default']
     RouterLink: typeof import('vue-router')['RouterLink']
     RouterView: typeof import('vue-router')['RouterView']
+    SetupGuide: typeof import('./components/setup-guide/setup-guide.vue')['default']
     SideSettings: typeof import('./components/side-settings/side-settings.vue')['default']
     SiteCount: typeof import('./components/site-count/site-count.vue')['default']
     ToolImagePicker: typeof import('./components/tools/tool-image-picker/tool-image-picker.vue')['default']
