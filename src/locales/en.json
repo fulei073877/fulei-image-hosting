@@ -299,7 +299,21 @@
     "msg_6": "Shiguang GitHub App is required, redirecting to the install page…",
     "msg_7": "Token exchange service unreachable: pnpm dev starts it automatically (port 4010); if it still fails, check whether the port is occupied",
     "msg_8": "The token exchange endpoint returned no token: production needs a working /api/github-authorize backend, pure static hosting cannot exchange tokens",
-    "msg_9": "Token exchange service is not configured: add GITHUB_CLIENT_ID and GITHUB_CLIENT_SECRET to your deployment platform env vars and redeploy, or sign in with a Token for now"
+    "msg_9": "Token exchange service is not configured: add GITHUB_CLIENT_ID and GITHUB_CLIENT_SECRET to your deployment platform env vars and redeploy, or sign in with a Token for now",
+    "msg_10": "GitHub one-click sign-in is not enabled on this site. Switch to the Token tab and sign in with your own Personal Access Token",
+    "device_intro": "No token application needed: click the button below, confirm on GitHub, and the token comes back to your browser automatically.",
+    "device_btn": "Sign in with GitHub",
+    "device_desc": "Enter the code below on the GitHub page that just opened and confirm:",
+    "device_copy": "Copy code",
+    "device_open": "Reopen GitHub page",
+    "device_cancel": "Cancel",
+    "device_waiting": "Waiting for you to confirm on GitHub…",
+    "device_denied": "Authorization was cancelled. You can try again.",
+    "device_expired": "The code expired. Please start over.",
+    "device_error": "Authorization failed. Try again later, or paste a token manually.",
+    "device_disabled": "Device sign-in is not enabled for this site's GitHub App yet. Please paste a token instead.",
+    "device_copied": "Code copied",
+    "or_token": "Or paste a token manually"
   },
   "tool": {
     "pick": "Choose image",

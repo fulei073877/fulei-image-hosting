@@ -299,7 +299,21 @@
     "msg_6": "还需要安装拾光 GitHub APP，正在跳转安装页…",
     "msg_7": "换 Token 服务没有连上：pnpm dev 会自动启动它（端口 4010），若仍失败请检查端口是否被占用",
     "msg_8": "换 Token 接口没有返回结果：线上部署必须同时提供 /api/github-authorize 后端接口，纯静态托管无法换取 Token",
-    "msg_9": "线上换 Token 服务未配置：请在部署平台（EdgeOne Pages / Cloudflare Pages）的环境变量里添加 GITHUB_CLIENT_ID 与 GITHUB_CLIENT_SECRET，重新部署后再试；也可以先用 Token 登录"
+    "msg_9": "线上换 Token 服务未配置：请在部署平台（EdgeOne Pages / Cloudflare Pages）的环境变量里添加 GITHUB_CLIENT_ID 与 GITHUB_CLIENT_SECRET，重新部署后再试；也可以先用 Token 登录",
+    "msg_10": "本站未开放 GitHub 一键登录，请切换到「Token」标签，用你自己的 Personal Access Token 登录",
+    "device_intro": "不用去 GitHub 申请 Token：点下面的按钮，在 GitHub 页面上确认授权，Token 会自动回到你的浏览器。",
+    "device_btn": "GitHub 授权登录",
+    "device_desc": "在新打开的 GitHub 页面输入下面的代码并确认授权：",
+    "device_copy": "复制代码",
+    "device_open": "重新打开 GitHub 页面",
+    "device_cancel": "取消",
+    "device_waiting": "等待你在 GitHub 上确认授权…",
+    "device_denied": "你取消了授权，可以重新点一次",
+    "device_expired": "代码已过期，请重新发起授权",
+    "device_error": "授权失败，请稍后重试，或改用手动填写 Token",
+    "device_disabled": "本站的 GitHub 应用还没开启设备码登录，请先用手动填写 Token 的方式登录",
+    "device_copied": "代码已复制",
+    "or_token": "或手动填写 Token"
   },
   "tool": {
     "pick": "选择图片",

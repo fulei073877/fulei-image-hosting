@@ -299,7 +299,21 @@
     "msg_6": "還需要安裝 拾光 GitHub APP，正在跳轉安裝頁…",
     "msg_7": "換 Token 服務沒有連上：pnpm dev 會自動啟動它（連接埠 4010），若仍失敗請檢查連接埠是否被占用",
     "msg_8": "換 Token 接口沒有回傳結果：線上部署必須同時提供 /api/github-authorize 後端接口，純靜態託管無法換取 Token",
-    "msg_9": "線上換 Token 服務未配置：請在部署平台（EdgeOne Pages / Cloudflare Pages）的環境變數中加入 GITHUB_CLIENT_ID 與 GITHUB_CLIENT_SECRET，重新部署後再試；也可以先用 Token 登入"
+    "msg_9": "線上換 Token 服務未配置：請在部署平台（EdgeOne Pages / Cloudflare Pages）的環境變數中加入 GITHUB_CLIENT_ID 與 GITHUB_CLIENT_SECRET，重新部署後再試；也可以先用 Token 登入",
+    "msg_10": "本站未開放 GitHub 一鍵登入，請切換到「Token」分頁，用你自己的 Personal Access Token 登入",
+    "device_intro": "不用去 GitHub 申請 Token：點下面的按鈕，在 GitHub 頁面上確認授權，Token 會自動回到你的瀏覽器。",
+    "device_btn": "GitHub 授權登入",
+    "device_desc": "在新開啟的 GitHub 頁面輸入下面的代碼並確認授權：",
+    "device_copy": "複製代碼",
+    "device_open": "重新開啟 GitHub 頁面",
+    "device_cancel": "取消",
+    "device_waiting": "等待你在 GitHub 上確認授權…",
+    "device_denied": "你取消了授權，可以重新點一次",
+    "device_expired": "代碼已過期，請重新發起授權",
+    "device_error": "授權失敗，請稍後重試，或改用手動填寫 Token",
+    "device_disabled": "本站的 GitHub 應用還沒開啟裝置碼登入，請先用手動填寫 Token 的方式登入",
+    "device_copied": "代碼已複製",
+    "or_token": "或手動填寫 Token"
   },
   "tool": {
     "pick": "選擇圖片",
