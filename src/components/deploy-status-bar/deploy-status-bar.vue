@@ -6,29 +6,40 @@
       :key="idx + di.uuid"
     >
       <div class="left-wrap flex-start">
-        <span
-          class="deploy-status-icon info-item"
-          :class="{
-            success: di.status === true,
-            fail: di.status === false
-          }"
-        ></span>
-        <span class="deploy-datetime info-item" v-if="di.latestTime">
-          {{ formatDatetime('yyyy-MM-dd hh:mm:ss', di.latestTime) }}
-        </span>
-        <span class="deploy-server info-item"> {{ getDeployServerName(di.type) }} </span>
-        <span class="deploy-status info-item">
-          {{
-            di.status === null
-              ? $t('settings_page.image_hosting_deploy.not_deployed')
-              : di.status === true
-              ? $t('settings_page.image_hosting_deploy.success')
-              : $t('settings_page.image_hosting_deploy.fail')
-          }}
-        </span>
+        <!-- 只有 GitHub Pages 规则才关心部署状态，CDN 规则直接读仓库，无需部署 -->
+        <template v-if="needDeploy">
+          <span
+            class="deploy-status-icon info-item"
+            :class="{
+              success: di.status === true,
+              fail: di.status === false
+            }"
+          ></span>
+          <span class="deploy-datetime info-item" v-if="di.latestTime">
+            {{ formatDatetime('yyyy-MM-dd hh:mm:ss', di.latestTime) }}
+          </span>
+          <span class="deploy-server info-item"> {{ getDeployServerName(di.type) }} </span>
+          <span class="deploy-status info-item">
+            {{
+              di.status === null
+                ? $t('settings_page.image_hosting_deploy.not_deployed')
+                : di.status === true
+                ? $t('settings_page.image_hosting_deploy.success')
+                : $t('settings_page.image_hosting_deploy.fail')
+            }}
+          </span>
+        </template>
+
+        <template v-else>
+          <span class="deploy-status-icon info-item success"></span>
+          <span class="deploy-server info-item">{{ userSettings.imageLinkType.selected }}</span>
+          <span class="deploy-status info-item">
+            {{ $t('settings_page.image_hosting_deploy.not_needed') }}
+          </span>
+        </template>
       </div>
 
-      <div class="right-wrap">
+      <div class="right-wrap" v-if="needDeploy">
         <el-button type="primary" :disabled="disabled" text @click="onDeploy(di)">
           {{ $t('settings_page.image_hosting_deploy.one_click_deploy') }}
         </el-button>
@@ -54,6 +65,11 @@ import { DeployItemInfo } from '@/stores/modules/deploy-status/types'
 const userSettings = computed(() => store.getters.getUserSettings).value
 const userConfigInfo = computed(() => store.getters.getUserConfigInfo).value
 const deployStatusInfo = computed(() => store.getters.getDeployStatusInfo).value
+
+// 当前选中的链接规则是否需要 GitHub Pages 部署
+const needDeploy = computed(
+  () => userSettings.imageLinkType.selected === ImageLinkTypeEnum.GitHubPages
+)
 
 defineProps({
   disabled: {

@@ -141,7 +141,8 @@
       "fail": "Deployment failed",
       "fail2": "Deployment failed, please try again later",
       "deploying": "Deploying to GitHub Pages, this process takes about 1 minute, please be patient...",
-      "not_deployed": "Not deployed"
+      "not_deployed": "Not deployed",
+      "not_needed": "No deployment needed"
     },
     "theme": {
       "title": "Theme Settings",

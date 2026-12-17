@@ -141,7 +141,8 @@
       "fail": "部署失敗",
       "fail2": "部署失敗，請稍後再試",
       "deploying": "正在部署到 GitHub Pages，該過程持續 1 分鐘左右，請耐心等待 ...",
-      "not_deployed": "未部署"
+      "not_deployed": "未部署",
+      "not_needed": "無需部署"
     },
     "theme": {
       "title": "主題設定",
