@@ -7,13 +7,13 @@
 拾光是我个人博客 [拾光小记](https://blog.073877.xyz/) 配套使用的图床程序：图片不落服务器，直接提交进你自己的 GitHub 仓库，再通过 jsDelivr 等 CDN 对外提供访问。
 
 - 在线使用，无需下载安装
-- 支持 GitHub 设备码授权登录（不用自己申请 Token）与 GitHub Token 登录
+- 只支持 GitHub Token 登录（Token 只留在你自己的浏览器里）
 - 图片上传、链接生成、批量管理与常用图片工具箱一体化
 - 内置图片水印、压缩、链接格式转换等开关
 
 ## 如何使用
 
-1. 点「GitHub 授权登录」，在 GitHub 页面输入 8 位代码并确认即可登录；也可以直接粘贴具有 `repo` 权限的 GitHub Token。
+1. 在 GitHub 生成一个带 `repo` 权限的 Token，粘贴到登录框即可登录。
 2. 在图床配置里确认仓库与分支（默认仓库 `shiguang-images-hosting`，分支 `master`）。
 3. 到上传图片页拖拽或粘贴图片，复制生成的链接即可。
 
@@ -51,7 +51,9 @@ docker compose up -d --build                   # 访问 http://服务器IP:8080
 - `public/CNAME` 是给 GitHub Pages 用的自定义域名文件，Docker 部署时忽略即可。
 - 换 Token 后端也可以单独跑：`docker build -t fulei-oauth ./server`，再 `docker run -d -p 4010:4010 --env-file server/oauth.env fulei-oauth`。
 
-## GitHub App 与换 Token 后端
+## GitHub App 与换 Token 后端（可选）
+
+> **当前版本登录只用 GitHub Token，不需要这一段。** 下面保留的是旧版「OAuth 一键授权」的实现说明：那种方式要把 `client_secret` 放在服务端，由站长代为换取 Token——公开给他人使用时，站长理论上会成为所有授权者仓库的代理方，因此已从登录界面移除。仍想自己内部使用时可以按这一节接回来。
 
 OAuth 授权登录依赖一个 GitHub App 和一个换 Token 的小后端：`client_secret` 不能出现在前端，必须在服务端把回调的 `code` 换成 `access_token`。
 
@@ -128,21 +130,13 @@ GITHUB_CLIENT_ID=xxx GITHUB_CLIENT_SECRET=xxx node server/node.mjs
 
 | 变量名 | 本站值 | 说明 |
 | --- | --- | --- |
-| `GITHUB_CLIENT_ID` | `Iv23licbxF28SkqY28o2` | 必填，App 的 Client ID（设备码登录只认它，不需要 Secret） |
-| `GITHUB_CLIENT_SECRET` | 40 位十六进制串，在 App 设置页「Generate a new client secret」生成 | 只有旧的「OAuth 授权登录」接口 `/api/github-authorize` 需要；用设备码登录可以不配 |
+| `GITHUB_CLIENT_ID` | `Iv23licbxF28SkqY28o2` | 必填，App 的 Client ID |
+| `GITHUB_CLIENT_SECRET` | 40 位十六进制串，在 App 设置页「Generate a new client secret」生成 | 必填，按 **Secret / 加密变量** 存；只显示一次，**不要写进仓库或前端** |
 | `ALLOWED_REDIRECTS` | `https://img.073877.xyz,http://localhost:4000` | 回调白名单，逗号分隔；留空则不校验（不建议）。填错会返回 `400 redirect_uri not allowed` |
-| `DEVICE_FLOW_ORIGINS` | 一般留空 | 允许调用设备码接口 `/api/github-device` 的来源，逗号分隔；留空表示不校验 |
 | `ALLOWED_ORIGINS` | `https://img.073877.xyz,http://localhost:4000` | 允许跨域的来源，逗号分隔；只有 Worker / Node 独立域名时才需要 |
 | `PORT` | `4010` | 仅 Node 后端（`server/node.mjs`）监听端口 |
 | `GITHUB_APP_PRIVATE_KEY` | 一般不用填 | 仅当走 App 身份签发 installation token 时才需要，值填 PEM 全文 |
 | `GITHUB_PIN_IPS` | 默认内置 GitHub 出口 IP | 可选，校验请求来源 IP |
-
-### 开启设备码登录（推荐给公开使用的站点）
-
-1. 打开 App 设置页 `https://github.com/settings/apps/<你的 App slug>`。
-2. 找到 **Optional features**，勾选 **Enable device flow**（GitHub 可能要求再输一次密码确认）。
-3. 保存后不需要重新部署：前端「GitHub 授权登录」按钮会直接调 `POST /api/github-device`，接口依次请求 GitHub 的 `login/device/code` 与 `login/oauth/access_token`，全程只用 Client ID、不用 Secret。
-4. 没开启时点按钮会提示「本站的 GitHub 应用还没开启设备码登录」，此时仍可手动粘贴 Token 登录。
 
 ### 平台构建变量
 
