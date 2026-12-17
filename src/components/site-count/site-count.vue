@@ -1,5 +1,5 @@
 <template>
-  <div class="site-count border-box" ref="siteCountDom">
+  <div class="site-count border-box">
     <span v-show="showPV" class="count-item border-box" :title="pvTitle">
       {{ $t('site_count.pv') }}
       <span class="count-value">{{ pvText }}</span>
@@ -12,7 +12,7 @@
 </template>
 
 <script setup lang="ts">
-import { computed, onMounted, ref, Ref } from 'vue'
+import { computed, onMounted, ref } from 'vue'
 
 defineProps({
   showUV: {
@@ -26,8 +26,9 @@ defineProps({
 })
 
 const HITS_API = (import.meta.env.VITE_HITS_API as string) || ''
+const BUSUANZI_API = '//busuanzi.ibruce.info/busuanzi'
+const BUSUANZI_TIMEOUT = 10000
 
-const siteCountDom: Ref = ref<null | HTMLElement>(null)
 const pv = ref<number | null>(null)
 const uv = ref<number | null>(null)
 const enabled = ref<boolean>(false)
@@ -73,34 +74,52 @@ const loadFromApi = async (api: string) => {
   }
 }
 
-const loadFromBusuanzi = async () => {
-  const script: any = document.createElement('script')
-  script.async = true
-  script.src = '//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js'
-  if (siteCountDom.value) {
-    siteCountDom.value.appendChild(script)
-  }
+// 不蒜子：用自定义回调名走 JSONP 直取数据
+// 官方 mini.js 只会往页面里已存在的 #busuanzi_value_* 元素写值，不会自己创建，
+// 所以这里不再加载那个脚本，也不依赖任何占位 DOM。
+const loadFromBusuanzi = () =>
+  new Promise<void>((resolve, reject) => {
+    const cbName = `__bsz_${Date.now()}_${Math.floor(Math.random() * 1000)}`
+    const globalWin = window as unknown as Record<string, unknown>
+    let timer: number | undefined
+    let settled = false
 
-  for (let i = 0; i < 24; i += 1) {
-    // eslint-disable-next-line no-await-in-loop
-    await new Promise((resolve) => {
-      setTimeout(resolve, 500)
-    })
-    const pvEl = document.getElementById('busuanzi_value_site_pv')
-    const uvEl = document.getElementById('busuanzi_value_site_uv')
-    const pvNum = Number(pvEl?.textContent)
-    const uvNum = Number(uvEl?.textContent)
-    if (pvEl?.textContent) {
-      pv.value = Number.isNaN(pvNum) ? null : pvNum
+    const cleanup = (error?: Error) => {
+      if (settled) {
+        return
+      }
+      settled = true
+      window.clearTimeout(timer)
+      try {
+        delete globalWin[cbName]
+      } catch (e) {
+        globalWin[cbName] = undefined
+      }
+      script.remove()
+      if (error) {
+        reject(error)
+      } else {
+        resolve()
+      }
     }
-    if (uvEl?.textContent) {
-      uv.value = Number.isNaN(uvNum) ? null : uvNum
+
+    globalWin[cbName] = (data: { site_pv?: number; site_uv?: number }) => {
+      if (typeof data?.site_pv === 'number') {
+        pv.value = data.site_pv
+      }
+      if (typeof data?.site_uv === 'number') {
+        uv.value = data.site_uv
+      }
+      cleanup()
     }
-    if (pv.value !== null) {
-      return
-    }
-  }
-}
+
+    const script = document.createElement('script')
+    script.async = true
+    script.src = `${BUSUANZI_API}?jsonpCallback=${cbName}`
+    script.onerror = () => cleanup(new Error('busuanzi request failed'))
+    timer = window.setTimeout(() => cleanup(new Error('busuanzi request timeout')), BUSUANZI_TIMEOUT)
+    document.head.appendChild(script)
+  })
 
 onMounted(async () => {
   if (isLocalHost() && !HITS_API) {
@@ -111,14 +130,17 @@ onMounted(async () => {
   if (HITS_API) {
     try {
       await loadFromApi(HITS_API)
-      return
     } catch (e) {
       enabled.value = false
-      return
     }
+    return
   }
 
-  await loadFromBusuanzi()
+  try {
+    await loadFromBusuanzi()
+  } catch (e) {
+    // 计数服务不可用时保持「—」，不阻塞页面
+  }
 })
 </script>
 <style lang="stylus">
