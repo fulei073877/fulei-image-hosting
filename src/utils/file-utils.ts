@@ -67,31 +67,33 @@ export const getFileSize = (size: number) => {
  * 处理获取的图片文件
  * @param file
  */
-export const gettingFilesHandle = (file: File): Promise<ImageHandleResult | null> => {
-  // eslint-disable-next-line no-async-promise-executor
-  return new Promise(async (resolve) => {
-    if (!file) {
-      resolve(null)
-    }
+export const gettingFilesHandle = async (file: File): Promise<ImageHandleResult | null> => {
+  if (!file) {
+    return null
+  }
 
-    if (!isImage(file.type)) {
-      ElMessage.error(i18n.global.t('upload_page.tip_9', { name: file.name }))
-      resolve(null)
-    }
+  // 非图片格式直接跳过，不再把它读成 base64（拖拽、粘贴都可能带进视频等大文件）
+  if (!isImage(file.type)) {
+    ElMessage.error(i18n.global.t('upload_page.tip_9', { name: file.name }))
+    return null
+  }
 
-    const base64 = (await imgFileToBase64(file)) || ''
+  // 先用文件自身的大小拦截，超限的文件不进 FileReader，避免白白占用一份 base64 内存
+  if (file.size > IMG_UPLOAD_MAX_SIZE * 1024 * 1024) {
+    ElMessage.error(
+      i18n.global.t('upload_page.tip_10', { name: file.name, size: IMG_UPLOAD_MAX_SIZE })
+    )
+    return null
+  }
 
-    if (getFileSize(base64.length) >= IMG_UPLOAD_MAX_SIZE * 1024) {
-      ElMessage.error(
-        i18n.global.t('upload_page.tip_10', { name: file.name, size: IMG_UPLOAD_MAX_SIZE })
-      )
-      resolve(null)
-    }
+  const base64 = await imgFileToBase64(file)
+  if (!base64) {
+    return null
+  }
 
-    resolve({
-      uuid: getUuid(),
-      base64,
-      file
-    })
-  })
+  return {
+    uuid: getUuid(),
+    base64,
+    file
+  }
 }

@@ -179,7 +179,10 @@
     "uploading": "正在上傳 ...",
     "tip_9": "{name} 不是圖片格式",
     "tip_10": "{name} 超過 {size} MB，跳過選擇",
-    "tip_11": "{name} 上傳失敗"
+    "tip_11": "{name} 上傳失敗",
+    "tip_12": "一次最多同時處理 {count} 張，本次共選了 {total} 張，已只保留前 {count} 張，剩下的請分批再選",
+    "uploading_batch": "正在上傳 {done} / {total}",
+    "tip_13": "有 {count} 張圖片未能上傳成功，已成功的會保留在列表裡，可再次點擊「上傳」重試"
   },
   "management_page": {
     "reload": "重新載入",

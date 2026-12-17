@@ -27,6 +27,8 @@ import { computed, onMounted, onUnmounted, ref } from 'vue'
 import { useStore } from '@/stores'
 import { gettingFilesHandle, isImage } from '@/utils'
 import { ImageHandleResult } from '@/common/model'
+import { IMG_SELECT_MAX_COUNT } from '@/common/constant'
+import i18n from '@/plugins/vue/i18n'
 
 const store = useStore()
 
@@ -61,10 +63,25 @@ const unifiedHandle = async (files: File[]) => {
     return
   }
 
+  let fileList = Array.from(files)
+
+  // 一次选中几百张时，每张都会转成 base64 常驻内存并渲染卡片，直接超出浏览器内存上限
+  // 这里截断到单次上限，剩下的让用户分批再选
+  if (fileList.length > IMG_SELECT_MAX_COUNT) {
+    ElMessage.warning({
+      duration: 6000,
+      message: i18n.global.t('upload_page.tip_12', {
+        count: IMG_SELECT_MAX_COUNT,
+        total: fileList.length
+      })
+    })
+    fileList = fileList.slice(0, IMG_SELECT_MAX_COUNT)
+  }
+
   imgList.value = []
 
   // eslint-disable-next-line no-restricted-syntax
-  for (const file of files) {
+  for (const file of fileList) {
     const res = await gettingFilesHandle(file)
     if (res) {
       imgList.value.push(res)

@@ -195,7 +195,13 @@ const uploadImage = async () => {
 
     // 上传失败（网络错误等原因）
     case UploadStatusEnum.uploadFail:
-      ElMessage.error({ message: instance?.proxy?.$t('upload_page.message7') })
+      // 分批上传时可能只有部分批次失败，成功的部分照样把链接复制出来
+      if (uploadedImg.length) {
+        await afterUploadSuccess(uploadedImg, uploadedImg.length > 1)
+      } else {
+        ElMessage.error({ message: instance?.proxy?.$t('upload_page.message7') })
+      }
+      break
   }
 }
 

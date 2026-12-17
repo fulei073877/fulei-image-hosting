@@ -17,19 +17,12 @@
       :element-loading-text="loadingText"
     >
       <el-image
-        :src="
-          imgObj.base64.compressBase64 ||
-          imgObj.base64.watermarkBase64 ||
-          imgObj.base64.originalBase64
-        "
+        v-if="thumbSrc"
+        :src="thumbSrc"
         fit="cover"
         loading="lazy"
         :hide-on-click-modal="true"
-        :preview-src-list="[
-          imgObj.base64.compressBase64 ||
-            imgObj.base64.watermarkBase64 ||
-            imgObj.base64.originalBase64
-        ]"
+        :preview-src-list="previewList"
       />
     </div>
 
@@ -152,12 +145,22 @@
 <script setup lang="ts">
 /* eslint-disable vue/no-mutating-props */
 
-import { computed, getCurrentInstance, onMounted, reactive, ref, watch } from 'vue'
+import {
+  computed,
+  getCurrentInstance,
+  nextTick,
+  onMounted,
+  onUnmounted,
+  reactive,
+  ref,
+  watch
+} from 'vue'
 import { copyImageLink } from '@/utils'
 import { UploadImageModel } from '@/common/model'
 import { useStore } from '@/stores'
 import { getFileSize } from '@/utils/file-utils'
 import { formatDatetime } from '@/utils/common-utils'
+import { createThumbUrl } from '@/utils/thumbnail'
 import { addHashHandle, initImgSettings, addPrefixHandle, rename } from './upload-image-card.util'
 import { RENAME_MAX_LENGTH } from '@/common/constant'
 
@@ -186,6 +189,73 @@ const fileNameOperateData = reactive({
 })
 
 const imgNameOperateFolded = ref<boolean>(true)
+
+// 原图的 base64（点击预览时才用，不在列表里直接渲染）
+const fullSrc = computed(
+  () =>
+    props.imgObj.base64.compressBase64 ||
+    props.imgObj.base64.watermarkBase64 ||
+    props.imgObj.base64.originalBase64
+)
+
+// 上传成功后 base64 会被释放，此时不再提供点击预览
+const previewList = computed(() => (fullSrc.value ? [fullSrc.value] : []))
+
+// 列表里统一用小尺寸缩略图，避免每张卡片都解码一张完整大图
+// 缩略图还没生成时不回退到原图 base64，否则一挂载就又开始解码大图了
+const thumbUrl = ref('')
+const thumbFailed = ref(false)
+const thumbSrc = computed(() => thumbUrl.value || (thumbFailed.value ? fullSrc.value : ''))
+
+// 优先展示处理后的文件（水印 / 压缩），没有就用原图
+const thumbSourceFile = computed(
+  () =>
+    props.imgObj.fileInfo?.compressFile ||
+    props.imgObj.fileInfo?.watermarkFile ||
+    props.imgObj.fileInfo?.originalFile
+)
+
+let thumbAlive = true
+let thumbSeq = 0
+let thumbReady = false
+
+const refreshThumb = async (file?: File | null) => {
+  if (!file) {
+    return
+  }
+  const seq = ++thumbSeq
+  const url = await createThumbUrl(file)
+
+  // 卡片已销毁或已被更新的任务覆盖，直接回收这张图
+  if (!thumbAlive || seq !== thumbSeq) {
+    if (url) {
+      URL.revokeObjectURL(url)
+    }
+    return
+  }
+
+  const oldUrl = thumbUrl.value
+  thumbUrl.value = url || ''
+  thumbFailed.value = !url
+  if (oldUrl) {
+    nextTick(() => URL.revokeObjectURL(oldUrl))
+  }
+}
+
+// 开了水印/压缩时，文件会先被处理一份，等处理完再出缩略图，避免同一张图解码两次
+watch(thumbSourceFile, (file) => {
+  if (thumbReady) {
+    refreshThumb(file)
+  }
+})
+
+onUnmounted(() => {
+  thumbAlive = false
+  if (thumbUrl.value) {
+    URL.revokeObjectURL(thumbUrl.value)
+    thumbUrl.value = ''
+  }
+})
 
 const remove = (uuid: string) => {
   emits('remove', uuid)
@@ -243,6 +313,9 @@ watch(
 onMounted(async () => {
   await initImgSettings(props.imgObj, userSettings)
   initFilename()
+  // 处理（水印/压缩）完成之后再生成缩略图
+  thumbReady = true
+  refreshThumb(thumbSourceFile.value)
 })
 </script>
 

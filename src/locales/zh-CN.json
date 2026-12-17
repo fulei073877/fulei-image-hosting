@@ -179,7 +179,10 @@
     "uploading": "正在上传 ...",
     "tip_9": "{name} 不是图片格式",
     "tip_10": "{name} 超过 {size} MB，跳过选择",
-    "tip_11": "{name} 上传失败"
+    "tip_11": "{name} 上传失败",
+    "tip_12": "一次最多同时处理 {count} 张，本次共选了 {total} 张，已只保留前 {count} 张，剩下的请分批再选",
+    "uploading_batch": "正在上传 {done} / {total}",
+    "tip_13": "有 {count} 张图片未能上传成功，已成功的会保留在列表里，可再次点击「上传」重试"
   },
   "management_page": {
     "reload": "重新加载",
