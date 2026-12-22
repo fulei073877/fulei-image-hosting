@@ -41,6 +41,7 @@ export const getDirInfoList = (
 
 /**
  * 获取指定路径 Path 下的目录和图片
+ * 以 GitHub 返回为准覆盖本地缓存：远端删掉的图片/目录会一起消失
  * @param userConfigInfo
  * @param path
  */
@@ -58,18 +59,26 @@ export const getRepoPathContent = (userConfigInfo: UserConfigInfoModel, path: st
       }
     })
 
-    if (res && res.length) {
-      res
+    // 空目录也要同步（这时 res 是空数组），只有请求失败才是 null
+    if (Array.isArray(res)) {
+      const dirPaths: string[] = res
         .filter((v: any) => v.type === 'dir')
-        .forEach((x: any) => store.dispatch('DIR_IMAGE_LIST_ADD_DIR', x.path))
+        .map((x: any) => x.path)
 
-      setTimeout(() => {
-        res
-          .filter((v: any) => v.type === 'file' && isImage(getFileSuffix(v.name)))
-          .forEach((x: any) => {
-            store.dispatch('DIR_IMAGE_LIST_ADD_IMAGE', createManagementImageObject(x, path))
-          })
-      }, 120)
+      const imageList = res
+        .filter((v: any) => v.type === 'file' && isImage(getFileSuffix(v.name)))
+        .map((x: any) => createManagementImageObject(x, path))
+
+      await store.dispatch('DIR_IMAGE_LIST_SYNC_DIR', {
+        dirPath: path || '/',
+        childrenDirs: dirPaths,
+        imageList
+      })
+
+      // 目录下拉/上传页用的目录清单照旧补一遍
+      dirPaths.forEach((dp: string) => {
+        store.dispatch('DIR_IMAGE_LIST_ADD_DIR', dp)
+      })
 
       resolve(true)
     } else {
