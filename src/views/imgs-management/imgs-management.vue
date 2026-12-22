@@ -48,13 +48,14 @@
 </template>
 
 <script lang="ts" setup>
-import { computed, onMounted, ref, watch } from 'vue'
+import { computed, onMounted, onUnmounted, ref, watch } from 'vue'
 import { useStore } from '@/stores'
 import { getRepoPathContent } from '@/common/api'
 import {
   filterDirContent,
   getDirContent,
-  shiftKeyHandle
+  shiftKeyHandle,
+  syncCurrentDir
 } from '@/views/imgs-management/imgs-management.util'
 import { DirModeEnum, UploadedImageModel } from '@/common/model'
 import { ContextmenuEnum } from '@/common/directive/types'
@@ -116,12 +117,15 @@ async function initDirImageList() {
     }
   }
 
-  if (!dirObject.imageList.length && !dirObject.childrenDirs.length) {
-    await getRepoPathContent(userConfigInfo, userConfigInfo.viewDir)
-    return
+  // 先用本地缓存把界面铺出来，避免白屏
+  if (dirObject.imageList.length || dirObject.childrenDirs.length) {
+    await dirContentHandle(userConfigInfo.viewDir)
   }
 
-  await dirContentHandle(userConfigInfo.viewDir)
+  // 再跟 GitHub 对一次账：别处删掉的图片和目录会被清掉
+  loadingImageList.value = true
+  await syncCurrentDir()
+  loadingImageList.value = false
 }
 
 // 重新加载当前目录内容（网络请求）
@@ -133,16 +137,30 @@ async function reloadCurrentDirContent() {
   loadingImageList.value = false
 }
 
+// 页面从后台切回前台时也对一次账，别的设备删过的图不会继续挂着
+function handleVisibilityChange() {
+  if (document.visibilityState === 'visible') {
+    reloadCurrentDirContent()
+  }
+}
+
 onMounted(() => {
   shiftKeyHandle()
   initDirImageList()
+  document.addEventListener('visibilitychange', handleVisibilityChange)
+})
+
+onUnmounted(() => {
+  document.removeEventListener('visibilitychange', handleVisibilityChange)
 })
 
 watch(
   () => userConfigInfo.viewDir,
   async (nDir) => {
+    // 先用缓存把这一层铺出来，再跟远端对账（每一层都可能被别处删过东西）
     await dirContentHandle(nDir)
     renderKey.value += 1
+    await syncCurrentDir()
   },
   { deep: true }
 )

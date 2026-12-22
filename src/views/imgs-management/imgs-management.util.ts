@@ -1,5 +1,16 @@
 import { DirObject } from '@/stores/modules/dir-image-list/types'
 import { store } from '@/stores'
+import { getRepoPathContent } from '@/common/api'
+
+/**
+ * 把当前目录的列表跟 GitHub 对一次账（进页面、切回标签页、删除失败后都调用）
+ * 本地缓存只是先渲染用的，最终以远端为准
+ */
+export const syncCurrentDir = async () => {
+  const userConfigInfo = store.getters.getUserConfigInfo
+  const viewDir = userConfigInfo.viewDir || '/'
+  await getRepoPathContent(userConfigInfo, viewDir)
+}
 
 function getContent(targetContent: any, dirList: string[], n: number): any {
   if (targetContent) {
