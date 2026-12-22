@@ -96,6 +96,35 @@ const dirImageListModule: Module<DirImageListStateTypes, RootStateTypes> = {
       dispatch('DIR_IMAGE_LIST_PERSIST')
     },
 
+    // 图床管理 - 用远端结果覆盖指定目录（以 GitHub 为准，外部删掉的条目会一起消失）
+    DIR_IMAGE_LIST_SYNC_DIR(
+      { state, dispatch },
+      payload: { dirPath: string; childrenDirs: string[]; imageList: UploadedImageModel[] }
+    ) {
+      const { dirPath, childrenDirs, imageList } = payload
+      const node: DirObject | undefined =
+        !dirPath || dirPath === '/' ? state.dirObject : getDirContent(dirPath, state.dirObject)
+
+      if (!node) {
+        return
+      }
+
+      // 子目录：保留还存在的节点（里面有已缓存的下一层内容），删掉远端已经没有的，补上新增的
+      const keepDirs = (node.childrenDirs || []).filter((d: DirObject) =>
+        (childrenDirs || []).includes(d.dirPath)
+      )
+      ;(childrenDirs || []).forEach((dp: string) => {
+        if (!keepDirs.some((d: DirObject) => d.dirPath === dp)) {
+          const name = dp.split('/').pop() || dp
+          keepDirs.push(createDirObject(name, dp))
+        }
+      })
+      node.childrenDirs = keepDirs
+      node.imageList = imageList || []
+
+      dispatch('DIR_IMAGE_LIST_PERSIST')
+    },
+
     // 图床管理 - 增加图片
     DIR_IMAGE_LIST_ADD_IMAGE({ state, dispatch }, item: UploadedImageModel) {
       const addImg = (
