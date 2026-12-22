@@ -14,6 +14,7 @@ import {
   getUuid
 } from '@/utils'
 import { uploadImageToGitHub } from '@/utils/upload-utils'
+import { syncCurrentDir } from '@/views/imgs-management/imgs-management.util'
 
 const userConfigInfo = computed(() => store.getters.getUserConfigInfo).value
 
@@ -29,6 +30,9 @@ export const doDeleteImage = async (imgObj: UploadedImageModel) => {
     await store.dispatch('UPLOAD_IMG_LIST_REMOVE', imgObj.uuid)
   } else {
     ElMessage.error({ message: i18n.global.t('management_page.message7') })
+    // 报错也可能是服务端其实删成功了（GitRPC::BadObjectState 这类），跟仓库对一次账
+    imgObj.deleting = false
+    await syncCurrentDir()
   }
 }
 

@@ -215,6 +215,8 @@ const batchDeleteImage = () => {
         if (res === DeleteStatusEnum.deleteFail) {
           ElMessage.error({ message: instance?.proxy?.$t('management_page.message7') })
         }
+        // 成功或失败都跟仓库对一次账：批量提交可能只成功了一部分
+        await reloadCurrentDir()
       })
       .catch(() => {
         console.log('Cancel')
