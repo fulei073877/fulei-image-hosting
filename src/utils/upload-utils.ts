@@ -95,7 +95,8 @@ export const uploadUrlHandle = (config: UserConfigInfoModel, imgObj: UploadImage
  */
 async function uploadBlobsOfBatch(
   imgs: UploadImageModel[],
-  userConfigInfo: UserConfigInfoModel
+  userConfigInfo: UserConfigInfoModel,
+  onOneDone?: () => void
 ): Promise<Array<{ img: UploadImageModel; sha: string }>> {
   const { owner, repo } = userConfigInfo
   const pending = [...imgs]
@@ -119,6 +120,8 @@ async function uploadBlobsOfBatch(
       const blobRes = await getFileBlob(tempBase64, owner, repo)
       if (blobRes?.sha) {
         blobs.push({ img, sha: blobRes.sha })
+        // 一张图的数据传完就报一次进度，不等整批 commit
+        onOneDone?.()
         return
       }
     }
@@ -226,6 +229,10 @@ export async function uploadImagesToGitHub(
   }
 
   let doneCount = 0
+  // 显示用的计数：真实完成数一次跳好几格时，这里按 120ms 一格追上去，
+  // 读起来就是“传完一张、数字加一”，不会从 0 直接蹦到 4
+  let shownCount = 0
+  let rampTimer: any = null
   let failCount = 0
   let unexpectedError = false
 
@@ -233,26 +240,62 @@ export async function uploadImagesToGitHub(
     text: i18n.global.t('upload_page.uploading_batch', { done: 0, total: imgs.length })
   })
 
+  const renderCount = () => {
+    loadingInstance.setText(
+      i18n.global.t('upload_page.uploading_batch', { done: shownCount, total: imgs.length })
+    )
+  }
+
+  const rampTo = () => {
+    if (shownCount < doneCount) {
+      shownCount += 1
+      renderCount()
+      rampTimer = window.setTimeout(rampTo, 120)
+      return
+    }
+    if (shownCount > doneCount) {
+      // commit 失败退进度时，显示值跟着回退
+      shownCount = doneCount
+      renderCount()
+    }
+    rampTimer = null
+  }
+
+  const stepDone = () => {
+    doneCount += 1
+    if (!rampTimer) {
+      rampTo()
+    }
+  }
+
   try {
     // eslint-disable-next-line no-restricted-syntax
     for (const batch of batches) {
       // eslint-disable-next-line no-await-in-loop
-      const blobs = await uploadBlobsOfBatch(batch, userConfigInfo)
+      const blobs = await uploadBlobsOfBatch(batch, userConfigInfo, stepDone)
       failCount += batch.length - blobs.length
 
       if (blobs.length) {
         // eslint-disable-next-line no-await-in-loop
         const committed = await commitBlobsOfBatch(userConfigInfo, blobs)
-        if (committed) {
-          doneCount += blobs.length
-        } else {
+        if (!committed) {
+          // 这一批 commit 失败，把刚才先记上的进度退回，并对用户说明
           failCount += blobs.length
+          doneCount -= blobs.length
+          if (!rampTimer) {
+            rampTo()
+          }
         }
       }
+    }
 
-      loadingInstance.setText(
-        i18n.global.t('upload_page.uploading_batch', { done: doneCount, total: imgs.length })
-      )
+    // 等显示值把最后几格走完，别让 4/4 一闪而过
+    let waitGuard = 0
+    while (rampTimer && waitGuard < 20) {
+      // eslint-disable-next-line no-await-in-loop
+      await new Promise((resolve) => setTimeout(resolve, 60))
+      // eslint-disable-next-line no-plusplus
+      waitGuard += 1
     }
   } catch (err) {
     console.error('uploadImagesToGitHub error >> ', err)
