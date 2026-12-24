@@ -22,7 +22,7 @@ export default function configPWAPlugin() {
         },
         {
           src: './logo@512x512.png',
-          sizes: '192x192',
+          sizes: '512x512',
           type: 'image/png'
         }
       ]
